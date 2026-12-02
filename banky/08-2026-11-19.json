@@ -1,0 +1,841 @@
+{
+ "title": "Zásobníkové automaty",
+ "lecture": 8,
+ "date": "2026-11-19",
+ "questions": [
+  {
+   "type": "choice",
+   "text": "Co je zásobníkový automat?",
+   "options": {
+    "A": "Konečný automat s páskou, na kterou smí zapisovat a hlavou jezdit oběma směry.",
+    "B": "Konečný automat, který si pamatuje celé přečtené slovo v jednom ze svých stavů.",
+    "C": "Konečný automat se zásobníkem, ze kterého smí číst libovolný uložený symbol.",
+    "D": "Konečný automat se zásobníkem, ze kterého čte a do kterého píše jen nahoře."
+   },
+   "correct": [
+    "D"
+   ],
+   "explanation": "Zásobník je paměť přístupná jen na vrcholu. Páska s pohybem oběma směry je Turingův stroj. Chytil, Def. 4.4.1 a poznámky za ní, s. 164 (ověřeno podle skenu). Přednáška 19. 11.",
+   "number": 1,
+   "id": "8-1"
+  },
+  {
+   "type": "choice",
+   "text": "Zásobníkový automat je sedmice ℳ = (Q, Σ, Γ, δ, q₀, Z₀, F). Čím se liší Σ a Γ?",
+   "options": {
+    "A": "Σ je zásobníková abeceda (smí být v zásobníku), Γ vstupní (čte se z pásky).",
+    "B": "Σ a Γ jsou totéž, jen se Γ používá, když automat čte e místo symbolu.",
+    "C": "Σ je vstupní abeceda (čte se z pásky), Γ zásobníková (smí být v zásobníku).",
+    "D": "Σ je vstupní abeceda (čte se z pásky), Γ množina všech slov nad Σ, i e."
+   },
+   "correct": [
+    "C"
+   ],
+   "explanation": "Q stavy, Σ vstupy, Γ zásobníková abeceda, δ přechodová funkce, q₀ počáteční stav, Z₀ počáteční zásobníkový symbol, F koncové stavy. Γ a Σ mohou mít společné symboly, ale jsou to dvě abecedy. Chytil, Def. 4.4.1 a poznámky za ní, s. 164 (ověřeno podle skenu). Přednáška 19. 11.",
+   "number": 2,
+   "id": "8-2"
+  },
+  {
+   "type": "choice",
+   "text": "Co je v sedmici zásobníkového automatu Z₀?",
+   "options": {
+    "A": "Symbol prázdného zásobníku: objeví se, když se zásobník vyprázdní.",
+    "B": "Počáteční zásobníkový symbol: na začátku je v zásobníku jen on.",
+    "C": "Počáteční stav automatu: v něm výpočet nad slovem začíná.",
+    "D": "Symbol ze vstupu, který musí automat přečíst jako úplně první."
+   },
+   "correct": [
+    "B"
+   ],
+   "explanation": "Z₀ ∈ Γ. Počáteční stav je q₀ ∈ Q; prázdný zásobník se zapisuje e, žádný symbol pro něj není. Chytil, Def. 4.4.1 a poznámky za ní, s. 164 (ověřeno podle skenu). Přednáška 19. 11.",
+   "number": 3,
+   "id": "8-3"
+  },
+  {
+   "type": "choice",
+   "text": "Jaký je definiční obor přechodové funkce δ zásobníkového automatu?",
+   "options": {
+    "A": "Q × (Σ ∪ {e}): stav a vstupní symbol nebo e, zásobník nehraje roli.",
+    "B": "Q × Γ*: stav a celý obsah zásobníku, vstup se do δ nezapočítává.",
+    "C": "Q × (Σ ∪ {e}) × Γ: stav, vstupní symbol nebo e, vrchol zásobníku.",
+    "D": "Q × Σ × Γ: stav, vstupní symbol a vrchol zásobníku, e nikdy."
+   },
+   "correct": [
+    "C"
+   ],
+   "explanation": "δ : Q × (Σ ∪ {e}) × Γ → 𝒫(Q × Γ*). e na místě vstupu = krok bez čtení. Do δ vstupuje jen vrchol, ne celý zásobník. Chytil, Def. 4.4.1 a poznámky za ní, s. 164 (ověřeno podle skenu). Přednáška 19. 11.",
+   "number": 4,
+   "id": "8-4"
+  },
+  {
+   "type": "choice",
+   "text": "Co je hodnotou δ(q, a, X), když δ : Q × (Σ ∪ {e}) × Γ → 𝒫(Q × Γ*)?",
+   "options": {
+    "A": "Jediný stav q′, do kterého automat přejde, zásobník se nemění.",
+    "B": "Množina dvojic (stav, slovo z Γ*); může mít víc prvků, nebo žádný.",
+    "C": "Množina stavů, do kterých automat může přejít; zásobník se nemění.",
+    "D": "Jediná dvojice (stav, slovo z Γ*); každá trojice ji má právě jednu."
+   },
+   "correct": [
+    "B"
+   ],
+   "explanation": "𝒫 je potenční množina, hodnotou je tedy podmnožina Q × Γ*. Chytil navíc požaduje, aby byla konečná (zápis 𝒫(Q × Γ*) to sám neříká). Chytil, Def. 4.4.1 a poznámky za ní, s. 164 (ověřeno podle skenu). Přednáška 19. 11.",
+   "number": 5,
+   "id": "8-5"
+  },
+  {
+   "type": "choice",
+   "text": "Co znamená Γ* u zásobníkového automatu?",
+   "options": {
+    "A": "Všechna konečná slova nad zásobníkovou abecedou, i e.",
+    "B": "Všechna konečná slova nad zásobníkovou abecedou, kromě e.",
+    "C": "Všechna konečná slova nad vstupní abecedou, i prázdné e.",
+    "D": "Všechny symboly zásobníkové abecedy kromě symbolu Z₀."
+   },
+   "correct": [
+    "A"
+   ],
+   "explanation": "Slovo η ∈ Γ*, kterým se nahrazuje vrchol, smí být i e (pak se vrchol jen odebere). Jak číst značení. Přednáška 19. 11.",
+   "number": 6,
+   "id": "8-6"
+  },
+  {
+   "type": "choice",
+   "text": "Čím se liší přechodová funkce zásobníkového automatu od přechodové funkce konečného automatu?",
+   "options": {
+    "A": "Má navíc argument celý zásobník, smí číst e a vrací množinu stavů.",
+    "B": "Má stejné argumenty, jen místo jednoho stavu vrací dvojici stavů.",
+    "C": "Má navíc argument vrchol zásobníku, smí číst e a vrací jeden stav.",
+    "D": "Má navíc argument vrchol zásobníku, smí číst e a vrací množinu dvojic."
+   },
+   "correct": [
+    "D"
+   ],
+   "explanation": "Konečný automat: δ(q, a) je jeden stav. Zásobníkový: δ(q, a, X) pro a ∈ Σ ∪ {e} je množina dvojic (q′, η). Deterministický konečný automat je speciální případ deterministického ZA, který zásobník nepoužívá. Chytil, Pozn. 4.4.9, s. 171 (ověřeno podle skenu). Přednáška 19. 11.",
+   "number": 7,
+   "id": "8-7"
+  },
+  {
+   "type": "choice",
+   "text": "Co znamená (qᵢ, ηᵢ) ∈ δ(q, a, X)?",
+   "options": {
+    "A": "Ve stavu q, při čtení a, s X nahoře musí přejít do qᵢ a nad X přidat ηᵢ.",
+    "B": "Ve stavu q, při čtení a, s X na dně může přejít do qᵢ a X nahradit ηᵢ.",
+    "C": "Ve stavu q, při čtení a, s X nahoře může přejít do qᵢ a X nahradit ηᵢ.",
+    "D": "Ve stavu qᵢ, při čtení a, s ηᵢ nahoře může přejít do q a ηᵢ nahradit X."
+   },
+   "correct": [
+    "C"
+   ],
+   "explanation": "Chytil tomu říká, že automat vykonal instrukci (q, a, X) → (qᵢ, ηᵢ). „Může“: dvojic bývá víc. Chytil, Def. 4.4.1 a poznámky za ní, s. 164 (ověřeno podle skenu). Přednáška 19. 11.",
+   "number": 8,
+   "id": "8-8"
+  },
+  {
+   "type": "choice",
+   "text": "Proč je zásobníkový automat obecně nedeterministický?",
+   "options": {
+    "A": "Automat smí v jednom kroku přečíst víc vstupních symbolů.",
+    "B": "Zásobník pamatuje mnoho symbolů, takže stav není jednoznačný.",
+    "C": "δ je definována jen pro některé trojice, jinde je prázdná.",
+    "D": "Hodnota δ(q, a, X) je množina, možností kroku může být víc."
+   },
+   "correct": [
+    "D"
+   ],
+   "explanation": "Víc dvojic v jedné hodnotě δ = víc možných kroků. δ = ∅ znamená jen, že krok není; krok čte nejvýš jeden symbol. Chytil, Def. 4.4.1 a poznámky za ní, s. 164 (ověřeno podle skenu). Přednáška 19. 11.",
+   "number": 9,
+   "id": "8-9"
+  },
+  {
+   "type": "choice",
+   "text": "Instrukce nahradí vrchní symbol X slovem η. Kde v zásobníku skončí první symbol slova η?",
+   "options": {
+    "A": "Na místě, kde bylo dno Z₀.",
+    "B": "Hned pod původním symbolem X.",
+    "C": "Nahoře, na vrcholu zásobníku.",
+    "D": "Dole, na dně zásobníku pod Z₀."
+   },
+   "correct": [
+    "C"
+   ],
+   "explanation": "První symbol ηᵢ je nahoře, druhý zleva je druhý shora atd. Zásobník se píše vodorovně, vrchol vlevo. Chytil, Def. 4.4.1 a poznámky za ní, s. 164 (ověřeno podle skenu). Přednáška 19. 11.",
+   "number": 10,
+   "id": "8-10"
+  },
+  {
+   "type": "choice",
+   "text": "Vrchní symbol X se při každém kroku nahrazuje slovem η. Jak instrukce nechá zásobník beze změny?",
+   "options": {
+    "A": "Použije prázdné slovo: η = e.",
+    "B": "Vloží zpátky stejný symbol: η = X.",
+    "C": "Nijak, zásobník se vždy změní.",
+    "D": "Přidá nad X dno Z₀ ještě jednou: η = Z₀X."
+   },
+   "correct": [
+    "B"
+   ],
+   "explanation": "η = e by X odebralo (pop), η = YX přidá Y (push), η = Y vymění vrchol. Chytil, Def. 4.4.1 a poznámky za ní, s. 164 (ověřeno podle skenu). Přednáška 19. 11.",
+   "number": 11,
+   "id": "8-11"
+  },
+  {
+   "type": "input",
+   "text": "Instrukce (q′, e) ∈ δ(q, 0, A), v zásobníku je AAZ (vrchol vlevo). Co bude v zásobníku po jejím vykonání?",
+   "hint": "obsah zásobníku, vrchol vlevo, např. ABZ",
+   "answer": "AZ",
+   "solution": "η = e: vrchní A se odebere (pop), zbude AZ. Chytil, Def. 4.4.1 a poznámky za ní, s. 164 (ověřeno podle skenu). Přednáška 19. 11.",
+   "number": 12,
+   "id": "8-12"
+  },
+  {
+   "type": "input",
+   "text": "Instrukce (q′, BA) ∈ δ(q, 0, A), v zásobníku je AZ (vrchol vlevo). Co bude v zásobníku po jejím vykonání?",
+   "hint": "obsah zásobníku, vrchol vlevo, např. ABZ",
+   "answer": "BAZ",
+   "solution": "A se nahradí slovem BA, první symbol B je nahoře: nad A přibude B (push), tedy BAZ. Chytil, Def. 4.4.1 a poznámky za ní, s. 164 (ověřeno podle skenu). Přednáška 19. 11.",
+   "number": 13,
+   "id": "8-13"
+  },
+  {
+   "type": "input",
+   "text": "Instrukce (q′, B) ∈ δ(q, 0, A), v zásobníku je AZ (vrchol vlevo). Co bude v zásobníku po jejím vykonání?",
+   "hint": "obsah zásobníku, vrchol vlevo, např. ABZ",
+   "answer": "BZ",
+   "solution": "A se nahradí slovem B: vrchol se vymění, pod ním zůstane Z, tedy BZ. Chytil, Def. 4.4.1 a poznámky za ní, s. 164 (ověřeno podle skenu). Přednáška 19. 11.",
+   "number": 14,
+   "id": "8-14"
+  },
+  {
+   "type": "choice",
+   "text": "Co udělá krok podle instrukce z δ(q, e, X)?",
+   "options": {
+    "A": "Přečte jeden symbol, hlava se posune; změní stav a X nahradí slovem η.",
+    "B": "Nic nepřečte, hlava stojí; změní jen stav, zásobník se nezmění.",
+    "C": "Nic nepřečte, hlava stojí; změní stav a vrchní X nahradí slovem η.",
+    "D": "Přečte prázdné slovo e ze vstupu a vyprázdní celý zásobník."
+   },
+   "correct": [
+    "C"
+   ],
+   "explanation": "e-krok: vstup zůstává stejný, změní se jen stav a zásobník. Chytil, Def. 4.4.1 a poznámky za ní, s. 164 (ověřeno podle skenu). Přednáška 19. 11.",
+   "number": 15,
+   "id": "8-15"
+  },
+  {
+   "type": "choice",
+   "text": "Co znamená δ(q, a, X) = ∅?",
+   "options": {
+    "A": "Automat tu udělá e-krok: nic nepřečte a zásobník nechá beze změny.",
+    "B": "Automat smí z této trojice přejít do libovolného stavu z množiny Q.",
+    "C": "Automat tu vyprázdní zásobník a slovo tím přijme prázdným zásobníkem.",
+    "D": "δ tu není definováno: pro tuto trojici krok nevede, výpočet skončí."
+   },
+   "correct": [
+    "D"
+   ],
+   "explanation": "Hodnoty ∅ se v zadání δ vynechávají a říká se, že δ není definováno. V jistých situacích tedy automat nemůže pokračovat ve výpočtu. Chytil, s. 165 (ověřeno podle skenu). Přednáška 19. 11.",
+   "number": 16,
+   "id": "8-16"
+  },
+  {
+   "type": "choice",
+   "text": "Co udává situace (q, w, η) zásobníkového automatu?",
+   "options": {
+    "A": "Stav, celé vstupní slovo a symbol na vrcholu zásobníku.",
+    "B": "Stav, úsek vstupu, který zbývá projít, a obsah zásobníku.",
+    "C": "Stav, úsek vstupu, který už přečetl, a obsah zásobníku.",
+    "D": "Stav, úsek vstupu, který zbývá projít, a vrchol zásobníku."
+   },
+   "correct": [
+    "B"
+   ],
+   "explanation": "q ∈ Q, w ∈ Σ*, η ∈ Γ* (vrchol vlevo). V jiných textech se situaci říká konfigurace. Chytil, Def. 4.4.2, s. 165–166 (ověřeno podle skenu). Přednáška 19. 11.",
+   "number": 17,
+   "id": "8-17"
+  },
+  {
+   "type": "choice",
+   "text": "Jak vypadá počáteční situace zásobníkového automatu nad slovem w?",
+   "options": {
+    "A": "(q₀, w, Z₀): stav q₀, celé slovo w, v zásobníku jen Z₀.",
+    "B": "(q₀, w, e): stav q₀, celé slovo w, zásobník prázdný.",
+    "C": "(Z₀, w, q₀): vrchol Z₀, celé slovo w, v zásobníku q₀.",
+    "D": "(q₀, e, Z₀): stav q₀, slovo už přečtené, v zásobníku Z₀."
+   },
+   "correct": [
+    "A"
+   ],
+   "explanation": "Na začátku výpočtu obsahuje zásobník pouze Z₀. Chytil, Def. 4.4.1 a poznámky za ní, s. 164 (ověřeno podle skenu). Přednáška 19. 11.",
+   "number": 18,
+   "id": "8-18"
+  },
+  {
+   "type": "choice",
+   "text": "Co je krok (q, aw, Yη) ⊢ (q′, w, νη)?",
+   "options": {
+    "A": "Řetěz několika použití pravidel z δ za sebou, i žádné.",
+    "B": "Jedno použití jednoho pravidla: (q, a) ∈ δ(q′, ν, Y).",
+    "C": "Jedno použití všech pravidel, která jde v q použít.",
+    "D": "Jedno použití jednoho pravidla: (q′, ν) ∈ δ(q, a, Y)."
+   },
+   "correct": [
+    "D"
+   ],
+   "explanation": "Čte se „situace (q, aw, Yη) vede bezprostředně k (q′, w, νη)“. Řetěz kroků je ⊢*. Chytil, Def. 4.4.2, s. 165–166 (ověřeno podle skenu). Přednáška 19. 11.",
+   "number": 19,
+   "id": "8-19"
+  },
+  {
+   "type": "choice",
+   "text": "Na co se krok zásobníkového automatu dívá, když vybírá pravidlo?",
+   "options": {
+    "A": "Na stav, první symbol zbytku vstupu a dno zásobníku.",
+    "B": "Na stav, celý zbytek vstupu a celý obsah zásobníku.",
+    "C": "Na stav, poslední symbol vstupu a vrchol zásobníku.",
+    "D": "Na stav, první symbol zbytku vstupu a vrchol zásobníku."
+   },
+   "correct": [
+    "D"
+   ],
+   "explanation": "Tahle trojice je argument δ. Zbytek vstupu w ani zbytek zásobníku η do δ nevstupují a krokem se nemění. Chytil, Def. 4.4.2, s. 165–166 (ověřeno podle skenu). Přednáška 19. 11.",
+   "number": 20,
+   "id": "8-20"
+  },
+  {
+   "type": "choice",
+   "text": "V definici kroku (q, aw, Yη) ⊢ (q′, w, νη) je a ∈ Σ ∪ {e}. Co se stane při a = e?",
+   "options": {
+    "A": "Je to e-krok: páska se nemění, zásobník se vyprázdní.",
+    "B": "Je to krok se čtením: přečte se první symbol slova w.",
+    "C": "Je to konec výpočtu: slovo je přečtené až do konce.",
+    "D": "Je to e-krok: páska se nemění, změní se stav a vrchol."
+   },
+   "correct": [
+    "D"
+   ],
+   "explanation": "(q, w, Yη) ⊢ (q′, w, νη) pro (q′, ν) ∈ δ(q, e, Y). V rukopisu bylo a ∈ Σ, kniha má a ∈ Σ ∪ {e}. Chytil, Def. 4.4.2, s. 165–166 (ověřeno podle skenu). Přednáška 19. 11.",
+   "number": 21,
+   "id": "8-21"
+  },
+  {
+   "type": "input",
+   "text": "Instrukce (p, AA) ∈ δ(q, 0, A). Situace (q, 011, AZ) vede jedním krokem k situaci (p, 11, ?). Co je na místě otazníku?",
+   "hint": "obsah zásobníku, vrchol vlevo, např. ABZ",
+   "answer": "AAZ",
+   "solution": "(q, 011, AZ) ⊢ (p, 11, AAZ): přečte 0, vrchol A se nahradí AA, pod ním zůstane Z. Ověřeno simulací. Chytil, Def. 4.4.2, s. 165–166 (ověřeno podle skenu). Přednáška 19. 11.",
+   "number": 22,
+   "id": "8-22"
+  },
+  {
+   "type": "input",
+   "text": "Instrukce (p, AZ) ∈ δ(q, e, Z). Situace (q, 10, Z) vede jedním krokem k situaci (p, ?, AZ). Co je na místě otazníku (zbytek vstupu)?",
+   "hint": "slovo, např. 0110",
+   "answer": "10",
+   "solution": "e-krok nic nečte: (q, 10, Z) ⊢ (p, 10, AZ): Z se nahradí AZ. Ověřeno simulací. Chytil, Def. 4.4.2, s. 165–166 (ověřeno podle skenu). Přednáška 19. 11.",
+   "number": 23,
+   "id": "8-23"
+  },
+  {
+   "type": "choice",
+   "text": "Co znamená E ⊢* E′ pro situace zásobníkového automatu?",
+   "options": {
+    "A": "Z E se do E′ dá dojít konečně mnoha kroky ⊢, i nula.",
+    "B": "Z E se do E′ dá dojít právě jedním krokem ⊢ a dál ne.",
+    "C": "Z E se do E′ dá dojít a E′ má prázdný zásobník.",
+    "D": "Z E se do E′ dá dojít nekonečně mnoha kroky ⊢."
+   },
+   "correct": [
+    "A"
+   ],
+   "explanation": "E = E₁ ⊢ E₂ ⊢ … ⊢ Eₙ = E′, nebo E = E′ (nula kroků). Chytil, Def. 4.4.2, s. 165–166 (ověřeno podle skenu). Přednáška 19. 11.",
+   "number": 24,
+   "id": "8-24"
+  },
+  {
+   "type": "choice",
+   "text": "Proč ze situace s prázdným zásobníkem už žádný krok nevede?",
+   "options": {
+    "A": "Vede jen e-krok, který do zásobníku vrátí Z₀.",
+    "B": "Automat je pak vždy v koncovém stavu a tam končí.",
+    "C": "Každý krok potřebuje vrchní symbol Y, a ten tam není.",
+    "D": "Prázdný zásobník znamená, že je celé slovo přečtené."
+   },
+   "correct": [
+    "C"
+   ],
+   "explanation": "Žádnou instrukci nejde použít, ani e-krok (i ten má v argumentu vrchol). Chytil, Pozn. 4.4.3, s. 166. Přednáška 19. 11.",
+   "number": 25,
+   "id": "8-25"
+  },
+  {
+   "type": "input",
+   "text": "Platí (q, 10, AZ) ⊢* (q, 10, AZ)?",
+   "hint": "ano nebo ne (bez tečky)",
+   "answer": "ano",
+   "solution": "Ano, relace ⊢* dovoluje i nula kroků (E = E′). Chytil, Def. 4.4.2, s. 165–166 (ověřeno podle skenu). Přednáška 19. 11.",
+   "number": 26,
+   "id": "8-26"
+  },
+  {
+   "type": "choice",
+   "text": "Kdy je slovo w přijato koncovým stavem (w ∈ L(ℳ))?",
+   "options": {
+    "A": "Výpočet přečte w celé a skončí v koncovém stavu s prázdným zásobníkem.",
+    "B": "Výpočet přečte w celé a skončí v koncovém stavu, zásobník je libovolný.",
+    "C": "Výpočet přečte w celé a skončí s prázdným zásobníkem, stav je libovolný.",
+    "D": "Výpočet se dostane do koncového stavu, i když z w ještě něco zbývá."
+   },
+   "correct": [
+    "B"
+   ],
+   "explanation": "L(ℳ) = {w; (q₀, w, Z₀) ⊢* (q, e, η) pro nějaké q ∈ F a η ∈ Γ*}. Chytil, Def. 4.4.4, s. 166–167 (ověřeno podle skenu). Přednáška 19. 11.",
+   "number": 27,
+   "id": "8-27"
+  },
+  {
+   "type": "choice",
+   "text": "Kdy je slovo w přijato prázdným zásobníkem (w ∈ N(ℳ))?",
+   "options": {
+    "A": "Výpočet přečte w celé a v zásobníku zbude jen počáteční symbol Z₀.",
+    "B": "Výpočet přečte w celé a skončí s prázdným zásobníkem, stav je libovolný.",
+    "C": "Výpočet přečte w celé a skončí v některém koncovém stavu, zásobník je libovolný.",
+    "D": "Výpočet vyprázdní zásobník, i když z w ještě něco zbývá nepřečteno."
+   },
+   "correct": [
+    "B"
+   ],
+   "explanation": "N(ℳ) = {w; (q₀, w, Z₀) ⊢* (q, e, e) pro nějaké q ∈ Q}. Chytil, Def. 4.4.4, s. 166–167 (ověřeno podle skenu). Přednáška 19. 11.",
+   "number": 28,
+   "id": "8-28"
+  },
+  {
+   "type": "choice",
+   "text": "V definici L(ℳ) končí výpočet situací (q, e, η). Co říká e na druhém místě?",
+   "options": {
+    "A": "Automat přijímá jen prázdné vstupní slovo.",
+    "B": "Poslední krok výpočtu byl krok bez čtení.",
+    "C": "Zásobník je na konci výpočtu úplně prázdný.",
+    "D": "Celé vstupní slovo je přečtené, nic nezbývá."
+   },
+   "correct": [
+    "D"
+   ],
+   "explanation": "Druhá složka situace je zbytek vstupu; e na třetím místě (N(ℳ)) je prázdný zásobník. Chytil, Def. 4.4.4, s. 166–167 (ověřeno podle skenu). Přednáška 19. 11.",
+   "number": 29,
+   "id": "8-29"
+  },
+  {
+   "type": "choice",
+   "text": "Nad slovem w má zásobníkový automat víc výpočtů. Kdy w patří do N(ℳ)?",
+   "options": {
+    "A": "Když aspoň jeden výpočet přečte w celé a skončí s prázdným zásobníkem.",
+    "B": "Když aspoň jeden výpočet skončí s prázdným zásobníkem, i před koncem w.",
+    "C": "Když všechny výpočty přečtou w celé a skončí s prázdným zásobníkem.",
+    "D": "Když právě jeden výpočet přečte w celé a skončí s prázdným zásobníkem."
+   },
+   "correct": [
+    "A"
+   ],
+   "explanation": "V definici je „pro nějaké q“: stačí jeden přijímající výpočet, ostatní větve mohou skončit jinak. Chytil, Def. 4.4.4, s. 166–167 (ověřeno podle skenu). Přednáška 19. 11.",
+   "number": 30,
+   "id": "8-30"
+  },
+  {
+   "type": "choice",
+   "text": "Proč se u automatu, který přijímá prázdným zásobníkem, obvykle klade F = ∅?",
+   "options": {
+    "A": "Koncový stav by zásobník vyprázdnil předčasně.",
+    "B": "Automat s F = ∅ přijme každé slovo, které přečte celé.",
+    "C": "Bez koncových stavů automat nikdy neudělá e-krok.",
+    "D": "Při přijímání prázdným zásobníkem na stavu nezáleží."
+   },
+   "correct": [
+    "D"
+   ],
+   "explanation": "Množina F je při rozpoznávání prázdným zásobníkem nepodstatná. Koncovým stavem by takový automat nepřijal nic, L(ℳ) = ∅. Chytil, s. 167 (ověřeno podle skenu). Přednáška 19. 11.",
+   "number": 31,
+   "id": "8-31"
+  },
+  {
+   "type": "choice",
+   "text": "Co požaduje podmínka 2 deterministického zásobníkového automatu?",
+   "options": {
+    "A": "Každé δ(q, a, Z), a ∈ Σ ∪ {e}, má právě jeden prvek.",
+    "B": "Každé δ(q, e, Z) je prázdné, automat e-kroky nedělá.",
+    "C": "Každé δ(q, a, Z), a ∈ Σ ∪ {e}, má nejvýš jeden prvek.",
+    "D": "Každé δ(q, a, Z), a ∈ Σ, má aspoň jeden prvek."
+   },
+   "correct": [
+    "C"
+   ],
+   "explanation": "„Nejvýš jeden“: δ(q, a, Z) = ∅ je dovoleno. Chytil, Def. 4.4.7, s. 170 (ověřeno podle skenu). Přednáška 19. 11.",
+   "number": 32,
+   "id": "8-32"
+  },
+  {
+   "type": "choice",
+   "text": "Jak správně zní podmínka 1 deterministického zásobníkového automatu?",
+   "options": {
+    "A": "Je-li δ(q, a, Z) = ∅ pro každé a ∈ Σ, je δ(q, e, Z) ≠ ∅.",
+    "B": "Je-li δ(q, e, Z) = ∅, je δ(q, a, Z) = ∅ pro každé a ∈ Σ.",
+    "C": "Je-li δ(q, e, Z) ≠ ∅, je δ(q, a, Z) ≠ ∅ pro každé a ∈ Σ.",
+    "D": "Je-li δ(q, e, Z) ≠ ∅, je δ(q, a, Z) = ∅ pro každé a ∈ Σ."
+   },
+   "correct": [
+    "D"
+   ],
+   "explanation": "V rukopisu bylo „= ∅“, kniha má „≠ ∅“: má-li automat pro (q, Z) e-krok, nesmí mít pro tutéž dvojici krok se čtením. Chytil, Def. 4.4.7, s. 170 (ověřeno podle skenu). Přednáška 19. 11.",
+   "number": 33,
+   "id": "8-33"
+  },
+  {
+   "type": "choice",
+   "text": "Jaký nedeterminismus vylučuje podmínka 1 deterministického zásobníkového automatu?",
+   "options": {
+    "A": "Volbu mezi přijetím koncovým stavem a prázdným zásobníkem.",
+    "B": "Volbu mezi dvěma dvojicemi v jedné hodnotě δ(q, a, Z), a ∈ Σ.",
+    "C": "Volbu mezi dvěma stavy, do kterých jde přejít bez čtení vstupu.",
+    "D": "Volbu mezi e-krokem a krokem se čtením pro tentýž stav a vrchol."
+   },
+   "correct": [
+    "D"
+   ],
+   "explanation": "V určité situaci by šlo pokračovat buď e-krokem, nebo krokem se čtením následujícího symbolu. Dvě dvojice v jedné hodnotě zakazuje podmínka 2. Chytil, Def. 4.4.7, s. 170 (ověřeno podle skenu). Přednáška 19. 11.",
+   "number": 34,
+   "id": "8-34"
+  },
+  {
+   "type": "choice",
+   "text": "Smí mít deterministický zásobníkový automat e-krok?",
+   "options": {
+    "A": "Ne, e-krok je vždy volba navíc, a tedy nedeterminismus.",
+    "B": "Ano, ale jen jeden e-krok v celém automatu, na konci výpočtu.",
+    "C": "Ne, deterministický automat musí v každém kroku číst vstup.",
+    "D": "Ano, když pro tentýž stav a vrchol nemá žádný krok se čtením."
+   },
+   "correct": [
+    "D"
+   ],
+   "explanation": "Podmínka 1 e-krok nezakazuje, jen nesmí konkurovat čtení. Např. δ(q, e, Z) = {(p, e)} spolu s δ(p, 0, Z) = {(p, AZ)} podmínky splňuje. Chytil, Def. 4.4.7, s. 170 (ověřeno podle skenu). Přednáška 19. 11.",
+   "number": 35,
+   "id": "8-35"
+  },
+  {
+   "type": "choice",
+   "text": "Co plyne z obou podmínek deterministického zásobníkového automatu dohromady?",
+   "options": {
+    "A": "Automat přijme každé slovo, které dokáže přečíst celé.",
+    "B": "V každé situaci má automat nejvýš jeden možný krok.",
+    "C": "V každé situaci má automat právě jeden možný krok.",
+    "D": "Automat nikdy neskončí s prázdným zásobníkem."
+   },
+   "correct": [
+    "B"
+   ],
+   "explanation": "Podmínka 2 zakazuje volbu mezi víc pravidly, podmínka 1 volbu „číst, nebo nečíst“. Žádný krok (δ = ∅) je dovolen. Chytil, Def. 4.4.7, s. 170 (ověřeno podle skenu). Přednáška 19. 11.",
+   "number": 36,
+   "id": "8-36"
+  },
+  {
+   "type": "input",
+   "text": "Zásobníkový automat nad Σ = {0, 1} má jen instrukce δ(q, 0, Z) = {(q, AZ)} a δ(q, e, Z) = {(p, e)}. Je deterministický?",
+   "hint": "ano nebo ne (bez tečky)",
+   "answer": "ne",
+   "solution": "Ne: pro (q, Z) má e-krok i krok se čtením 0, podmínka 1 neplatí. Ze situace (q, 0, Z) vedou dva kroky. Ověřeno programem. Chytil, Def. 4.4.7, s. 170 (ověřeno podle skenu). Přednáška 19. 11.",
+   "number": 37,
+   "id": "8-37"
+  },
+  {
+   "type": "input",
+   "text": "Zásobníkový automat nad Σ = {0, 1} má jen instrukce δ(q, e, Z) = {(p, e)} a δ(p, 0, Z) = {(p, AZ)}. Je deterministický?",
+   "hint": "ano nebo ne (bez tečky)",
+   "answer": "ano",
+   "solution": "Ano: e-krok je pro dvojici (q, Z), krok se čtením pro (p, Z), každá hodnota má jeden prvek. Ověřeno programem. Chytil, Def. 4.4.7, s. 170 (ověřeno podle skenu). Přednáška 19. 11.",
+   "number": 38,
+   "id": "8-38"
+  },
+  {
+   "type": "choice",
+   "text": "Hodnoty δ se často píšou bez množinových závorek, např. δ(q₀, a, Z₀) = (q₀, AZ₀). Co ten zápis znamená?",
+   "options": {
+    "A": "δ(q₀, a, Z₀) obsahuje (q₀, AZ₀) a ještě další, nenapsané dvojice.",
+    "B": "δ(q₀, a, Z₀) je jediný stav q₀; AZ₀ je slovo, které se přečte.",
+    "C": "δ(q₀, a, Z₀) = {(q₀, AZ₀)}; ostatní nenapsané hodnoty jsou e.",
+    "D": "δ(q₀, a, Z₀) = {(q₀, AZ₀)}; ostatní nenapsané hodnoty jsou ∅."
+   },
+   "correct": [
+    "D"
+   ],
+   "explanation": "Jednoprvková množina psaná bez závorek, tak to dělá i Chytil (s. 171). Nenapsané hodnoty se vynechávají, protože jsou ∅ (s. 165). Přednáška 19. 11.",
+   "number": 39,
+   "id": "8-39"
+  },
+  {
+   "type": "input",
+   "text": "Zásobníkový automat: Q = {q₀, q₁, q₂}, Σ = {a, b}, Γ = {Z₀, A, B}, F = {q₂}, pravidla (1) δ(q₀, a, Z₀) = (q₀, AZ₀), (2) δ(q₀, b, A) = (q₁, B), (3) δ(q₁, a, B) = (q₂, A). Přijme tento automat slovo aba prázdným zásobníkem?",
+   "hint": "ano nebo ne (bez tečky)",
+   "answer": "ne",
+   "solution": "(q₀, aba, Z₀) ⊢ (q₀, ba, AZ₀) ⊢ (q₁, a, BZ₀) ⊢ (q₂, e, AZ₀). Zásobník není prázdný a další krok nevede. Žádné pravidlo neodebírá, N(ℳ) = ∅. Koncovým stavem je aba přijato (q₂ ∈ F). Ověřeno simulací do délky 8. Přednáška 19. 11.",
+   "number": 40,
+   "id": "8-40"
+  },
+  {
+   "type": "input",
+   "text": "Zásobníkový automat: Q = {q₀, q₁, q₂}, Σ = {a, b}, Γ = {Z₀, A, B}, F = {q₂}, pravidla (1) δ(q₀, a, Z₀) = (q₀, AZ₀), (2) δ(q₀, b, A) = (q₁, B), (3) δ(q₁, a, B) = (q₂, A). Přijme tento automat slovo ab koncovým stavem?",
+   "hint": "ano nebo ne (bez tečky)",
+   "answer": "ne",
+   "solution": "(q₀, ab, Z₀) ⊢ (q₀, b, AZ₀) ⊢ (q₁, e, BZ₀). Slovo je přečtené, ale q₁ ∉ F; jiný výpočet automat nemá. L(ℳ) = {aba}. Ověřeno simulací. Přednáška 19. 11.",
+   "number": 41,
+   "id": "8-41"
+  },
+  {
+   "type": "input",
+   "text": "Zásobníkový automat: Q = {q₀, q₁, q₂}, Σ = {a, b}, Γ = {Z₀, A, B}, F = {q₂}, pravidla (1) δ(q₀, a, Z₀) = (q₀, AZ₀), (2) δ(q₀, b, A) = (q₁, B), (3) δ(q₁, a, B) = (q₂, A). Kolik kroků udělá automat nad slovem abb, než se výpočet zastaví?",
+   "hint": "číslo",
+   "answer": "2",
+   "solution": "(q₀, abb, Z₀) ⊢ (q₀, bb, AZ₀) ⊢ (q₁, b, BZ₀). Pro (q₁, b, B) žádné pravidlo není, δ(q₁, b, B) = ∅, výpočet skončí a abb přijato není. Ověřeno simulací. Přednáška 19. 11.",
+   "number": 42,
+   "id": "8-42"
+  },
+  {
+   "type": "input",
+   "text": "Zásobníkový automat: Q = {q₀, q₁, q₂}, Σ = {a, b}, Γ = {Z₀, A, B}, F = {q₂}, pravidla (1) δ(q₀, a, Z₀) = (q₀, AZ₀), (2) δ(q₀, b, A) = (q₁, B), (3) δ(q₁, a, B) = (q₂, A). Je tento automat deterministický?",
+   "hint": "ano nebo ne (bez tečky)",
+   "answer": "ano",
+   "solution": "Každá hodnota δ má jednu dvojici a e-krok tu žádný není, obě podmínky platí. Ověřeno programem. Chytil, Def. 4.4.7, s. 170 (ověřeno podle skenu). Přednáška 19. 11.",
+   "number": 43,
+   "id": "8-43"
+  },
+  {
+   "type": "input",
+   "text": "Zásobníkový automat: Q = {q₀, q₁, q₂}, Σ = {a, b}, Γ = {Z₀, A, B}, F = ∅, pravidla (1) δ(q₀, a, Z₀) = (q₀, A), (2) δ(q₀, b, A) = (q₁, B), (3) δ(q₁, a, B) = (q₂, e). Co je v zásobníku po druhém kroku výpočtu nad slovem aba?",
+   "hint": "obsah zásobníku, vrchol vlevo",
+   "answer": "B",
+   "solution": "(q₀, aba, Z₀) ⊢ (q₀, ba, A) ⊢ (q₁, a, B) ⊢ (q₂, e, e). Pravidlo 1 Z₀ nahradí A, pravidlo 2 vymění A za B. Ověřeno simulací. Přednáška 19. 11.",
+   "number": 44,
+   "id": "8-44"
+  },
+  {
+   "type": "choice",
+   "text": "Dva automaty nad slovem aba: v prvním δ(q₀, a, Z₀) = (q₀, AZ₀), ve druhém δ(q₀, a, Z₀) = (q₀, A). Čím se ta pravidla liší?",
+   "options": {
+    "A": "V prvním se A přidá pod Z₀, ve druhém A nahradí Z₀.",
+    "B": "V obou se A přidá nad Z₀, liší se jen způsob zápisu.",
+    "C": "V prvním A nahradí Z₀, ve druhém se A přidá nad Z₀.",
+    "D": "V prvním se A přidá nad Z₀, ve druhém A nahradí Z₀."
+   },
+   "correct": [
+    "D"
+   ],
+   "explanation": "Vrchol se vždy nahrazuje slovem η a první symbol η je nahoře: AZ₀ = push A, A = výměna. Proto ve druhém může zásobník na konci zůstat prázdný (pravidlo 3 pak B odebere). Chytil, Def. 4.4.1 a poznámky za ní, s. 164 (ověřeno podle skenu). Přednáška 19. 11.",
+   "number": 45,
+   "id": "8-45"
+  },
+  {
+   "type": "choice",
+   "text": "Automat přijímající prázdným zásobníkem skončí nad aba v situaci (q₂, e, e). Proč se k ní píše q₂ ∈ Q, a ne q₂ ∈ F?",
+   "options": {
+    "A": "Stav q₂ je koncový, F se ale u tohoto automatu nezapisuje.",
+    "B": "U přijímání prázdným zásobníkem musí být stav mimo F.",
+    "C": "U přijímání prázdným zásobníkem stačí libovolný stav z Q.",
+    "D": "Stav q₂ je počáteční, a ten do F nikdy nepatří."
+   },
+   "correct": [
+    "C"
+   ],
+   "explanation": "N(ℳ): (q₀, w, Z₀) ⊢* (q, e, e) pro nějaké q ∈ Q. Tento automat má F = ∅. Chytil, Def. 4.4.4, s. 166–167 (ověřeno podle skenu). Přednáška 19. 11.",
+   "number": 46,
+   "id": "8-46"
+  },
+  {
+   "type": "choice",
+   "text": "Co lze sestrojit ke každému deterministickému zásobníkovému automatu ℳ₁?",
+   "options": {
+    "A": "Konečný automat, který rozpozná jazyk N(ℳ₁) automatu ℳ₁.",
+    "B": "Automat ℳ₂, který koncovým stavem rozpozná jazyk N(ℳ₁).",
+    "C": "Automat ℳ₂, který prázdným zásobníkem rozpozná jazyk L(ℳ₁).",
+    "D": "Automat ℳ₂ s jediným stavem, který rozpozná jazyk L(ℳ₁)."
+   },
+   "correct": [
+    "B"
+   ],
+   "explanation": "N(ℳ₁) = L(ℳ₂). Chytil navíc říká, že ℳ₂ je také deterministický (v rukopisu to není). Chytil, Lemma 4.4.8 a důkaz, s. 170–171 (ověřeno podle skenu). Přednáška 19. 11.",
+   "number": 47,
+   "id": "8-47"
+  },
+  {
+   "type": "choice",
+   "text": "Co platí o regulárních jazycích a deterministických zásobníkových automatech?",
+   "options": {
+    "A": "Každý regulární jazyk rozpozná nějaký deterministický ZA prázdným zásobníkem.",
+    "B": "Některý regulární jazyk žádný deterministický ZA prázdným zásobníkem nerozpozná.",
+    "C": "Žádný regulární jazyk deterministický ZA prázdným zásobníkem nerozpozná.",
+    "D": "Každý regulární jazyk rozpozná deterministický ZA jen prázdným zásobníkem."
+   },
+   "correct": [
+    "B"
+   ],
+   "explanation": "Druhé tvrzení závěru přednášky. Příklad je konečný jazyk {a, aa}. Chytil, Lemma 4.4.8 a důkaz, s. 170–171 (ověřeno podle skenu). Přednáška 19. 11.",
+   "number": 48,
+   "id": "8-48"
+  },
+  {
+   "type": "choice",
+   "text": "Deterministický ZA přijme slovo v prázdným zásobníkem. Proč pak prázdným zásobníkem nepřijme žádné delší slovo vu (u ≠ e)?",
+   "options": {
+    "A": "Po přečtení v má prázdný zásobník a odtud žádný krok nevede.",
+    "B": "Po přečtení v je v koncovém stavu a odtud žádný krok nevede.",
+    "C": "Po přečtení v má v zásobníku jen Z₀ a ten nesmí odebrat.",
+    "D": "Po přečtení v musí udělat e-krok, který slovo u přeskočí."
+   },
+   "correct": [
+    "A"
+   ],
+   "explanation": "Výpočet nad vu začíná stejně jako nad v (jediná možnost), po v se zásobník vyprázdní a zbytek u už nedočte. Proto {a, aa} prázdným zásobníkem deterministicky rozpoznat nejde. Chytil, Lemma 4.4.8 a důkaz, s. 170–171 (ověřeno podle skenu). Přednáška 19. 11.",
+   "number": 49,
+   "id": "8-49"
+  },
+  {
+   "type": "choice",
+   "text": "Jak deterministický automat pro {0ⁿ1ⁿ; n ≥ 1} pozná, že je jedniček stejně jako nul?",
+   "options": {
+    "A": "Za každou 0 dá do zásobníku A, za každou 1 také A, nakonec odebere dvojice AA.",
+    "B": "Za každou 0 i 1 dá do zásobníku A, nakonec porovná počet A s délkou slova.",
+    "C": "Za každou 0 přejde do dalšího stavu, za každou 1 o stav zpět, nakonec je zase v q₁.",
+    "D": "Za každou 0 dá do zásobníku A, za každou 1 jedno A odebere, nakonec odebere dno."
+   },
+   "correct": [
+    "D"
+   ],
+   "explanation": "Když po jedničkách zbude jen dno Z, e-krok δ(q₂, e, Z) = {(q₂, e)} ho odebere a zásobník je prázdný. Stavy počítat neumí, je jich konečně mnoho. Chytil, Pozn. 4.4.9, s. 171 (ověřeno podle skenu). Přednáška 19. 11.",
+   "number": 50,
+   "id": "8-50"
+  },
+  {
+   "type": "input",
+   "text": "Zásobníkový automat: Q = {q₁, q₂}, Σ = {0, 1}, Γ = {Z, A}, počáteční stav q₁, Z₀ = Z, F = ∅, pravidla (1) δ(q₁, 0, Z) = {(q₁, AZ)}, (2) δ(q₁, 0, A) = {(q₁, AA)}, (3) δ(q₁, 1, A) = {(q₂, e)}, (4) δ(q₂, 1, A) = {(q₂, e)}, (5) δ(q₂, e, Z) = {(q₂, e)}. Napiš čísla pravidel výpočtu nad slovem 0011.",
+   "hint": "čísla pravidel v pořadí použití, bez mezer",
+   "answer": "12345",
+   "solution": "(q₁, 0011, Z) ⊢ (q₁, 011, AZ) ⊢ (q₁, 11, AAZ) ⊢ (q₂, 1, AZ) ⊢ (q₂, e, Z) ⊢ (q₂, e, e). Celé slovo přečtené a zásobník prázdný, 0011 ∈ N(ℳ). Ověřeno simulací. Přednáška 19. 11.",
+   "number": 51,
+   "id": "8-51"
+  },
+  {
+   "type": "input",
+   "text": "Zásobníkový automat: Q = {q₁, q₂}, Σ = {0, 1}, Γ = {Z, A}, počáteční stav q₁, Z₀ = Z, F = ∅, pravidla (1) δ(q₁, 0, Z) = {(q₁, AZ)}, (2) δ(q₁, 0, A) = {(q₁, AA)}, (3) δ(q₁, 1, A) = {(q₂, e)}, (4) δ(q₂, 1, A) = {(q₂, e)}, (5) δ(q₂, e, Z) = {(q₂, e)}. Co je v zásobníku po přečtení 000 ve slově 000111?",
+   "hint": "obsah zásobníku, vrchol vlevo, např. ABZ",
+   "answer": "AAAZ",
+   "solution": "Každá 0 přidá A: (q₁, 000111, Z) ⊢ (q₁, 00111, AZ) ⊢ (q₁, 0111, AAZ) ⊢ (q₁, 111, AAAZ). Celý výpočet: (q₁, 000111, Z) ⊢ (q₁, 00111, AZ) ⊢ (q₁, 0111, AAZ) ⊢ (q₁, 111, AAAZ) ⊢ (q₂, 11, AAZ) ⊢ (q₂, 1, AZ) ⊢ (q₂, e, Z) ⊢ (q₂, e, e), 7 kroků. Ověřeno simulací. Přednáška 19. 11.",
+   "number": 52,
+   "id": "8-52"
+  },
+  {
+   "type": "input",
+   "text": "Zásobníkový automat: Q = {q₁, q₂}, Σ = {0, 1}, Γ = {Z, A}, počáteční stav q₁, Z₀ = Z, F = ∅, pravidla (1) δ(q₁, 0, Z) = {(q₁, AZ)}, (2) δ(q₁, 0, A) = {(q₁, AA)}, (3) δ(q₁, 1, A) = {(q₂, e)}, (4) δ(q₂, 1, A) = {(q₂, e)}, (5) δ(q₂, e, Z) = {(q₂, e)}. Co je v zásobníku, když se výpočet nad slovem 001 zastaví?",
+   "hint": "obsah zásobníku, vrchol vlevo, např. ABZ",
+   "answer": "AZ",
+   "solution": "(q₁, 001, Z) ⊢ (q₁, 01, AZ) ⊢ (q₁, 1, AAZ) ⊢ (q₂, e, AZ). Ze situace (q₂, e, AZ) žádné pravidlo nevede (e-krok jen se Z nahoře), zásobník není prázdný, 001 přijato není. Ověřeno simulací. Přednáška 19. 11.",
+   "number": 53,
+   "id": "8-53"
+  },
+  {
+   "type": "input",
+   "text": "Zásobníkový automat: Q = {q₁, q₂}, Σ = {0, 1}, Γ = {Z, A}, počáteční stav q₁, Z₀ = Z, F = ∅, pravidla (1) δ(q₁, 0, Z) = {(q₁, AZ)}, (2) δ(q₁, 0, A) = {(q₁, AA)}, (3) δ(q₁, 1, A) = {(q₂, e)}, (4) δ(q₂, 1, A) = {(q₂, e)}, (5) δ(q₂, e, Z) = {(q₂, e)}. Přijme tento automat prázdné slovo e?",
+   "hint": "ano nebo ne (bez tečky)",
+   "answer": "ne",
+   "solution": "Výpočet začne a skončí v (q₁, e, Z): δ(q₁, e, Z) = ∅, zásobník neprázdný. Jazyk má n ≥ 1. Ověřeno simulací. Přednáška 19. 11.",
+   "number": 54,
+   "id": "8-54"
+  },
+  {
+   "type": "input",
+   "text": "Zásobníkový automat: Q = {q₁, q₂}, Σ = {0, 1}, Γ = {Z, A}, počáteční stav q₁, Z₀ = Z, F = ∅, pravidla (1) δ(q₁, 0, Z) = {(q₁, AZ)}, (2) δ(q₁, 0, A) = {(q₁, AA)}, (3) δ(q₁, 1, A) = {(q₂, e)}, (4) δ(q₂, 1, A) = {(q₂, e)}, (5) δ(q₂, e, Z) = {(q₂, e)}. Je tento automat deterministický?",
+   "hint": "ano nebo ne (bez tečky)",
+   "answer": "ano",
+   "solution": "Každá hodnota má jeden prvek a jediný e-krok je pro (q₂, Z), pro kterou krok se čtením není. Ověřeno programem. Chytil, Def. 4.4.7, s. 170 (ověřeno podle skenu). Přednáška 19. 11.",
+   "number": 55,
+   "id": "8-55"
+  },
+  {
+   "type": "choice",
+   "text": "Automat pro {0ⁿ1ⁿ} má e-krok δ(q₂, e, Z) = {(q₂, e)}. Proč přesto splňuje podmínku 1 determinismu?",
+   "options": {
+    "A": "Pro dvojici (q₂, A) nemá žádný krok se čtením.",
+    "B": "e-krok je v automatu jen jeden, a to nevadí.",
+    "C": "Podmínka 1 se týká jen kroků se čtením vstupu.",
+    "D": "Pro dvojici (q₂, Z) nemá žádný krok se čtením."
+   },
+   "correct": [
+    "D"
+   ],
+   "explanation": "δ(q₂, 0, Z) = δ(q₂, 1, Z) = ∅, e-krok tedy nekonkuruje čtení. Kroky se čtením v q₂ jsou jen s A nahoře. Ověřeno programem. Chytil, Def. 4.4.7, s. 170 (ověřeno podle skenu). Přednáška 19. 11.",
+   "number": 56,
+   "id": "8-56"
+  },
+  {
+   "type": "choice",
+   "text": "Co ukazuje automat pro {0ⁿ1ⁿ; n ≥ 1} o deterministických ZA a regulárních jazycích?",
+   "options": {
+    "A": "Deterministický ZA koncovým stavem rozpozná i jazyk, který bezkontextový není.",
+    "B": "Konečný automat rozpozná i jazyk 0ⁿ1ⁿ, když mu přidáme jeden e-krok navíc.",
+    "C": "Deterministický ZA prázdným zásobníkem rozpozná jen jazyky, které jsou regulární.",
+    "D": "Deterministický ZA prázdným zásobníkem rozpozná i jazyk, který regulární není."
+   },
+   "correct": [
+    "D"
+   ],
+   "explanation": "0ⁿ1ⁿ regulární není, a přesto ho deterministický ZA prázdným zásobníkem rozpozná; {a, aa} je regulární a nerozpozná. Třídy jsou nesrovnatelné inkluzí. ZA umí víc než konečný automat. Chytil, Pozn. 4.4.9, s. 171 (ověřeno podle skenu). Přednáška 19. 11.",
+   "number": 57,
+   "id": "8-57"
+  },
+  {
+   "type": "input",
+   "reveal": true,
+   "text": "Napiš definici zásobníkového automatu: sedmici, význam všech složek a tvar přechodové funkce.",
+   "solution": "ℳ = (Q, Σ, Γ, δ, q₀, Z₀, F)\nQ konečná neprázdná množina stavů, Σ vstupní abeceda, Γ zásobníková abeceda,\nq₀ ∈ Q počáteční stav, Z₀ ∈ Γ počáteční zásobníkový symbol (na začátku je v zásobníku jen on),\nF ⊆ Q množina koncových stavů,\nδ : Q × (Σ ∪ {e}) × Γ → 𝒫(Q × Γ*) (konečné podmnožiny).\n(qᵢ, ηᵢ) ∈ δ(q, a, X): ve stavu q, při čtení a (nebo bez čtení, a = e), s X nahoře může přejít do qᵢ a X nahradit ηᵢ; první symbol ηᵢ je pak nahoře. δ = ∅: krok není. Chytil, Def. 4.4.1 a poznámky za ní, s. 164 (ověřeno podle skenu). Přednáška 19. 11.",
+   "number": 58,
+   "id": "8-58"
+  },
+  {
+   "type": "input",
+   "reveal": true,
+   "text": "Definuj situaci, krok ⊢, relaci ⊢* a oba jazyky L(ℳ) a N(ℳ) zásobníkového automatu.",
+   "solution": "Situace (q, w, η): stav, zbývající vstup, obsah zásobníku (vrchol vlevo); počáteční (q₀, w, Z₀).\nKrok: (q, aw, Yη) ⊢ (q′, w, νη), jestliže (q′, ν) ∈ δ(q, a, Y), a ∈ Σ ∪ {e}.\nE ⊢* E′: řetěz kroků E = E₁ ⊢ … ⊢ Eₙ = E′, nebo E = E′. Z prázdného zásobníku krok nevede.\nL(ℳ) = {w; (q₀, w, Z₀) ⊢* (q, e, η) pro nějaké q ∈ F, η ∈ Γ*}: přečteno + koncový stav.\nN(ℳ) = {w; (q₀, w, Z₀) ⊢* (q, e, e) pro nějaké q ∈ Q}: přečteno + prázdný zásobník, obvykle F = ∅.\nChytil, Def. 4.4.2, s. 165–166 (ověřeno podle skenu). Chytil, Def. 4.4.4, s. 166–167 (ověřeno podle skenu). Přednáška 19. 11.",
+   "number": 59,
+   "id": "8-59"
+  },
+  {
+   "type": "input",
+   "reveal": true,
+   "text": "Zásobníkový automat: Q = {q₀, q₁, q₂}, Σ = {a, b}, Γ = {Z₀, A, B}, F = {q₂}, pravidla (1) δ(q₀, a, Z₀) = (q₀, AZ₀), (2) δ(q₀, b, A) = (q₁, B), (3) δ(q₁, a, B) = (q₂, A). Odkrokuj slovo aba a rozhodni, jestli je přijato koncovým stavem.",
+   "solution": "(q₀, aba, Z₀) ⊢ (q₀, ba, AZ₀) ⊢ (q₁, a, BZ₀) ⊢ (q₂, e, AZ₀)\nkrok 1: pravidlo 1, přečte a, nad Z₀ přidá A (push)\nkrok 2: pravidlo 2, přečte b, A vymění za B\nkrok 3: pravidlo 3, přečte a, B vymění za A\nCelé slovo přečteno a q₂ ∈ F, tedy aba ∈ L(ℳ). V zásobníku zůstalo AZ₀, na tom u koncového stavu nezáleží; prázdným zásobníkem by aba přijato nebylo. Ověřeno simulací: L(ℳ) = {aba}, N(ℳ) = ∅. Přednáška 19. 11.",
+   "number": 60,
+   "id": "8-60"
+  },
+  {
+   "type": "input",
+   "reveal": true,
+   "text": "Zásobníkový automat: Q = {q₀, q₁, q₂}, Σ = {a, b}, Γ = {Z₀, A, B}, F = ∅, pravidla (1) δ(q₀, a, Z₀) = (q₀, A), (2) δ(q₀, b, A) = (q₁, B), (3) δ(q₁, a, B) = (q₂, e). Odkrokuj slovo aba a rozhodni, jestli je přijato prázdným zásobníkem.",
+   "solution": "(q₀, aba, Z₀) ⊢ (q₀, ba, A) ⊢ (q₁, a, B) ⊢ (q₂, e, e)\nkrok 1: pravidlo 1, přečte a, Z₀ nahradí A\nkrok 2: pravidlo 2, přečte b, A vymění za B\nkrok 3: pravidlo 3, přečte a, B odebere (pop), zásobník je prázdný\nCelé slovo přečteno a zásobník prázdný, tedy aba ∈ N(ℳ); stav stačí libovolný (q₂ ∈ Q). Ověřeno simulací: N(ℳ) = {aba}, L(ℳ) = ∅. Přednáška 19. 11.",
+   "number": 61,
+   "id": "8-61"
+  },
+  {
+   "type": "input",
+   "reveal": true,
+   "text": "Zásobníkový automat: Q = {q₁, q₂}, Σ = {0, 1}, Γ = {Z, A}, počáteční stav q₁, Z₀ = Z, F = ∅, pravidla (1) δ(q₁, 0, Z) = {(q₁, AZ)}, (2) δ(q₁, 0, A) = {(q₁, AA)}, (3) δ(q₁, 1, A) = {(q₂, e)}, (4) δ(q₂, 1, A) = {(q₂, e)}, (5) δ(q₂, e, Z) = {(q₂, e)}. Odkrokuj slovo 0011, u každého kroku napiš číslo pravidla a vysvětli, proč automat přijímá právě 0ⁿ1ⁿ.",
+   "solution": "(q₁, 0011, Z) ⊢ (q₁, 011, AZ) ⊢ (q₁, 11, AAZ) ⊢ (q₂, 1, AZ) ⊢ (q₂, e, Z) ⊢ (q₂, e, e)\npravidlo 1: první 0, nad Z přidá A; pravidlo 2: další 0, přidá A;\npravidlo 3: první 1, odebere A a přejde do q₂; pravidlo 4: další 1, odebere A;\npravidlo 5: e-krok, zbylo jen dno Z, odebere ho.\nZa každou 0 jedno A, za každou 1 jedno A pryč: zásobník se vyprázdní, právě když je jedniček stejně jako nul a nuly jsou před jedničkami (0 v q₂ nemá pravidlo). Prázdné slovo přijato není (n ≥ 1). Ověřeno simulací pro všechna slova do délky 10. Chytil, Pozn. 4.4.9, s. 171 (ověřeno podle skenu). Přednáška 19. 11.",
+   "number": 62,
+   "id": "8-62"
+  },
+  {
+   "type": "input",
+   "reveal": true,
+   "text": "Vyslov obě tvrzení o deterministických ZA, prázdném zásobníku a koncovém stavu a vysvětli druhé z nich.",
+   "solution": "1. Ke každému deterministickému ZA ℳ₁ lze sestrojit ZA ℳ₂ (podle knihy také deterministický) takový, že N(ℳ₁) = L(ℳ₂).\n2. Existuje regulární jazyk, který není rozpoznatelný žádným deterministickým ZA pomocí prázdného zásobníku.\nProč 2: ze situace s prázdným zásobníkem krok nevede. Přijme-li deterministický automat v prázdným zásobníkem, výpočet nad vu jde stejně, po v vyprázdní zásobník a zbytek u nedočte. Jazyk {a, aa} je regulární, ale přijmout a i aa prázdným zásobníkem deterministicky nejde. Chytil, Lemma 4.4.8 a důkaz, s. 170–171 (ověřeno podle skenu). Přednáška 19. 11.",
+   "number": 63,
+   "id": "8-63"
+  }
+ ]
+}
