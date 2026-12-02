@@ -582,9 +582,121 @@ def reveal():
          f"Chytil, Lemma 3.1.4, s. 119. {P}"),
     ]
 
+# ── cvičení 19. 11. (gramatiky): přesunuto z dřívější speciální sady, id 7-73 a dál ──
+
+CV = "Cvičení 19. 11."
+RULES_HINT_SP = "čísla pravidel v pořadí použití oddělená mezerou, např. 2 10 9"
+G01 = [(T("S"), T("0S1")), (T("S"), T("01"))]
+G01_TXT = "Gramatika pro 0ⁿ1ⁿ: Π = {S}, Σ = {0, 1}, pravidla (1) S → 0S1, (2) S → 01."
+G3 = [(T(x), T(y)) for x, y in [("S", "SaBC"), ("S", "aBC"), ("aB", "Ba"), ("Ba", "aB"), ("aC", "Ca"), ("Ca", "aC"),
+                                 ("BC", "CB"), ("CB", "BC"), ("B", "b"), ("C", "c")]]
+G3_TXT = ("Gramatika pro stejný počet a, b, c: Π = {S, B, C}, Σ = {a, b, c}, pravidla (1) S → SaBC, (2) S → aBC, "
+          "(3) aB → Ba, (4) Ba → aB, (5) aC → Ca, (6) Ca → aC, (7) BC → CB, (8) CB → BC, (9) B → b, (10) C → c.")
+# odvození z cvičení: (číslo pravidla, slovo po kroku); ověřuje se v verify_cviceni
+CAA = [(1, "SaBC"), (1, "SaBCaBC"), (2, "aBCaBCaBC"), (7, "aCBaBCaBC"), (5, "CaBaBCaBC"), (10, "caBaBCaBC"),
+       (4, "caaBBCaBC"), (9, "caabBCaBC"), (9, "caabbCaBC"), (10, "caabbcaBC"), (3, "caabbcBaC"), (10, "caabbcBac"),
+       (9, "caabbcbac")]
+CAB = [(2, "aBC"), (7, "aCB"), (5, "CaB"), (10, "caB"), (9, "cab")]
+
+
+def follows(start, rules, chain):
+    """Každý krok řetězce (pravidlo, slovo) je přímý přepis předchozího slova právě tímto pravidlem."""
+    f = start
+    for i, w in chain:
+        check(T(w) in [z for j, _, z in steps(T(f), rules) if j == i], f"{f} ⇒({i}) {w}")
+        f = w
+    return f
+
+
+def verify_cviceni():
+    n01 = {"0" * n + "1" * n for n in range(1, 6)}
+    check(gen_lang(G01, T("S"), {"S"}, 10) == n01)
+    check(gen_lang([(T("S"), T("0S1")), (T("S"), ())], T("S"), {"S"}, 10) == n01 | {""})
+    check("001" in gen_lang([(T("S"), T("0S")), (T("S"), T("S1")), (T("S"), T("01"))], T("S"), {"S"}, 6))
+    check(gen_lang([(T("S"), T("01S")), (T("S"), T("01"))], T("S"), {"S"}, 10) == {"01" * n for n in range(1, 6)})
+    d = derivations(T("S"), T("000111"), G01, 6, 10)
+    check(len(d) == 1 and [i for i, _, _ in d[0]] == [1, 1, 2])
+    d = derivations(T("S"), T("0000011111"), G01, 10, 10)
+    check(len(d) == 1 and len(d[0]) == 5)
+    t = lambda r: {"0" * n + "1" * (2 * n) for n in range(1, 5)} if r == "ok" else None
+    check(gen_lang([(T("S"), T("0S11")), (T("S"), T("011"))], T("S"), {"S"}, 12) == t("ok"))
+    check(gen_lang([(T("S"), T("0S1")), (T("S"), T("011"))], T("S"), {"S"}, 12) == {"0" * n + "1" * (n + 1) for n in range(1, 6)})
+    check(gen_lang([(T("S"), T("00S1")), (T("S"), T("001"))], T("S"), {"S"}, 12) == {"0" * (2 * n) + "1" * n for n in range(1, 5)})
+    check("" in gen_lang([(T("S"), T("0S11")), (T("S"), ())], T("S"), {"S"}, 12))
+    chain = [(1, "0S1"), (1, "00S11"), (2, "000111")]
+    check(follows("S", G01, chain) == "000111")
+    # gramatika stejný počet a, b, c: do délky 6 přesně tato slova
+    L3 = gen_lang(G3, T("S"), NT, 6)
+    check(L3 == {"".join(w) for n in range(1, 7) for w in itertools.product("abc", repeat=n)
+                 if w.count("a") == w.count("b") == w.count("c")} and len(L3) == 96)
+    check(follows("S", G3, CAB) == "cab" and follows("S", G3, CAA) == "caabbcbac")
+    check(follows("S", G3, [(1, "SaBC"), (2, "aBCaBC"), (9, "abCaBC"), (10, "abcaBC"), (9, "abcabC"), (10, "abcabc")]) == "abcabc")
+    check(not derivations(T("S"), T("abcabc"), G3, 6, 5) and derivations(T("S"), T("abcabc"), G3, 6, 6))
+    check(min(rule_type(x, y, NT) for x, y in G01) == 2 and min(rule_type(x, y, NT) for x, y in G3) == 0)
+    check(all(set(x) & NT for x, _ in G3) and not set(T("ab")) & NT)  # ab → ba by nebylo pravidlo gramatiky
+    check(rule_type(T("ab"), T("ba"), NT) is None)
+
+
+def cviceni():
+    c = [
+        ("Která gramatika (Π = {S}, Σ = {0, 1}) generuje přesně {0ⁿ1ⁿ; n ≥ 1}?",
+         ["S → 0S1, S → 01", "S → 0S1, S → e", "S → 0S, S → S1, S → 01", "S → 01S, S → 01"], [0],
+         "S → e přidá prázdné slovo; 0S a S1 zvlášť rozbijí počty (vznikne 001); 01S, 01 dá slova 01, 0101, … "
+         f"Ověřeno výpočtem do délky 10. {CV}"),
+        ("Jak upravit gramatiku, aby generovala {0ⁿ1²ⁿ; n ≥ 1} (za každou nulu dvě jedničky)?",
+         ["S → 0S11, S → 011", "S → 0S1, S → 011", "S → 00S1, S → 001", "S → 0S11, S → e"], [0],
+         "Každá 0 musí přinést dvě 1 a nejkratší slovo je 011. S → 0S1 s S → 011 dá 0ⁿ1ⁿ⁺¹ (00111), 00S1 obrací poměr "
+         f"na 0²ⁿ1ⁿ, S → e přidá prázdné slovo. Ověřeno výpočtem do délky 12. {CV}"),
+        ("Gramatika pro stejný počet a, b, c prohazuje sousední symboly (aB → Ba, BC → CB). "
+         "Proč prohazuje neterminály B a C, a ne rovnou terminály b a c?",
+         ["Levá strana pravidla musí obsahovat neterminál, ab → ba dovolené není.",
+          "Prohazování terminálů by z gramatiky udělalo gramatiku typu 0.",
+          "Terminál se v gramatice smí objevit jen na pravé straně pravidla.",
+          "Pravidla s terminály vlevo by nešlo použít na slovo z Σ*."], [0],
+         "V generativní gramatice musí mít každé pravidlo vlevo neterminál; dvojice aB, aC, BC ho obsahují. Terminál "
+         "vlevo být smí (aB → Ba), jen ne sám. Typ 0 je gramatika tak jako tak. Chytil, Def. 3.1.5, s. 119; "
+         f"gramatika je Chytilův Př. 3.1.6 bod 2, s. 120–121. {CV}"),
+        ("Jakého typu je gramatika pro 0ⁿ1ⁿ (S → 0S1, S → 01) a jakého gramatika pro stejný počet a, b, c "
+         "(s prohazováním aB → Ba, BC → CB)?",
+         ["První typ 2 (bezkontextová), druhá typ 0 (obecná).",
+          "První typ 3 (regulární), druhá typ 1 (kontextová).",
+          "První typ 2 (bezkontextová), druhá typ 1 (kontextová).",
+          "První typ 3 (regulární), druhá typ 0 (obecná)."], [0],
+         "0ⁿ1ⁿ: obě pravidla X → γ, regulární není (v 0S1 je za S terminál). Stejný počet a, b, c: prohození aB → Ba "
+         f"nemá tvar αXβ → αγβ (mění se obě pozice), proto typ 0. Chytil, Def. 3.2.1, s. 124. {CV}"),
+    ]
+    i = []
+    i.append((f"{G01_TXT} Napiš čísla pravidel odvození S ⇒* 000111.", RULES_HINT, "112",
+              f"S ⇒(1) 0S1 ⇒(1) 00S11 ⇒(2) 000111. Tedy S ⇒* 000111 a 000111 ∈ L(G). {CV}"))
+    i.append((f"{G01_TXT} Kolik kroků má odvození slova 0000011111?", "číslo", "5",
+              "4× pravidlo 1 a 1× pravidlo 2: S ⇒ 0S1 ⇒ 00S11 ⇒ 000S111 ⇒ 0000S1111 ⇒ 0000011111. "
+              f"Ověřeno výpočtem. {CV}"))
+    i.append((f"{G3_TXT} Napiš čísla pravidel odvození S ⇒ aBC ⇒ aCB ⇒ CaB ⇒ caB ⇒ cab.", RULES_HINT_SP,
+              " ".join(str(r) for r, _ in CAB),
+              f"S ⇒(2) aBC ⇒(7) aCB ⇒(5) CaB ⇒(10) caB ⇒(9) cab. Ověřeno výpočtem. {CV}"))
+    i.append((f"{G3_TXT} Kolik kroků má nejkratší odvození slova abcabc?", "číslo", "6",
+              "S ⇒(1) SaBC ⇒(2) aBCaBC ⇒(9) abCaBC ⇒(10) abcaBC ⇒(9) abcabC ⇒(10) abcabc. Prohazovat netřeba. "
+              f"Ověřeno prohledáním všech odvození. {CV}"))
+    r = [
+        (f"{G01_TXT} Rozepiš odvození S ⇒* 000111 po přímých přepisech (u = vxw, z = vyw).",
+         "krok 1: S, v = e, x = S, w = e, pravidlo 1 → 0S1\n"
+         "krok 2: 0S1, v = 0, x = S, w = 1, pravidlo 1 → 00S11\n"
+         "krok 3: 00S11, v = 00, x = S, w = 11, pravidlo 2 → 000111\n"
+         f"S ⇒(1) 0S1 ⇒(1) 00S11 ⇒(2) 000111, tedy 000111 ∈ L(G). {CV}"),
+        (f"{G3_TXT} Odvoď S ⇒* caabbcbac.",
+         "S ⇒(1) SaBC ⇒(1) SaBCaBC ⇒(2) aBCaBCaBC\n"
+         "⇒(7) aCBaBCaBC ⇒(5) CaBaBCaBC ⇒(10) caBaBCaBC\n"
+         "⇒(4) caaBBCaBC ⇒(9) caabBCaBC ⇒(9) caabbCaBC\n"
+         "⇒(10) caabbcaBC ⇒(3) caabbcBaC ⇒(10) caabbcBac ⇒(9) caabbcbac\n"
+         "13 kroků, výsledek jen z terminálů, tedy caabbcbac ∈ L(G). Pořadí kroků je Chytilovo (Př. 3.1.6, s. 120–121), "
+         f"každý krok ověřen výpočtem. {CV}"),
+    ]
+    return c, i, r
+
 
 def main():
     verify()
+    verify_cviceni()
     groups = [("choice", choice()), ("input", inputs()), ("reveal", reveal())]
     qs, longest = build(groups, random.Random(112), "7")
     # značení slov u, z se musí vysvětlit dřív než přímý přepis u ⇒ z, který je používá
@@ -592,6 +704,13 @@ def main():
     qs.insert(1, qs.pop(40))
     for i, q in enumerate(qs, 1):
         q["number"], q["id"] = i, f"7-{i}"
+    # cvičení 19. 11. na konec: id 7-73 a dál, předchozích 72 otázek se nesmí změnit (klíče uloženého postupu)
+    c, i, r = cviceni()
+    extra, _ = build([("choice", c), ("input", i), ("reveal", r)], random.Random(1119), "7")
+    for k, q in enumerate(extra, len(qs) + 1):
+        q["number"], q["id"] = k, f"7-{k}"
+    check(len({q["text"] for q in qs + extra}) == len(qs) + len(extra), "duplicitní text otázky")
+    qs += extra
     other = {q["id"] for p in (HERE / "banky").glob("*.json") if p.name != "07-2026-11-12.json"
              for q in json.loads(p.read_text(encoding="utf-8"))["questions"]}
     check(not {q["id"] for q in qs} & other, "id otázek musí být unikátní napříč přednáškami")
