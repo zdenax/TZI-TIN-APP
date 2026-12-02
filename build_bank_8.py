@@ -10,7 +10,7 @@ uvedeno v souladu se Směrnicí rektora UJEP č. 7/2026 (dobrovolně).
 Obsah je jen to, co je ve výpiscích přednášky 19. 11. 2026 (vault TZI1: Prednasky/2026-11-19-zasobnikove-automaty),
 včetně označených doplňků „Doplněno z Claude“ ověřených proti Chytilovi (Automaty a gramatiky, kap. 4.4,
 s. 164–171). Látka z calloutu „Nad rámec přednášky“ (Lemma 4.4.6, Def. 4.4.10, věty čl. 4.5) a úlohy z Barilly
-(vyučující je nezadal) se nepoužívají. Rychlokurz 08z-rychlokurz je zvláštní režim a zůstává beze změny.
+(vyučující je nezadal) se nepoužívají.
 Odkazy na čísla definic, lemmat a stran jsou jen ve vysvětlení a řešení, ne v textu otázky ani v možnostech
 (hlídá ZAKAZ). Kroky, obsah zásobníku, přijetí slov, jazyky a determinismus se počítají simulací všech výpočtů
 a ověřují nezávisle (předpis jazyka, hodnoty z výpisků), ne ručně v JSON. Skript hlídá i délku možností

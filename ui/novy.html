@@ -661,7 +661,7 @@ let session = null;
 let typeFilter = 'all';
 
 let queue = [], idx = 0, history = [], checked = false, suddenDeath = false;
-let theoryPhase = false, theoryRead = new Set(); // rychlokurz: nejdřív výklad, pak otázka bez něj
+let theoryPhase = false, theoryRead = new Set(); // nejdřív výklad (pole theory), pak otázka bez něj; žádná banka ho teď nemá
 let selected = new Set(), modalMode = 'random', studyMode = false, studyPicks = [];
 let examMode = false, examTimer = null, examEndTime = 0;
 let optOrder = {};    // q.id → zamíchané původní klíče možností, stálé po celou sadu (i po „Předchozí“)
@@ -1104,7 +1104,7 @@ function renderQ() {
   const lec = q.id.split('-')[0];
   $('q-src').textContent = isRecall(q) ? `Doplňovačka · ${q.category} · otázka ${q.number}`
     : `${lec}. přednáška · otázka ${q.number}` + (isReveal(q) ? ' · zadání na rozbor' : isInput(q) ? ' · příklad na výsledek' : ' · teorie');
-  $('q-theory').innerHTML = q.theory ? q.theory.split('\n').map(r => `<p>${fmt(r)}</p>`).join('') : ''; // výklad před otázkou (rychlokurz)
+  $('q-theory').innerHTML = q.theory ? q.theory.split('\n').map(r => `<p>${fmt(r)}</p>`).join('') : ''; // výklad před otázkou (pole theory)
   const t = $('q-text'); t.innerHTML = fmtZadani(q.text); t.className = 'question-text' + (q.type === 'input' ? ' calc' : '');
   $('q-hint').textContent = isRecall(q) ? `Očekáváno: ${wordsLabel(q.words)}` + (q.hint ? `. ${q.hint}` : '')
     : isInput(q) ? (q.hint || '') : (q.correct.length > 1 ? '(Vyberte více správných odpovědí)' : '');

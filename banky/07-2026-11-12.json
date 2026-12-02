@@ -930,6 +930,122 @@
    "solution": "Vezmi libovolné odvození u = u₁ ⇒ … ⇒ uₙ = z. Není-li minimální, existují i < j s uᵢ = uⱼ. Úsek uᵢ ⇒ … ⇒ uⱼ vypustíme a nahradíme slovem uᵢ; dostaneme kratší odvození téhož z. Odvození je konečné, takže po konečně mnoha krocích zbude odvození bez opakování, tedy minimální. Chytil, Lemma 3.1.4, s. 119. Přednáška 12. 11.",
    "number": 72,
    "id": "7-72"
+  },
+  {
+   "type": "choice",
+   "text": "Která gramatika (Π = {S}, Σ = {0, 1}) generuje přesně {0ⁿ1ⁿ; n ≥ 1}?",
+   "options": {
+    "A": "S → 0S1, S → e",
+    "B": "S → 01S, S → 01",
+    "C": "S → 0S, S → S1, S → 01",
+    "D": "S → 0S1, S → 01"
+   },
+   "correct": [
+    "D"
+   ],
+   "explanation": "S → e přidá prázdné slovo; 0S a S1 zvlášť rozbijí počty (vznikne 001); 01S, 01 dá slova 01, 0101, … Ověřeno výpočtem do délky 10. Cvičení 19. 11.",
+   "number": 73,
+   "id": "7-73"
+  },
+  {
+   "type": "choice",
+   "text": "Jak upravit gramatiku, aby generovala {0ⁿ1²ⁿ; n ≥ 1} (za každou nulu dvě jedničky)?",
+   "options": {
+    "A": "S → 0S1, S → 011",
+    "B": "S → 0S11, S → e",
+    "C": "S → 0S11, S → 011",
+    "D": "S → 00S1, S → 001"
+   },
+   "correct": [
+    "C"
+   ],
+   "explanation": "Každá 0 musí přinést dvě 1 a nejkratší slovo je 011. S → 0S1 s S → 011 dá 0ⁿ1ⁿ⁺¹ (00111), 00S1 obrací poměr na 0²ⁿ1ⁿ, S → e přidá prázdné slovo. Ověřeno výpočtem do délky 12. Cvičení 19. 11.",
+   "number": 74,
+   "id": "7-74"
+  },
+  {
+   "type": "choice",
+   "text": "Gramatika pro stejný počet a, b, c prohazuje sousední symboly (aB → Ba, BC → CB). Proč prohazuje neterminály B a C, a ne rovnou terminály b a c?",
+   "options": {
+    "A": "Terminál se v gramatice smí objevit jen na pravé straně pravidla.",
+    "B": "Levá strana pravidla musí obsahovat neterminál, ab → ba dovolené není.",
+    "C": "Prohazování terminálů by z gramatiky udělalo gramatiku typu 0.",
+    "D": "Pravidla s terminály vlevo by nešlo použít na slovo z Σ*."
+   },
+   "correct": [
+    "B"
+   ],
+   "explanation": "V generativní gramatice musí mít každé pravidlo vlevo neterminál; dvojice aB, aC, BC ho obsahují. Terminál vlevo být smí (aB → Ba), jen ne sám. Typ 0 je gramatika tak jako tak. Chytil, Def. 3.1.5, s. 119; gramatika je Chytilův Př. 3.1.6 bod 2, s. 120–121. Cvičení 19. 11.",
+   "number": 75,
+   "id": "7-75"
+  },
+  {
+   "type": "choice",
+   "text": "Jakého typu je gramatika pro 0ⁿ1ⁿ (S → 0S1, S → 01) a jakého gramatika pro stejný počet a, b, c (s prohazováním aB → Ba, BC → CB)?",
+   "options": {
+    "A": "První typ 2 (bezkontextová), druhá typ 1 (kontextová).",
+    "B": "První typ 3 (regulární), druhá typ 0 (obecná).",
+    "C": "První typ 2 (bezkontextová), druhá typ 0 (obecná).",
+    "D": "První typ 3 (regulární), druhá typ 1 (kontextová)."
+   },
+   "correct": [
+    "C"
+   ],
+   "explanation": "0ⁿ1ⁿ: obě pravidla X → γ, regulární není (v 0S1 je za S terminál). Stejný počet a, b, c: prohození aB → Ba nemá tvar αXβ → αγβ (mění se obě pozice), proto typ 0. Chytil, Def. 3.2.1, s. 124. Cvičení 19. 11.",
+   "number": 76,
+   "id": "7-76"
+  },
+  {
+   "type": "input",
+   "text": "Gramatika pro 0ⁿ1ⁿ: Π = {S}, Σ = {0, 1}, pravidla (1) S → 0S1, (2) S → 01. Napiš čísla pravidel odvození S ⇒* 000111.",
+   "hint": "čísla pravidel v pořadí použití, bez mezer, např. 312",
+   "answer": "112",
+   "solution": "S ⇒(1) 0S1 ⇒(1) 00S11 ⇒(2) 000111. Tedy S ⇒* 000111 a 000111 ∈ L(G). Cvičení 19. 11.",
+   "number": 77,
+   "id": "7-77"
+  },
+  {
+   "type": "input",
+   "text": "Gramatika pro 0ⁿ1ⁿ: Π = {S}, Σ = {0, 1}, pravidla (1) S → 0S1, (2) S → 01. Kolik kroků má odvození slova 0000011111?",
+   "hint": "číslo",
+   "answer": "5",
+   "solution": "4× pravidlo 1 a 1× pravidlo 2: S ⇒ 0S1 ⇒ 00S11 ⇒ 000S111 ⇒ 0000S1111 ⇒ 0000011111. Ověřeno výpočtem. Cvičení 19. 11.",
+   "number": 78,
+   "id": "7-78"
+  },
+  {
+   "type": "input",
+   "text": "Gramatika pro stejný počet a, b, c: Π = {S, B, C}, Σ = {a, b, c}, pravidla (1) S → SaBC, (2) S → aBC, (3) aB → Ba, (4) Ba → aB, (5) aC → Ca, (6) Ca → aC, (7) BC → CB, (8) CB → BC, (9) B → b, (10) C → c. Napiš čísla pravidel odvození S ⇒ aBC ⇒ aCB ⇒ CaB ⇒ caB ⇒ cab.",
+   "hint": "čísla pravidel v pořadí použití oddělená mezerou, např. 2 10 9",
+   "answer": "2 7 5 10 9",
+   "solution": "S ⇒(2) aBC ⇒(7) aCB ⇒(5) CaB ⇒(10) caB ⇒(9) cab. Ověřeno výpočtem. Cvičení 19. 11.",
+   "number": 79,
+   "id": "7-79"
+  },
+  {
+   "type": "input",
+   "text": "Gramatika pro stejný počet a, b, c: Π = {S, B, C}, Σ = {a, b, c}, pravidla (1) S → SaBC, (2) S → aBC, (3) aB → Ba, (4) Ba → aB, (5) aC → Ca, (6) Ca → aC, (7) BC → CB, (8) CB → BC, (9) B → b, (10) C → c. Kolik kroků má nejkratší odvození slova abcabc?",
+   "hint": "číslo",
+   "answer": "6",
+   "solution": "S ⇒(1) SaBC ⇒(2) aBCaBC ⇒(9) abCaBC ⇒(10) abcaBC ⇒(9) abcabC ⇒(10) abcabc. Prohazovat netřeba. Ověřeno prohledáním všech odvození. Cvičení 19. 11.",
+   "number": 80,
+   "id": "7-80"
+  },
+  {
+   "type": "input",
+   "reveal": true,
+   "text": "Gramatika pro 0ⁿ1ⁿ: Π = {S}, Σ = {0, 1}, pravidla (1) S → 0S1, (2) S → 01. Rozepiš odvození S ⇒* 000111 po přímých přepisech (u = vxw, z = vyw).",
+   "solution": "krok 1: S, v = e, x = S, w = e, pravidlo 1 → 0S1\nkrok 2: 0S1, v = 0, x = S, w = 1, pravidlo 1 → 00S11\nkrok 3: 00S11, v = 00, x = S, w = 11, pravidlo 2 → 000111\nS ⇒(1) 0S1 ⇒(1) 00S11 ⇒(2) 000111, tedy 000111 ∈ L(G). Cvičení 19. 11.",
+   "number": 81,
+   "id": "7-81"
+  },
+  {
+   "type": "input",
+   "reveal": true,
+   "text": "Gramatika pro stejný počet a, b, c: Π = {S, B, C}, Σ = {a, b, c}, pravidla (1) S → SaBC, (2) S → aBC, (3) aB → Ba, (4) Ba → aB, (5) aC → Ca, (6) Ca → aC, (7) BC → CB, (8) CB → BC, (9) B → b, (10) C → c. Odvoď S ⇒* caabbcbac.",
+   "solution": "S ⇒(1) SaBC ⇒(1) SaBCaBC ⇒(2) aBCaBCaBC\n⇒(7) aCBaBCaBC ⇒(5) CaBaBCaBC ⇒(10) caBaBCaBC\n⇒(4) caaBBCaBC ⇒(9) caabBCaBC ⇒(9) caabbCaBC\n⇒(10) caabbcaBC ⇒(3) caabbcBaC ⇒(10) caabbcBac ⇒(9) caabbcbac\n13 kroků, výsledek jen z terminálů, tedy caabbcbac ∈ L(G). Pořadí kroků je Chytilovo (Př. 3.1.6, s. 120–121), každý krok ověřen výpočtem. Cvičení 19. 11.",
+   "number": 82,
+   "id": "7-82"
   }
  ]
 }
