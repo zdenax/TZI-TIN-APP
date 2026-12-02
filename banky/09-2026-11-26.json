@@ -5,233 +5,292 @@
  "questions": [
   {
    "type": "choice",
-   "text": "Co tvrdí věta, kterou přednáška začala (Chytil, Věta 4.5.1)?",
+   "text": "Co znamená zápis pravidel A → aAc | B?",
    "options": {
-    "A": "Ke každému bezkontextovému jazyku existuje deterministický ZA s jediným stavem a L = L(ℳ) koncovým stavem.",
-    "B": "Ke každému zásobníkovému automatu existuje regulární gramatika se stejným jazykem.",
-    "C": "Ke každému bezkontextovému jazyku L existuje nedeterministický ZA s jediným stavem, L = N(ℳ).",
-    "D": "Ke každému bezkontextovému jazyku existuje konečný automat s jediným stavem."
+    "A": "Jedno pravidlo A → aAcB, svislítko odděluje části pravé strany.",
+    "B": "Pravidlo A → aAc, kde B je počáteční symbol celé gramatiky.",
+    "C": "Dvě pravidla A → aAc a A → B, svislítko jen šetří řádky.",
+    "D": "Pravidlo A → aAc, které se smí použít, jen když nejde A → B."
    },
    "correct": [
     "C"
    ],
-   "explanation": "ℳ rozpoznává L prázdným zásobníkem. Opačný směr (ze ZA gramatika) je Věta 4.5.5. Chytil, Věta 4.5.1, s. 172 (ověřeno podle skenu). Přednáška 26. 11.",
+   "explanation": "Čísla nad alternativami (1, 2) jsou čísla pravidel; oba zápisy znamenají totéž. Přednáška 26. 11.",
    "number": 1,
    "id": "9-1"
   },
   {
    "type": "choice",
-   "text": "Jakým způsobem rozpoznává jazyk automat sestrojený z gramatiky podle Věty 4.5.1?",
+   "text": "Co platí pro každý bezkontextový jazyk L?",
    "options": {
-    "A": "Tím, že přečte celé slovo a na vrcholu zásobníku zůstane nějaký terminál.",
-    "B": "Tím, že na zásobníku zůstane počáteční symbol S.",
-    "C": "Koncovým stavem: po přečtení slova je ve stavu z F.",
-    "D": "Prázdným zásobníkem: slovo je přečtené a zásobník prázdný."
+    "A": "Rozpozná ho deterministický ZA s jediným stavem koncovým stavem.",
+    "B": "Rozpozná ho nedeterministický ZA s jediným stavem koncovým stavem.",
+    "C": "Rozpozná ho deterministický ZA s jediným stavem prázdným zásobníkem.",
+    "D": "Rozpozná ho nedeterministický ZA s jediným stavem prázdným zásobníkem."
    },
    "correct": [
     "D"
    ],
-   "explanation": "Proto L = N(ℳ) a F = ∅. Chytil, Věta 4.5.1, s. 172 (ověřeno podle skenu). Přednáška 26. 11.",
+   "explanation": "Z tabule: ∀L₂ ∃ℳ: L₂ = N(ℳ). Automat se sestrojí z bezkontextové gramatiky jazyka. Chytil, Věta 4.5.1 a důkaz, s. 172–173 (ověřeno podle skenu). Přednáška 26. 11.",
    "number": 2,
    "id": "9-2"
   },
   {
    "type": "choice",
-   "text": "Kolik stavů má zásobníkový automat z konstrukce podle Věty 4.5.1?",
+   "text": "Kolik stavů má zásobníkový automat sestrojený z bezkontextové gramatiky?",
    "options": {
-    "A": "Dva stavy: počáteční q₀ a koncový stav, do kterého přejde po přečtení.",
-    "B": "Tolik stavů, kolik má gramatika neterminálů; každý neterminál má svůj stav.",
-    "C": "Jediný stav q; všechnu potřebnou informaci nese zásobník.",
-    "D": "Tolik stavů, kolik má gramatika pravidel."
+    "A": "Dva stavy: počáteční q₀ a koncový q_f.",
+    "B": "Jeden stav za každý neterminál gramatiky.",
+    "C": "Jediný stav q; vše potřebné nese zásobník.",
+    "D": "Jeden stav za každé pravidlo gramatiky."
    },
    "correct": [
     "C"
    ],
-   "explanation": "ℳ = ({q}, Σ, Π ∪ Σ, δ, q, S, ∅). Chytil, Věta 4.5.1, s. 172 (ověřeno podle skenu). Přednáška 26. 11.",
+   "explanation": "ℳ = ({q}, Σ, Π ∪ Σ, δ, q, S, ∅). Chytil, Věta 4.5.1 a důkaz, s. 172–173 (ověřeno podle skenu). Přednáška 26. 11.",
    "number": 3,
    "id": "9-3"
   },
   {
    "type": "choice",
-   "text": "Jaká je zásobníková abeceda Γ automatu sestrojeného z gramatiky (Π, Σ, S, P)?",
+   "text": "Jakou zásobníkovou abecedu Γ má automat sestrojený z gramatiky (Π, Σ, S, P)?",
    "options": {
-    "A": "Γ = Π ∪ Σ: do zásobníku se píšou neterminály i terminály.",
-    "B": "Γ = Π × Σ: v zásobníku jsou uspořádané dvojice neterminál a terminál.",
-    "C": "Γ = Σ: do zásobníku se píšou jen terminály.",
-    "D": "Γ = Π: do zásobníku se píšou jen neterminály, terminály se čtou ze vstupu."
+    "A": "Γ = Π ∪ Σ, neterminály i terminály.",
+    "B": "Γ = Π ∪ {Z₀}, neterminály a dno Z₀.",
+    "C": "Γ = Σ, jen terminály gramatiky.",
+    "D": "Γ = Π, jen neterminály gramatiky."
    },
    "correct": [
     "A"
    ],
-   "explanation": "Pravé strany pravidel obsahují obojí. Chytil, Věta 4.5.1, s. 172 (ověřeno podle skenu). Přednáška 26. 11.",
+   "explanation": "Do zásobníku se píšou pravé strany pravidel a ty obsahují neterminály i terminály. Chytil, Věta 4.5.1 a důkaz, s. 172–173 (ověřeno podle skenu). Přednáška 26. 11.",
    "number": 4,
    "id": "9-4"
   },
   {
    "type": "choice",
-   "text": "Co je počáteční symbol zásobníku Z₀ automatu sestrojeného z gramatiky (Π, Σ, S, P)?",
+   "text": "Co je počáteční zásobníkový symbol Z₀ automatu sestrojeného z gramatiky (Π, Σ, S, P)?",
    "options": {
-    "A": "První symbol vstupního slova.",
+    "A": "Prázdné slovo e, zásobník je prázdný.",
     "B": "Počáteční symbol gramatiky S.",
-    "C": "Stav q.",
-    "D": "Prázdné slovo e."
+    "C": "První symbol vstupního slova.",
+    "D": "Nový symbol, který v gramatice není."
    },
    "correct": [
     "B"
    ],
-   "explanation": "Výpočet začíná se S v zásobníku, tak jako derivace začíná od S. Chytil, Věta 4.5.1, s. 172 (ověřeno podle skenu). Přednáška 26. 11.",
+   "explanation": "Výpočet začíná se S v zásobníku, tak jako derivace začíná od S. Chytil, Věta 4.5.1 a důkaz, s. 172–173 (ověřeno podle skenu). Přednáška 26. 11.",
    "number": 5,
    "id": "9-5"
   },
   {
    "type": "choice",
-   "text": "Proč má automat z Věty 4.5.1 množinu koncových stavů F = ∅?",
+   "text": "Jak rozpoznává jazyk zásobníkový automat sestrojený z bezkontextové gramatiky?",
    "options": {
-    "A": "Automat s F = ∅ nepřijímá žádné slovo, jazyk je prázdný.",
-    "B": "F = ∅ znamená, že přijímá každé slovo nad Σ.",
-    "C": "Rozpoznává prázdným zásobníkem, takže F je nepodstatná.",
-    "D": "Jediný stav nesmí být současně počáteční a koncový."
+    "A": "Koncovým stavem: slovo je přečtené a automat je ve stavu z F.",
+    "B": "Prázdným zásobníkem: zásobník je prázdný, i když vstup zbývá.",
+    "C": "Prázdným zásobníkem: slovo je přečtené a zásobník prázdný.",
+    "D": "Koncovým stavem: v zásobníku zůstal jen počáteční symbol S."
    },
    "correct": [
     "C"
    ],
-   "explanation": "U rozpoznávání prázdným zásobníkem se F obvykle klade ∅ (přednáška 19. 11.). Chytil, Věta 4.5.1, s. 172 (ověřeno podle skenu). Přednáška 26. 11.",
+   "explanation": "Proto L = N(ℳ). Zásobník se vyprázdní, až když je celé slovo vygenerované a přečtené. Chytil, Věta 4.5.1 a důkaz, s. 172–173 (ověřeno podle skenu). Přednáška 26. 11.",
    "number": 6,
    "id": "9-6"
   },
   {
    "type": "choice",
-   "text": "Co dělá instrukce typu 1, δ(q, e, D) = {(q, η); D → η je pravidlo z P}?",
+   "text": "Proč má zásobníkový automat sestrojený z gramatiky množinu koncových stavů F = ∅?",
    "options": {
-    "A": "Přidá neterminál D pod vrchol zásobníku a vstup přitom vůbec nečte.",
-    "B": "Přečte ze vstupu celé slovo η a neterminál D nechá v zásobníku.",
-    "C": "Bez čtení vstupu nahradí neterminál D na vrcholu pravou stranou η některého pravidla.",
-    "D": "Přečte ze vstupu symbol D a ze zásobníku ho odebere, stav se nemění."
+    "A": "Jediný stav nesmí být počáteční i koncový zároveň.",
+    "B": "F = ∅ znamená, že přijme každé slovo nad Σ.",
+    "C": "Přijímá prázdným zásobníkem, F je nepodstatná.",
+    "D": "S F = ∅ nepřijme žádné slovo, jazyk je prázdný."
    },
    "correct": [
     "C"
    ],
-   "explanation": "V každém kroku se buď nahrazuje vrchní symbol řetězcem (typ 1), nebo se odebírá (typ 2). Chytil, s. 172. Přednáška 26. 11.",
+   "explanation": "U přijímání prázdným zásobníkem se F obvykle klade ∅ (přednáška 19. 11.). Chytil, Věta 4.5.1 a důkaz, s. 172–173 (ověřeno podle skenu). Přednáška 26. 11.",
    "number": 7,
    "id": "9-7"
   },
   {
    "type": "choice",
-   "text": "Co dělá instrukce typu 2, δ(q, a, a) = {(q, e)} pro a ∈ Σ?",
+   "text": "Co udělá instrukce δ(q, e, D) = {(q, η); D → η ∈ P}, je-li na vrcholu zásobníku neterminál D?",
    "options": {
-    "A": "Nahradí terminál a pravou stranou pravidla, ve kterém a vystupuje.",
-    "B": "Je-li na vrcholu terminál a a na vstupu také a, přečte ho a ze zásobníku odebere.",
-    "C": "Přeskočí a na vstupu bez čtení a obsah zásobníku nechá beze změny.",
-    "D": "Je-li na vrcholu a, přidá na zásobník další a a přečte symbol ze vstupu."
+    "A": "Bez čtení vstupu přidá nad D pravou stranu η jednoho pravidla pro D.",
+    "B": "Bez čtení vstupu nahradí D pravou stranou η jednoho pravidla pro D.",
+    "C": "Bez čtení vstupu nahradí D pravými stranami všech pravidel pro D.",
+    "D": "Přečte symbol ze vstupu a D nahradí pravou stranou η pravidla pro D."
    },
    "correct": [
     "B"
    ],
-   "explanation": "Jde o „odškrtnutí“ už vygenerovaného terminálu proti vstupu. Chytil, s. 172. Přednáška 26. 11.",
+   "explanation": "Instrukce typu 1, krok bez čtení (e-krok). První symbol η je pak nový vrchol. Chytil, Věta 4.5.1 a důkaz, s. 172–173 (ověřeno podle skenu). Přednáška 26. 11.",
    "number": 8,
    "id": "9-8"
   },
   {
    "type": "choice",
-   "text": "Proč je automat sestrojený podle Věty 4.5.1 nedeterministický?",
+   "text": "Co udělá instrukce δ(q, a, a) = {(q, e)} pro terminál a ∈ Σ?",
    "options": {
-    "A": "Protože instrukce typu 2 nečtou vstup a zásobník mění bez čtení.",
-    "B": "Protože má jediný stav, a ten se během celého výpočtu nemůže změnit na jiný stav.",
-    "C": "Protože F = ∅, takže automat neví, kdy má výpočet ukončit.",
-    "D": "Pro jeden neterminál může být víc pravidel, δ(q, e, D) má pak víc dvojic."
+    "A": "Je-li a na vrcholu, odebere ho a vstup přitom vůbec nečte.",
+    "B": "Je-li a na vrcholu i na vstupu, přečte ho a nad vrchol přidá a.",
+    "C": "Je-li a na vstupu, přečte ho a zásobník nechá beze změny.",
+    "D": "Je-li a na vrcholu i na vstupu, přečte ho a z vrcholu odebere."
    },
    "correct": [
     "D"
    ],
-   "explanation": "Automat si „vybírá“, kterým pravidlem neterminál přepíše; přijme, když aspoň jedna volba vede k prázdnému zásobníku. Chytil, Věta 4.5.1, s. 172 (ověřeno podle skenu). Přednáška 26. 11.",
+   "explanation": "Instrukce typu 2: „odškrtnutí“ už vygenerovaného terminálu proti vstupu. Neshoduje-li se vrchol se vstupem, tahle větev výpočtu končí. Chytil, Věta 4.5.1 a důkaz, s. 172–173 (ověřeno podle skenu). Přednáška 26. 11.",
    "number": 9,
    "id": "9-9"
   },
   {
-   "type": "choice",
-   "text": "Čemu odpovídá výpočet automatu sestrojeného podle Věty 4.5.1?",
-   "options": {
-    "A": "Pravé derivaci: přepisuje se vždy nejpravější neterminál.",
-    "B": "Levé derivaci podle gramatiky: krok typu 1 = přepis nejlevějšího neterminálu.",
-    "C": "Derivaci pozpátku: od přečteného slova postupně zpět až k počátečnímu symbolu gramatiky S.",
-    "D": "Žádné derivaci, automat jen porovnává počty symbolů ve slově."
-   },
-   "correct": [
-    "B"
-   ],
-   "explanation": "Přečtená část vstupu + obsah zásobníku je vždy větná forma levé derivace. Chytil, důkaz Věty 4.5.1, s. 172–173. Přednáška 26. 11.",
+   "type": "input",
+   "text": "Gramatika: Π = {A, B}, Σ = {a, b, c}, pravidla (1) A → aAc, (2) A → B, (3) B → bBc, (4) B → e. Počáteční symbol je A. Kolik instrukcí vznikne konstrukcí zásobníkového automatu z této gramatiky? (Každou dvojici v δ(q, e, D) počítej zvlášť.)",
+   "hint": "číslo",
+   "answer": "7",
+   "solution": "Typ 1: jedna dvojice za každé pravidlo, δ(q, e, A) = {(q, aAc), (q, B)}, δ(q, e, B) = {(q, bBc), (q, e)}. Typ 2: jedna za každý terminál, δ(q, a, a), δ(q, b, b), δ(q, c, c), vše = {(q, e)}. Celkem 4 + 3 = 7. Přednáška 26. 11.",
    "number": 10,
    "id": "9-10"
   },
   {
-   "type": "input",
-   "text": "Gramatika z přednášky: Π = {A, B}, Σ = {a, b, c}, pravidla (1) A → aAc, (2) A → B, (3) B → bBc, (4) B → e. Počáteční symbol S = A. Kolik instrukcí typu 1 a typu 2 dohromady vznikne konstrukcí podle Věty 4.5.1? (Každou dvojici v δ(q, e, D) počítej zvlášť.)",
-   "hint": "číslo",
-   "answer": "7",
-   "solution": "Typ 1: čtyři dvojice, jedna z každého pravidla, δ(q, e, A) = {(q, aAc), (q, B)}, δ(q, e, B) = {(q, bBc), (q, e)}. Typ 2: jedna pro každý terminál, δ(q, a, a), δ(q, b, b), δ(q, c, c), vše = {(q, e)}. Celkem 4 + 3 = 7. Přednáška 26. 11.",
+   "type": "choice",
+   "text": "Proč je zásobníkový automat sestrojený z gramatiky obecně nedeterministický?",
+   "options": {
+    "A": "Má jediný stav, takže z něj vede víc přechodů zpátky do stejného stavu.",
+    "B": "Pro jeden neterminál bývá víc pravidel, δ(q, e, D) má pak víc dvojic.",
+    "C": "Instrukce typu 1 vstup nečtou, kdežto instrukce typu 2 vstup čtou.",
+    "D": "F = ∅, takže automat neví, ve kterém kroku má výpočet ukončit."
+   },
+   "correct": [
+    "B"
+   ],
+   "explanation": "Automat si „vybírá“, kterým pravidlem neterminál přepíše; přijme, když aspoň jedna volba vede k prázdnému zásobníku. Typ 1 a typ 2 si nekonkurují: typ 1 jde jen s neterminálem nahoře, typ 2 jen s terminálem. Chytil, Věta 4.5.1 a důkaz, s. 172–173 (ověřeno podle skenu). Přednáška 26. 11.",
    "number": 11,
    "id": "9-11"
   },
   {
-   "type": "input",
-   "text": "Gramatika z přednášky: Π = {A, B}, Σ = {a, b, c}, pravidla (1) A → aAc, (2) A → B, (3) B → bBc, (4) B → e. Počáteční symbol S = A. Levá derivace A ⇒* bbcc: napiš čísla použitých pravidel.",
-   "hint": "čísla pravidel v pořadí použití, bez mezer, např. 312",
-   "answer": "2334",
-   "solution": "A ⇒ B (2) ⇒ bBc (3) ⇒ bbBcc (3) ⇒ bbcc (4). Ověřeno výpočtem. Přednáška 26. 11.",
+   "type": "choice",
+   "text": "Co je levá derivace?",
+   "options": {
+    "A": "Odvození, které v každém kroku přepíše nejlevější neterminál.",
+    "B": "Odvození, které používá pravidla v pořadí jejich čísel.",
+    "C": "Odvození, které slovo skládá od posledního písmene k prvnímu.",
+    "D": "Odvození, které v každém kroku přepíše nejpravější neterminál."
+   },
+   "correct": [
+    "A"
+   ],
+   "explanation": "A ⇒ B ⇒ bBc ⇒ bbBcc ⇒ bbcc: ve větné formě je vždy jen jeden neterminál, je tedy i nejlevější. Chytil, s. 172–173. Přednáška 26. 11.",
    "number": 12,
    "id": "9-12"
   },
   {
    "type": "input",
-   "text": "Gramatika z přednášky: Π = {A, B}, Σ = {a, b, c}, pravidla (1) A → aAc, (2) A → B, (3) B → bBc, (4) B → e. Počáteční symbol S = A. Instrukce jsou číslované 1–4 podle pravidel a 5, 6, 7 = δ(q, a, a), δ(q, b, b), δ(q, c, c). Kolik kroků má výpočet automatu, který přijme slovo bbcc?",
-   "hint": "číslo",
-   "answer": "8",
-   "solution": "(q, bbcc, A) ⊢ (q, bbcc, B) ⊢ (q, bbcc, bBc) ⊢ (q, bcc, Bc) ⊢ (q, bcc, bBcc) ⊢ (q, cc, Bcc) ⊢ (q, cc, cc) ⊢ (q, c, c) ⊢ (q, e, e). Čtyři kroky typu 1 (pravidla derivace) a čtyři typu 2 (jeden na každé písmeno). Ověřeno simulací. Přednáška 26. 11.",
+   "text": "Gramatika: Π = {A, B}, Σ = {a, b, c}, pravidla (1) A → aAc, (2) A → B, (3) B → bBc, (4) B → e. Počáteční symbol je A. Levá derivace A ⇒* bbcc: napiš čísla použitých pravidel.",
+   "hint": "čísla pravidel v pořadí použití, bez mezer, např. 312",
+   "answer": "2334",
+   "solution": "A ⇒ B (2) ⇒ bBc (3) ⇒ bbBcc (3) ⇒ bbcc (4). Ověřeno výpočtem. Přednáška 26. 11.",
    "number": 13,
    "id": "9-13"
   },
   {
-   "type": "input",
-   "text": "Gramatika z přednášky: Π = {A, B}, Σ = {a, b, c}, pravidla (1) A → aAc, (2) A → B, (3) B → bBc, (4) B → e. Počáteční symbol S = A. Instrukce jsou číslované 1–4 podle pravidel a 5, 6, 7 = δ(q, a, a), δ(q, b, b), δ(q, c, c). Napiš čísla instrukcí výpočtu, který přijme slovo bbcc.",
-   "hint": "čísla instrukcí v pořadí, bez mezer",
-   "answer": "23636477",
-   "solution": "(q, bbcc, A) ⊢ (q, bbcc, B) ⊢ (q, bbcc, bBc) ⊢ (q, bcc, Bc) ⊢ (q, bcc, bBcc) ⊢ (q, cc, Bcc) ⊢ (q, cc, cc) ⊢ (q, c, c) ⊢ (q, e, e). Instrukce 1–4 jdou v pořadí levé derivace (2, 3, 3, 4). Na tabuli jsou poslední dva kroky označené jako 4, správně je 7 (na vrcholu je c). Ověřeno simulací. Přednáška 26. 11.",
+   "type": "choice",
+   "text": "Čemu odpovídá výpočet zásobníkového automatu sestrojeného z bezkontextové gramatiky?",
+   "options": {
+    "A": "Derivaci pozpátku: od vstupního slova zpět k symbolu S.",
+    "B": "Pravé derivaci: krok typu 1 přepíše nejpravější neterminál.",
+    "C": "Libovolné derivaci: krok typu 1 přepíše kterýkoli neterminál.",
+    "D": "Levé derivaci: krok typu 1 přepíše nejlevější neterminál."
+   },
+   "correct": [
+    "D"
+   ],
+   "explanation": "Neterminál na vrcholu je nejlevější nepřečtený symbol. Přečtená část vstupu + obsah zásobníku je vždy jedna větná forma levé derivace. Chytil, Věta 4.5.1 a důkaz, s. 172–173 (ověřeno podle skenu). Přednáška 26. 11.",
    "number": 14,
    "id": "9-14"
   },
   {
    "type": "input",
-   "text": "Gramatika z přednášky: Π = {A, B}, Σ = {a, b, c}, pravidla (1) A → aAc, (2) A → B, (3) B → bBc, (4) B → e. Počáteční symbol S = A. Přijme automat sestrojený podle Věty 4.5.1 slovo abcc?",
-   "hint": "ano nebo ne (bez tečky)",
-   "answer": "ano",
-   "solution": "Ano: A ⇒ aAc ⇒ aBc ⇒ abBcc ⇒ abcc, tedy pravidla 1, 2, 3, 4, a automat výpočet napodobí. Jazyk gramatiky je aⁿbᵐcⁿ⁺ᵐ. Ověřeno simulací. Přednáška 26. 11.",
+   "text": "Gramatika: Π = {A, B}, Σ = {a, b, c}, pravidla (1) A → aAc, (2) A → B, (3) B → bBc, (4) B → e. Počáteční symbol je A. Instrukce jsou číslované 1–4 podle pravidel a 5, 6, 7 = δ(q, a, a), δ(q, b, b), δ(q, c, c). Kolik kroků má výpočet automatu, který přijme slovo bbcc?",
+   "hint": "číslo",
+   "answer": "8",
+   "solution": "(q, bbcc, A) ⊢ (q, bbcc, B) ⊢ (q, bbcc, bBc) ⊢ (q, bcc, Bc) ⊢ (q, bcc, bBcc) ⊢ (q, cc, Bcc) ⊢ (q, cc, cc) ⊢ (q, c, c) ⊢ (q, e, e). Čtyři kroky typu 1 (pravidla derivace) a čtyři typu 2 (jeden na každé písmeno). Ověřeno simulací. Přednáška 26. 11.",
    "number": 15,
    "id": "9-15"
   },
   {
    "type": "input",
-   "text": "Gramatika z přednášky: Π = {A, B}, Σ = {a, b, c}, pravidla (1) A → aAc, (2) A → B, (3) B → bBc, (4) B → e. Počáteční symbol S = A. Přijme automat sestrojený podle Věty 4.5.1 slovo abc?",
-   "hint": "ano nebo ne (bez tečky)",
-   "answer": "ne",
-   "solution": "Ne: každé a i každé b přidá jedno c, takže c musí být tolik, kolik je a a b dohromady (abcc). Žádná volba instrukcí nevede k prázdnému zásobníku. Ověřeno simulací. Přednáška 26. 11.",
+   "text": "Gramatika: Π = {A, B}, Σ = {a, b, c}, pravidla (1) A → aAc, (2) A → B, (3) B → bBc, (4) B → e. Počáteční symbol je A. Instrukce jsou číslované 1–4 podle pravidel a 5, 6, 7 = δ(q, a, a), δ(q, b, b), δ(q, c, c). Napiš čísla instrukcí výpočtu, který přijme slovo bbcc.",
+   "hint": "čísla instrukcí v pořadí, bez mezer",
+   "answer": "23636477",
+   "solution": "(q, bbcc, A) ⊢ (q, bbcc, B) ⊢ (q, bbcc, bBc) ⊢ (q, bcc, Bc) ⊢ (q, bcc, bBcc) ⊢ (q, cc, Bcc) ⊢ (q, cc, cc) ⊢ (q, c, c) ⊢ (q, e, e). Instrukce 1–4 jdou v pořadí levé derivace (2, 3, 3, 4). Na tabuli jsou poslední dva kroky označené jako 4, správně je 7 (na vrcholu je c). Ověřeno simulací. Přednáška 26. 11.",
    "number": 16,
    "id": "9-16"
   },
   {
    "type": "input",
-   "reveal": true,
-   "text": "Gramatika z přednášky: Π = {A, B}, Σ = {a, b, c}, pravidla (1) A → aAc, (2) A → B, (3) B → bBc, (4) B → e. Počáteční symbol S = A. Zapiš výpočet automatu nad slovem bbcc krok po kroku a u každého kroku vysvětli, proč je použita právě ta instrukce.",
-   "solution": "Vrchol zásobníku je vlevo. Situace (q, zbylý vstup, zásobník).\n1. (q, bbcc, A) ⊢(2) (q, bbcc, B)\n2. (q, bbcc, B) ⊢(3) (q, bbcc, bBc)\n3. (q, bbcc, bBc) ⊢(6) (q, bcc, Bc)\n4. (q, bcc, Bc) ⊢(3) (q, bcc, bBcc)\n5. (q, bcc, bBcc) ⊢(6) (q, cc, Bcc)\n6. (q, cc, Bcc) ⊢(4) (q, cc, cc)\n7. (q, cc, cc) ⊢(7) (q, c, c)\n8. (q, c, c) ⊢(7) (q, e, e)\nKrok 1: vstup začíná b; pravidlo 1 by dalo navrch a, které se s b nikdy neshoduje, proto pravidlo 2.\nKroky 2 a 4: B → bBc, protože vstup začíná b.\nKrok 6: vstup začíná c, pravidlo 3 by dalo navrch b, proto B → e.\nKroky 3, 5, 7, 8: na vrcholu terminál shodný se vstupem, přečíst a odebrat (6, 6, 7, 7).\nKonec (q, e, e): slovo přečtené, zásobník prázdný, bbcc ∈ N(ℳ). Ověřeno simulací. Přednáška 26. 11.",
+   "text": "Gramatika: Π = {A, B}, Σ = {a, b, c}, pravidla (1) A → aAc, (2) A → B, (3) B → bBc, (4) B → e. Počáteční symbol je A. Výpočet automatu nad bbcc je po pěti krocích v situaci (q, cc, Bcc). Které slovo levé derivace A ⇒* bbcc jí odpovídá? (Přečtená část vstupu + obsah zásobníku.)",
+   "hint": "slovo bez mezer, např. aAc",
+   "answer": "bbBcc",
+   "solution": "Přečteno bb, v zásobníku Bcc, dohromady bbBcc, třetí slovo derivace A ⇒ B ⇒ bBc ⇒ bbBcc ⇒ bbcc. Ověřeno simulací. Přednáška 26. 11.",
    "number": 17,
    "id": "9-17"
   },
   {
    "type": "input",
-   "reveal": true,
-   "text": "Gramatika: Π = {S}, Σ = {a, b}, pravidla (1) S → aSb, (2) S → e, (3) S → ab. Sestroj podle Věty 4.5.1 zásobníkový automat a zapiš jeho výpočet nad slovem aabb.",
-   "solution": "ℳ = ({q}, {a, b}, {S, a, b}, δ, q, S, ∅)\nTyp 1: δ(q, e, S) = {(q, aSb), (q, e), (q, ab)}\nTyp 2: δ(q, a, a) = {(q, e)}, δ(q, b, b) = {(q, e)}\nVýpočet: (q, aabb, S) ⊢ (q, aabb, aSb) ⊢ (q, abb, Sb) ⊢ (q, abb, abb) ⊢ (q, bb, bb) ⊢ (q, b, b) ⊢ (q, e, e)\n(třetí krok použil S → ab; šlo by i S → aSb a pak S → e). Ověřeno simulací. Úloha na procvičení konstrukce z přednášky 26. 11. (doplněno z Claude).",
+   "text": "Gramatika: Π = {A, B}, Σ = {a, b, c}, pravidla (1) A → aAc, (2) A → B, (3) B → bBc, (4) B → e. Počáteční symbol je A. Přijme zásobníkový automat sestrojený z této gramatiky slovo abcc?",
+   "hint": "ano nebo ne (bez tečky)",
+   "answer": "ano",
+   "solution": "Ano: A ⇒ aAc ⇒ aBc ⇒ abBcc ⇒ abcc, tedy pravidla 1, 2, 3, 4, a automat výpočet napodobí. Jazyk gramatiky je aⁿbᵐcⁿ⁺ᵐ. Ověřeno simulací. Přednáška 26. 11.",
    "number": 18,
    "id": "9-18"
+  },
+  {
+   "type": "input",
+   "text": "Gramatika: Π = {A, B}, Σ = {a, b, c}, pravidla (1) A → aAc, (2) A → B, (3) B → bBc, (4) B → e. Počáteční symbol je A. Přijme zásobníkový automat sestrojený z této gramatiky slovo abc?",
+   "hint": "ano nebo ne (bez tečky)",
+   "answer": "ne",
+   "solution": "Ne: každé a i každé b přidá jedno c, takže c musí být tolik, kolik je a a b dohromady (abcc). Žádná volba instrukcí nevede k prázdnému zásobníku. Ověřeno simulací. Přednáška 26. 11.",
+   "number": 19,
+   "id": "9-19"
+  },
+  {
+   "type": "input",
+   "text": "Gramatika: Π = {S}, Σ = {0, 1}, pravidla (1) S → 0S1, (2) S → 01. Kolik instrukcí má zásobníkový automat sestrojený z této gramatiky? (Každou dvojici v δ(q, e, S) počítej zvlášť.)",
+   "hint": "číslo",
+   "answer": "4",
+   "solution": "Typ 1: δ(q, e, S) = {(q, 0S1), (q, 01)}, dvě dvojice. Typ 2: δ(q, 0, 0) = {(q, e)}, δ(q, 1, 1) = {(q, e)}. Celkem 4. Cvičení 26. 11.",
+   "number": 20,
+   "id": "9-20"
+  },
+  {
+   "type": "input",
+   "text": "Gramatika: Π = {S}, Σ = {0, 1}, pravidla (1) S → 0S1, (2) S → 01. Instrukce 1, 2 jsou podle pravidel, 3 = δ(q, 0, 0), 4 = δ(q, 1, 1). Napiš čísla instrukcí výpočtu, který přijme slovo 0011.",
+   "hint": "čísla instrukcí v pořadí, bez mezer",
+   "answer": "132344",
+   "solution": "(q, 0011, S) ⊢(1) (q, 0011, 0S1) ⊢(3) (q, 011, S1) ⊢(2) (q, 011, 011) ⊢(3) (q, 11, 11) ⊢(4) (q, 1, 1) ⊢(4) (q, e, e). Kopíruje levou derivaci S ⇒ 0S1 ⇒ 0011. Ověřeno simulací. Cvičení 26. 11.",
+   "number": 21,
+   "id": "9-21"
+  },
+  {
+   "type": "input",
+   "reveal": true,
+   "text": "Gramatika: Π = {A, B}, Σ = {a, b, c}, pravidla (1) A → aAc, (2) A → B, (3) B → bBc, (4) B → e. Počáteční symbol je A. Zapiš výpočet automatu nad slovem bbcc krok po kroku a u každého kroku vysvětli, proč je použita právě ta instrukce.",
+   "solution": "Vrchol zásobníku je vlevo. Situace (q, zbylý vstup, zásobník).\n1. (q, bbcc, A) ⊢(2) (q, bbcc, B)\n2. (q, bbcc, B) ⊢(3) (q, bbcc, bBc)\n3. (q, bbcc, bBc) ⊢(6) (q, bcc, Bc)\n4. (q, bcc, Bc) ⊢(3) (q, bcc, bBcc)\n5. (q, bcc, bBcc) ⊢(6) (q, cc, Bcc)\n6. (q, cc, Bcc) ⊢(4) (q, cc, cc)\n7. (q, cc, cc) ⊢(7) (q, c, c)\n8. (q, c, c) ⊢(7) (q, e, e)\nKrok 1: vstup začíná b; pravidlo 1 by dalo navrch a, které se s b nikdy neshoduje, proto pravidlo 2.\nKroky 2 a 4: B → bBc, protože vstup začíná b.\nKrok 6: vstup začíná c, pravidlo 3 by dalo navrch b, proto B → e.\nKroky 3, 5, 7, 8: na vrcholu terminál shodný se vstupem, přečíst a odebrat (6, 6, 7, 7).\nKonec (q, e, e): slovo přečtené, zásobník prázdný, bbcc ∈ N(ℳ). Ověřeno simulací. Přednáška 26. 11.",
+   "number": 22,
+   "id": "9-22"
+  },
+  {
+   "type": "input",
+   "reveal": true,
+   "text": "Gramatika: Π = {S}, Σ = {0, 1}, pravidla (1) S → 0S1, (2) S → 01. Sestroj zásobníkový automat, který rozpoznává jazyk této gramatiky prázdným zásobníkem, a zapiš jeho výpočet nad slovem 0011.",
+   "solution": "ℳ = ({q}, {0, 1}, {S, 0, 1}, δ, q, S, ∅)\nTyp 1: δ(q, e, S) = {(q, 0S1), (q, 01)}\nTyp 2: δ(q, 0, 0) = {(q, e)}, δ(q, 1, 1) = {(q, e)}\nVýpočet: (q, 0011, S) ⊢ (q, 0011, 0S1) ⊢ (q, 011, S1) ⊢ (q, 011, 011) ⊢ (q, 11, 11) ⊢ (q, 1, 1) ⊢ (q, e, e)\nNa vrcholu S má automat dvě možnosti; v prvním kroku musí zvolit 0S1, ve třetím 01. Kdyby hned zvolil 01, po přečtení 01 by měl prázdný zásobník a na vstupu by zbylo 11. Přijato, protože aspoň jedna větev skončí s přečteným vstupem a prázdným zásobníkem. Ověřeno simulací. Cvičení 26. 11.",
+   "number": 23,
+   "id": "9-23"
   }
  ]
 }
