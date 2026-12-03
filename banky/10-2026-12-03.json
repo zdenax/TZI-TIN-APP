@@ -1,0 +1,647 @@
+{
+ "title": "Základy syntaktické analýzy",
+ "lecture": 10,
+ "date": "2026-12-03",
+ "questions": [
+  {
+   "type": "choice",
+   "text": "Co je Backusova–Naurova forma (BNF)?",
+   "options": {
+    "A": "Zásobníkový automat, který rozhoduje o slovech programovacího jazyka.",
+    "B": "Zápis bezkontextové gramatiky, který se blíží spíš zápisu programu.",
+    "C": "Algoritmus, který k danému slovu najde jeho derivační strom.",
+    "D": "Normální tvar bezkontextové gramatiky, kde pravidla mají dva neterminály."
+   },
+   "correct": [
+    "B"
+   ],
+   "explanation": "Pravidla jsou stejná jako v gramatice, mění se jen zápis. Chytil, s. 122 (BNF); GRAJA, čl. 7.2, s. 114. Přednáška 3. 12.",
+   "number": 1,
+   "id": "10-1"
+  },
+  {
+   "type": "choice",
+   "text": "Jak se v BNF zapisuje neterminál?",
+   "options": {
+    "A": "Slovem v lomených závorkách, např. ⟨číslice⟩.",
+    "B": "Slovem ve složených závorkách, např. {číslice}.",
+    "C": "Velkým písmenem, např. C, stejně jako v gramatice.",
+    "D": "Slovem v hranatých závorkách, např. [číslice]."
+   },
+   "correct": [
+    "A"
+   ],
+   "explanation": "Hranaté a složené závorky mají význam až v rozšířené BNF (EBNF). Chytil, s. 122 (BNF); GRAJA, čl. 7.2, s. 114. Přednáška 3. 12.",
+   "number": 2,
+   "id": "10-2"
+  },
+  {
+   "type": "choice",
+   "text": "Co v BNF znamená znak := (někde psaný ::=)?",
+   "options": {
+    "A": "Totéž co šipka → v pravidle gramatiky.",
+    "B": "Totéž co ⇒, jeden krok odvození slova.",
+    "C": "Přiřazení hodnoty proměnné jako v programu.",
+    "D": "Totéž co ⇒*, odvození v libovolném počtu kroků."
+   },
+   "correct": [
+    "A"
+   ],
+   "explanation": "⟨X⟩ := α znamená pravidlo X → α. Na přednášce :=, Chytil v příkladu píše ::=, význam je stejný. Chytil, s. 122 (BNF); GRAJA, čl. 7.2, s. 114. Přednáška 3. 12.",
+   "number": 3,
+   "id": "10-3"
+  },
+  {
+   "type": "choice",
+   "text": "Jak se v BNF zapíšou pravidla X → α₁, X → α₂, X → α₃?",
+   "options": {
+    "A": "Jedním zápisem ⟨X⟩ := α₁ | α₂ | α₃.",
+    "B": "Jedním zápisem ⟨X⟩ := α₁α₂α₃ za sebou.",
+    "C": "Jedním zápisem ⟨X⟩ := {α₁, α₂, α₃}.",
+    "D": "Třemi zápisy ⟨X⟩ := α₁, ⟨X⟩ := α₂, ⟨X⟩ := α₃."
+   },
+   "correct": [
+    "A"
+   ],
+   "explanation": "Pravidla se stejnou levou stranou se spojí, pravé strany oddělí svislítko. Chytil, s. 122 (BNF); GRAJA, čl. 7.2, s. 114. Přednáška 3. 12.",
+   "number": 4,
+   "id": "10-4"
+  },
+  {
+   "type": "choice",
+   "text": "Co znamená v rozšířené BNF (EBNF) zápis {α}?",
+   "options": {
+    "A": "α se na tom místě může, ale nemusí vyskytnout.",
+    "B": "α se na tom místě vyskytuje libovolněkrát, i nulakrát.",
+    "C": "α se na tom místě vyskytuje aspoň jednou, ale libovolněkrát.",
+    "D": "α se na tom místě vyskytuje právě jednou, ne víckrát."
+   },
+   "correct": [
+    "B"
+   ],
+   "explanation": "Odpovídá operaci iterace. „Může, ale nemusí“ je [α]. GRAJA, čl. 7.2, s. 114 (Chytil EBNF nemá). Přednáška 3. 12.",
+   "number": 5,
+   "id": "10-5"
+  },
+  {
+   "type": "choice",
+   "text": "Co znamená v EBNF zápis {α}ₙᵐ?",
+   "options": {
+    "A": "α se vyskytuje nejméně m× a nejvýše n×.",
+    "B": "α se vyskytuje přesně n·m×.",
+    "C": "α se vyskytuje nejméně n× a nejvýše m×.",
+    "D": "α se vyskytuje n× nebo m×, nic mezi tím."
+   },
+   "correct": [
+    "C"
+   ],
+   "explanation": "Odpovídá mocnině od n do m. GRAJA, čl. 7.2, s. 114 (Chytil EBNF nemá). Přednáška 3. 12.",
+   "number": 6,
+   "id": "10-6"
+  },
+  {
+   "type": "choice",
+   "text": "Čemu je v EBNF rovno [α]?",
+   "options": {
+    "A": "{α}₁, α se vyskytuje aspoň jednou.",
+    "B": "{α}₀¹, α se může, ale nemusí vyskytnout.",
+    "C": "{α}₀, α se vyskytuje libovolněkrát, i nulakrát.",
+    "D": "{α}₁¹, α se vyskytuje vždy právě jednou."
+   },
+   "correct": [
+    "B"
+   ],
+   "explanation": "[α] je nepovinná část. GRAJA, čl. 7.2, s. 114 (Chytil EBNF nemá). Přednáška 3. 12.",
+   "number": 7,
+   "id": "10-7"
+  },
+  {
+   "type": "choice",
+   "text": "Čemu odpovídá zápis ⟨A⟩ := {α}₁³?",
+   "options": {
+    "A": "⟨A⟩ := αα | ααα",
+    "B": "⟨A⟩ := e | α | αα | ααα",
+    "C": "⟨A⟩ := α | ααα",
+    "D": "⟨A⟩ := α | αα | ααα"
+   },
+   "correct": [
+    "D"
+   ],
+   "explanation": "Nejméně 1×, nejvýše 3×. Příklad z přednášky. Ověřeno výčtem. Přednáška 3. 12.",
+   "number": 8,
+   "id": "10-8"
+  },
+  {
+   "type": "input",
+   "text": "V EBNF je ⟨X⟩ := [a] b {c}₀². Kolik různých slov tento zápis popisuje?",
+   "hint": "číslo",
+   "answer": "6",
+   "solution": "[a] dvě možnosti (a nebo nic), b jednou, {c}₀² tři možnosti (nic, c, cc): 2 · 1 · 3 = 6 slov: b, ab, bc, abc, bcc, abcc. Ověřeno výčtem. GRAJA, čl. 7.2, s. 114 (Chytil EBNF nemá).",
+   "number": 9,
+   "id": "10-9"
+  },
+  {
+   "type": "choice",
+   "text": "Co je syntaktická analýza (podle dané bezkontextové gramatiky)?",
+   "options": {
+    "A": "Převod gramatiky do zápisu v BNF.",
+    "B": "Hledání derivačního stromu k danému slovu.",
+    "C": "Hledání gramatiky k danému zásobníkovému automatu.",
+    "D": "Generování všech slov jazyka dané gramatiky."
+   },
+   "correct": [
+    "B"
+   ],
+   "explanation": "Úkolem je rozhodnout, jestli slovo patří do jazyka, a když ano, najít jeho derivační strom (stejně dobře levou derivaci). Chytil, čl. 4.3, s. 159–160. Přednáška 3. 12.",
+   "number": 10,
+   "id": "10-10"
+  },
+  {
+   "type": "choice",
+   "text": "Co je expanze?",
+   "options": {
+    "A": "Přepis neterminálu na pravou stranu jeho pravidla.",
+    "B": "Přidání dalšího pravidla do gramatiky.",
+    "C": "Přečtení terminálu, který je zároveň na zásobníku.",
+    "D": "Nahrazení pravé strany pravidla jejím neterminálem."
+   },
+   "correct": [
+    "A"
+   ],
+   "explanation": "Neterminál se „rozšíří“ na řetězec podle pravidla. Tak se postupuje shora dolů. GRAJA, čl. 7.4, s. 115. Přednáška 3. 12.",
+   "number": 11,
+   "id": "10-11"
+  },
+  {
+   "type": "choice",
+   "text": "Co je krácení?",
+   "options": {
+    "A": "Terminál nahoře se shoduje se čteným znakem: přečíst a sundat.",
+    "B": "Neterminál nahoře se sundá a místo něj se položí pravá strana pravidla.",
+    "C": "Ze vstupu se přečte znak a položí se na vrchol zásobníku.",
+    "D": "Pravá strana pravidla nahoře se nahradí jeho levou stranou."
+   },
+   "correct": [
+    "A"
+   ],
+   "explanation": "„Odškrtnutí“ hotového terminálu proti vstupu; hlava jde o 1 dál. Termín podle Chytila, čl. 4.6, s. 184. Přednáška 3. 12.",
+   "number": 12,
+   "id": "10-12"
+  },
+  {
+   "type": "choice",
+   "text": "Co je redukce?",
+   "options": {
+    "A": "Řetězec nahoře je pravou stranou pravidla, nahradí se levou stranou.",
+    "B": "Z gramatiky se odstraní pravidla a neterminály, které nejdou použít.",
+    "C": "Neterminál nahoře se nahradí pravou stranou některého jeho pravidla.",
+    "D": "Terminál nahoře se shoduje se vstupem, přečte se a sundá."
+   },
+   "correct": [
+    "A"
+   ],
+   "explanation": "Opak expanze: řetězce zjednodušujeme na neterminály. Tak se postupuje zdola nahoru. GRAJA, čl. 7.5, s. 117; Chytil, s. 184. Přednáška 3. 12.",
+   "number": 13,
+   "id": "10-13"
+  },
+  {
+   "type": "choice",
+   "text": "Co je analytická gramatika?",
+   "options": {
+    "A": "Gramatika s pravidly obráceně; slovo patří do jazyka, když w ⇒* S.",
+    "B": "Gramatika, jejíž pravidla mají nalevo jen jeden neterminál.",
+    "C": "Gramatika, ve které má každý neterminál nejvýš jedno přepisovací pravidlo.",
+    "D": "Gramatika zapsaná v BNF, neterminály v lomených závorkách."
+   },
+   "correct": [
+    "A"
+   ],
+   "explanation": "Obrácením šipek z každé (generativní) gramatiky dostaneme analytickou se stejným jazykem. Používá se při analýze zdola nahoru. Chytil, Def. 3.1.8, s. 123–124. Přednáška 3. 12.",
+   "number": 14,
+   "id": "10-14"
+  },
+  {
+   "type": "choice",
+   "text": "Čím se liší levá a pravá derivace?",
+   "options": {
+    "A": "Levá používá pravidla podle čísel vzestupně, pravá sestupně.",
+    "B": "Levá přepisuje vždy nejlevější neterminál, pravá nejpravější.",
+    "C": "Levá začíná od S, pravá začíná od slova a končí v S.",
+    "D": "Levá skládá slovo zleva doprava, pravá ho čte zprava doleva."
+   },
+   "correct": [
+    "B"
+   ],
+   "explanation": "Obě začínají od S a končí slovem; liší se jen tím, který neterminál se v kroku přepíše. Chytil, s. 160. Přednáška 3. 12.",
+   "number": 15,
+   "id": "10-15"
+  },
+  {
+   "type": "choice",
+   "text": "Co u zkratek LL a LR vyjadřuje první písmeno?",
+   "options": {
+    "A": "Směr čtení analyzovaného slova (L = zleva doprava).",
+    "B": "Jazyk, ve kterém je analyzátor napsaný.",
+    "C": "Typ derivace, kterou analýza dá (L = levá).",
+    "D": "Počet znaků vstupu, o které se analýza dívá dopředu."
+   },
+   "correct": [
+    "A"
+   ],
+   "explanation": "L = left-to-right, R = right-to-left. GRAJA, čl. 7.5, s. 118–119 (souhlasí s rukopisem). Přednáška 3. 12.",
+   "number": 16,
+   "id": "10-16"
+  },
+  {
+   "type": "choice",
+   "text": "Co u zkratek LL a LR vyjadřuje druhé písmeno?",
+   "options": {
+    "A": "Stranu, na které je vrchol zásobníku automatu.",
+    "B": "Typ derivace, kterou analýza dá (L levá, R pravá).",
+    "C": "Směr čtení analyzovaného slova (L zleva, R zprava).",
+    "D": "Zda analýza přijímá prázdným zásobníkem, nebo stavem."
+   },
+   "correct": [
+    "B"
+   ],
+   "explanation": "GRAJA, čl. 7.5, s. 118–119 (souhlasí s rukopisem). Přednáška 3. 12.",
+   "number": 17,
+   "id": "10-17"
+  },
+  {
+   "type": "choice",
+   "text": "Odkud začíná analýza shora dolů a jak staví derivační strom?",
+   "options": {
+    "A": "Od počátečního neterminálu S, strom od listů ke kořeni.",
+    "B": "Od analyzovaného slova, strom od kořene k listům.",
+    "C": "Od analyzovaného slova, strom od listů ke kořeni.",
+    "D": "Od počátečního neterminálu S, strom od kořene k listům."
+   },
+   "correct": [
+    "D"
+   ],
+   "explanation": "Postupné dopředné odvozování na zásobníku od S. GRAJA, čl. 7.4–7.5, s. 115–118; Chytil, čl. 4.3 a 4.6, s. 159–160 a 183–185. Přednáška 3. 12.",
+   "number": 18,
+   "id": "10-18"
+  },
+  {
+   "type": "choice",
+   "text": "Odkud začíná analýza zdola nahoru a jak staví derivační strom?",
+   "options": {
+    "A": "Od počátečního neterminálu S, strom od listů ke kořeni.",
+    "B": "Od analyzovaného slova, strom od kořene k listům.",
+    "C": "Od počátečního neterminálu S, strom od kořene k listům.",
+    "D": "Od analyzovaného slova, strom od listů ke kořeni."
+   },
+   "correct": [
+    "D"
+   ],
+   "explanation": "Postupné zpětné odvozování: symboly se vkládají do zásobníku a pravé strany pravidel se redukují na neterminály. GRAJA, čl. 7.4–7.5, s. 115–118; Chytil, čl. 4.3 a 4.6, s. 159–160 a 183–185. Přednáška 3. 12.",
+   "number": 19,
+   "id": "10-19"
+  },
+  {
+   "type": "choice",
+   "text": "Který krok je hlavní při analýze shora dolů a který zdola nahoru?",
+   "options": {
+    "A": "Shora dolů redukce, zdola nahoru expanze.",
+    "B": "Shora dolů expanze, zdola nahoru redukce.",
+    "C": "V obou expanze, liší se jen směrem čtení.",
+    "D": "V obou redukce, liší se jen směrem čtení."
+   },
+   "correct": [
+    "B"
+   ],
+   "explanation": "Expanze: neterminál → pravá strana. Redukce: pravá strana → neterminál. Krácení (shora) odpovídá při analýze zdola přesunu symbolu do zásobníku. GRAJA, čl. 7.4–7.5, s. 115–118; Chytil, čl. 4.3 a 4.6, s. 159–160 a 183–185. Přednáška 3. 12.",
+   "number": 20,
+   "id": "10-20"
+  },
+  {
+   "type": "choice",
+   "text": "Kdy je slovo přijato při analýze shora dolů?",
+   "options": {
+    "A": "Slovo je přečtené a zásobník je prázdný.",
+    "B": "Zásobník je prázdný, i když část slova zbývá.",
+    "C": "Na zásobníku je celé slovo v obráceném pořadí.",
+    "D": "Slovo je přečtené a na zásobníku zbylo jen S."
+   },
+   "correct": [
+    "A"
+   ],
+   "explanation": "Nezbude nic ke srovnání ani ve slově, ani na zásobníku. GRAJA, čl. 7.4–7.5, s. 115–118; Chytil, čl. 4.3 a 4.6, s. 159–160 a 183–185. Přednáška 3. 12.",
+   "number": 21,
+   "id": "10-21"
+  },
+  {
+   "type": "choice",
+   "text": "Kdy je slovo přijato při analýze zdola nahoru?",
+   "options": {
+    "A": "Slovo je přečtené a zásobník je prázdný.",
+    "B": "Na zásobníku je S, i když část slova zbývá.",
+    "C": "Slovo je přečtené a na zásobníku zbylo jen S.",
+    "D": "Na zásobníku je celé přečtené slovo a pod ním symbol S."
+   },
+   "correct": [
+    "C"
+   ],
+   "explanation": "Analýza začíná s prázdným zásobníkem a slovo se celé zredukuje na S. GRAJA, čl. 7.4–7.5, s. 115–118; Chytil, čl. 4.3 a 4.6, s. 159–160 a 183–185. Přednáška 3. 12.",
+   "number": 22,
+   "id": "10-22"
+  },
+  {
+   "type": "choice",
+   "text": "Jakou derivaci vytváří analýza shora dolů?",
+   "options": {
+    "A": "Levou derivaci pozpátku, od slova k S.",
+    "B": "Levou derivaci, od S ke slovu.",
+    "C": "Pravou derivaci, od S ke slovu.",
+    "D": "Pravou derivaci pozpátku, od slova k S."
+   },
+   "correct": [
+    "B"
+   ],
+   "explanation": "Analýza shora „není ve své podstatě nic jiného než vytváření levé derivace“ s kontrolou začátku slova. Chytil, čl. 4.3, s. 160. Přednáška 3. 12.",
+   "number": 23,
+   "id": "10-23"
+  },
+  {
+   "type": "choice",
+   "text": "Jak vypadá zásobníkový automat, který se ke gramatice (Π, Σ, S, P) sestrojí pro analýzu shora dolů?",
+   "options": {
+    "A": "({q, q_f}, Σ, Π ∪ Σ, δ, q, S, {q_f})",
+    "B": "({q}, Σ, Π ∪ Σ, δ, q, S, ∅)",
+    "C": "({q}, Σ, Π ∪ Σ, δ, q, Z₀, {q})",
+    "D": "({q}, Σ, Π, δ, q, S, ∅)"
+   },
+   "correct": [
+    "B"
+   ],
+   "explanation": "Jediný stav, Γ = Π ∪ Σ (na zásobník jdou pravé strany pravidel), Z₀ = S, F = ∅ (přijímá prázdným zásobníkem). Chytil, Věta 4.5.1 a důkaz, s. 172–173. Přednáška 3. 12.",
+   "number": 24,
+   "id": "10-24"
+  },
+  {
+   "type": "choice",
+   "text": "Proč je automat sestrojený z gramatiky obecně nedeterministický?",
+   "options": {
+    "A": "Expanze vstup nečte, kdežto krácení vstup čte.",
+    "B": "Neterminál mívá víc pravidel, automat si musí jedno vybrat.",
+    "C": "Má jediný stav, takže všechny přechody vedou do téhož stavu.",
+    "D": "Přijímá prázdným zásobníkem, ne koncovým stavem."
+   },
+   "correct": [
+    "B"
+   ],
+   "explanation": "Slovo je přijato, když aspoň jedna cesta skončí s přečteným slovem a prázdným zásobníkem; špatná volba jen ukončí jednu větev. Chytil, Věta 4.5.1 a důkaz, s. 172–173. Přednáška 3. 12.",
+   "number": 25,
+   "id": "10-25"
+  },
+  {
+   "type": "choice",
+   "text": "Co je klíčový problém analýzy shora dolů?",
+   "options": {
+    "A": "Rozhodnout, které pravidlo použít, má-li neterminál víc možností.",
+    "B": "Rozhodnout, který terminál ze vstupu přečíst jako úplně první.",
+    "C": "Rozhodnout, kdy je zásobník plný a výpočet se musí zastavit.",
+    "D": "Rozhodnout, kterou pravou stranu na zásobníku zredukovat."
+   },
+   "correct": [
+    "A"
+   ],
+   "explanation": "Speciální typy gramatik proto mají omezení, která zabrání nejednoznačnosti při volbě pravidla u stejného neterminálu. Jak volit, bude příště. GRAJA, čl. 8.1, s. 120. Přednáška 3. 12.",
+   "number": 26,
+   "id": "10-26"
+  },
+  {
+   "type": "choice",
+   "text": "V čem spočívá syntaktická analýza shora (dolů)?",
+   "options": {
+    "A": "K gramatice sestrojíme ZA, který o každém slově rozhodne, zda ho rozpozná.",
+    "B": "Ke slovu sestrojíme gramatiku, která generuje právě toto jedno slovo.",
+    "C": "K automatu sestrojíme gramatiku, která vygeneruje všechna jím přijatá slova.",
+    "D": "K gramatice sestrojíme konečný automat, který přijme její jazyk."
+   },
+   "correct": [
+    "A"
+   ],
+   "explanation": "Ke zkoušce: vyučující řekl, že tohle chce slyšet. Když automat slovo rozpozná, je slovo generovatelné tou gramatikou. Chytil, Věta 4.5.1 a důkaz, s. 172–173. Přednáška 3. 12.",
+   "number": 27,
+   "id": "10-27"
+  },
+  {
+   "type": "choice",
+   "text": "Co znamená zkratka LL?",
+   "options": {
+    "A": "Čtení zleva doprava, levá derivace (analýza shora dolů).",
+    "B": "Levý zásobník a levá derivace (analýza zdola nahoru).",
+    "C": "Čtení zprava doleva, levá derivace (analýza shora dolů).",
+    "D": "Čtení zleva doprava, pravá derivace (analýza zdola nahoru)."
+   },
+   "correct": [
+    "A"
+   ],
+   "explanation": "Ke zkoušce: vyučující řekl, že tohle chce slyšet. 1. písmeno = směr čtení, 2. písmeno = typ derivace. GRAJA, čl. 7.5, s. 118–119 (souhlasí s rukopisem). Přednáška 3. 12.",
+   "number": 28,
+   "id": "10-28"
+  },
+  {
+   "type": "choice",
+   "text": "Co znamená zkratka LR?",
+   "options": {
+    "A": "Čtení zprava doleva, levá derivace (analýza zdola nahoru).",
+    "B": "Čtení zprava doleva, pravá derivace (analýza shora dolů).",
+    "C": "Čtení zleva doprava, pravá derivace (analýza zdola nahoru).",
+    "D": "Čtení zleva doprava, levá derivace (analýza shora dolů)."
+   },
+   "correct": [
+    "C"
+   ],
+   "explanation": "Ke zkoušce: vyučující řekl, že tohle chce slyšet. GRAJA, čl. 7.5, s. 118–119 (souhlasí s rukopisem). Přednáška 3. 12.",
+   "number": 29,
+   "id": "10-29"
+  },
+  {
+   "type": "choice",
+   "text": "Kdy se v praxi použijí LL gramatiky?",
+   "options": {
+    "A": "Když analyzátor generuje hotový nástroj, jsou silnější.",
+    "B": "Když analyzátor (překladač) píšeme ručně, jsou přehlednější.",
+    "C": "Když se slovo musí číst zprava doleva.",
+    "D": "Když jazyk nejde zapsat žádnou LR gramatikou."
+   },
+   "correct": [
+    "B"
+   ],
+   "explanation": "Ke zkoušce: vyučující řekl, že tohle chce slyšet. Jsou ovšem slabší: některé jazyky, které LR gramatiky umí, vyjádřit neumí. GRAJA, čl. 7.5, s. 118–119 (souhlasí s rukopisem). Přednáška 3. 12.",
+   "number": 30,
+   "id": "10-30"
+  },
+  {
+   "type": "choice",
+   "text": "Kdy se v praxi použijí spíš LR gramatiky?",
+   "options": {
+    "A": "Při ručním psaní analyzátoru, protože jsou přehlednější.",
+    "B": "S hotovým nástrojem, který analyzátor vygeneruje automaticky.",
+    "C": "Jen u regulárních jazyků, na bezkontextové nestačí.",
+    "D": "Jen u jazyků, které nejde zapsat bezkontextově."
+   },
+   "correct": [
+    "B"
+   ],
+   "explanation": "Ke zkoušce: vyučující řekl, že tohle chce slyšet. LR umí víc jazyků než LL, ale vzniklé analyzátory jsou méně přehledné (to jen GRAJA). GRAJA, čl. 7.5, s. 118–119 (souhlasí s rukopisem). Přednáška 3. 12.",
+   "number": 31,
+   "id": "10-31"
+  },
+  {
+   "type": "choice",
+   "text": "Jak se LL a LR gramatiky liší ve vyjadřovací síle?",
+   "options": {
+    "A": "Jsou stejně silné, liší se jen přehledností.",
+    "B": "LL umí všechny bezkontextové jazyky, LR jen regulární.",
+    "C": "LR jsou slabší: některé jazyky, které LL umí, vyjádřit neumí.",
+    "D": "LL jsou slabší: některé jazyky, které LR umí, vyjádřit neumí."
+   },
+   "correct": [
+    "D"
+   ],
+   "explanation": "Ke zkoušce: vyučující řekl, že tohle chce slyšet. GRAJA, čl. 7.5, s. 118–119 (souhlasí s rukopisem). Přednáška 3. 12.",
+   "number": 32,
+   "id": "10-32"
+  },
+  {
+   "type": "choice",
+   "text": "Co dělá nástroj ANTLR, uvedený na přednášce jako příklad hotového nástroje?",
+   "options": {
+    "A": "Z hotového analyzátoru jazyka zpětně vygeneruje jeho gramatiku v BNF.",
+    "B": "Pro dané slovo vypíše všechny jeho derivace.",
+    "C": "Z gramatiky vygeneruje analyzátor jazyka, který gramatika definuje.",
+    "D": "Převede gramatiku do Chomského normální formy."
+   },
+   "correct": [
+    "C"
+   ],
+   "explanation": "Čte gramatiku a generuje analyzátor. Pozor: ANTLR sám analyzuje shora dolů (ANTLR 3 LL(*), ANTLR 4 ALL(*)), není to příklad LR nástroje; typické LR generátory jsou yacc a GNU Bison (z obecné znalosti, neověřeno zdrojem). Parr, Fisher, PLDI 2011; Parr, Harwell, Fisher, OOPSLA 2014. Přednáška 3. 12.",
+   "number": 33,
+   "id": "10-33"
+  },
+  {
+   "type": "input",
+   "reveal": true,
+   "text": "Vysvětli, v čem spočívá syntaktická analýza shora dolů a kdy je slovo generovatelné gramatikou.",
+   "solution": "K dané gramatice sestrojíme zásobníkový automat, který dokáže analyzovat každé slovo a rozhodnout, jestli ho rozpozná, nebo nerozpozná. Když ho rozpozná, je slovo generovatelné tou gramatikou.\nAutomat: ℳ = ({q}, Σ, Π ∪ Σ, δ, q, S, ∅), expanze δ(q, e, D) = {(q, η); D → η ∈ P}, krácení δ(q, a, a) = {(q, e)}. Rozpoznává prázdným zásobníkem, N(ℳ) = L(𝒢). Výpočet kopíruje levou derivaci.\nKe zkoušce: vyučující řekl, že tohle chce slyšet. Chytil, Věta 4.5.1 a důkaz, s. 172–173. Přednáška 3. 12.",
+   "number": 34,
+   "id": "10-34"
+  },
+  {
+   "type": "input",
+   "reveal": true,
+   "text": "Vysvětli, co znamenají písmena ve zkratkách LL a LR a kde se který typ gramatik používá v praxi.",
+   "solution": "1. písmeno = způsob čtení slova (L zleva doprava, R zprava doleva). 2. písmeno = typ derivace, kterou analýza dá (L levá, R pravá).\nLL: čtu zleva, levá derivace, analýza shora dolů. LR: čtu zleva, pravá derivace, analýza zdola nahoru.\nPraxe: analyzátor ručně → přehlednější LL gramatiky, jsou ale slabší (některé jazyky, které LR umí, neumí). Hotové automatizované nástroje (generují analyzátor automaticky) → spíš LR gramatiky.\nKe zkoušce: vyučující řekl, že tohle chce slyšet. Vyučující: „to je to, co musíte umět, to co budu zkoušet“. GRAJA, čl. 7.5, s. 118–119 (souhlasí s rukopisem). Přednáška 3. 12.",
+   "number": 35,
+   "id": "10-35"
+  },
+  {
+   "type": "input",
+   "text": "Gramatika: Π = {S, A, B}, Σ = {x, *, +, (, )}, pravidla (1) S → A+S, (2) S → A, (3) A → B*A, (4) A → B, (5) B → (S), (6) B → x. Počáteční symbol je S, * je terminál (násobení). Kolik instrukcí má zásobníkový automat sestrojený z této gramatiky? (Každou dvojici v δ(q, e, D) počítej zvlášť.)",
+   "hint": "číslo",
+   "answer": "11",
+   "solution": "6 expanzí (jedna za každé pravidlo) + 5 krácení (jedno za každý terminál x, *, +, (, )) = 11. Ověřeno: automat s 11 instrukcemi přijímá právě slova gramatiky (všechna slova do délky 7). Chytil, Věta 4.5.1 a důkaz, s. 172–173. Přednáška 3. 12.",
+   "number": 36,
+   "id": "10-36"
+  },
+  {
+   "type": "choice",
+   "text": "Na tabuli měl automat pro gramatiku s terminály x, *, +, (, ) jen 8 instrukcí: 6 expanzí a krácení pro x a *. Proč to pro slovo x*x stačilo?",
+   "options": {
+    "A": "Krácení pro +, (, ) zastoupí expanze pravidel 1 a 5.",
+    "B": "Ke slovu x*x stačí šest expanzí, krácení není potřeba.",
+    "C": "Ve slově jsou jen x a *, krácení pro +, (, ) by se nepoužilo.",
+    "D": "Krácení se píše jen pro terminály, které jsou v prvním pravidle."
+   },
+   "correct": [
+    "C"
+   ],
+   "explanation": "Úplný automat podle konstrukce má krácení pro každý terminál (11 instrukcí). Ověřeno simulací: s 8 instrukcemi se z x*x, x+x, (x), x*(x+x) přijme jen x*x, s 11 všechna. Přednáška 3. 12.",
+   "number": 37,
+   "id": "10-37"
+  },
+  {
+   "type": "input",
+   "text": "Gramatika: Π = {S, A, B}, Σ = {x, *, +, (, )}, pravidla (1) S → A+S, (2) S → A, (3) A → B*A, (4) A → B, (5) B → (S), (6) B → x. Počáteční symbol je S, * je terminál (násobení). Zapiš instrukci δ(q, e, A) automatu sestrojeného z této gramatiky.",
+   "hint": "množina dvojic v pořadí čísel pravidel, např. {(q,ab),(q,c)}",
+   "answer": "{(q,B*A),(q,B)}",
+   "solution": "Expanze za pravidla 3 a 4 (A → B*A, A → B). Z tabule obdobně δ(q, e, S) = {(q, A+S), (q, A)}. Chytil, Věta 4.5.1 a důkaz, s. 172–173. Přednáška 3. 12.",
+   "number": 38,
+   "id": "10-38"
+  },
+  {
+   "type": "input",
+   "text": "Gramatika: Π = {S, A, B}, Σ = {x, *, +, (, )}, pravidla (1) S → A+S, (2) S → A, (3) A → B*A, (4) A → B, (5) B → (S), (6) B → x. Počáteční symbol je S, * je terminál (násobení). Napiš čísla pravidel levé derivace S ⇒* x*x.",
+   "hint": "čísla pravidel v pořadí, bez mezer, např. 312",
+   "answer": "23646",
+   "solution": "S ⇒ A (2) ⇒ B*A (3) ⇒ x*A (6) ⇒ x*B (4) ⇒ x*x (6). Je jediná. Ověřeno prohledáním. Přednáška 3. 12.",
+   "number": 39,
+   "id": "10-39"
+  },
+  {
+   "type": "input",
+   "text": "Gramatika: Π = {S, A, B}, Σ = {x, *, +, (, )}, pravidla (1) S → A+S, (2) S → A, (3) A → B*A, (4) A → B, (5) B → (S), (6) B → x. Počáteční symbol je S, * je terminál (násobení). Instrukce 1–6 jsou expanze podle pravidel 1–6, instrukce 7–11 krácení δ(q, a, a) = {(q, e)} pro x, *, +, (, ). Výpočet nad x*x je v situaci (q, x*x, B*A). Napiš situaci po dalším kroku, který vede k přijetí.",
+   "hint": "situace bez mezer jako (q,zbytek,zásobník), vrchol vlevo, prázdné = e",
+   "answer": "(q,x*x,x*A)",
+   "solution": "Nahoře je B, na pásce x, ne závorka: expanze 6 (B → x), hlava stojí. Instrukce 5 by dala nahoru závorku a tahle větev slovo nepřijme. Ověřeno simulací. Přednáška 3. 12.",
+   "number": 40,
+   "id": "10-40"
+  },
+  {
+   "type": "input",
+   "text": "Gramatika: Π = {S, A, B}, Σ = {x, *, +, (, )}, pravidla (1) S → A+S, (2) S → A, (3) A → B*A, (4) A → B, (5) B → (S), (6) B → x. Počáteční symbol je S, * je terminál (násobení). Instrukce 1–6 jsou expanze podle pravidel 1–6, instrukce 7–11 krácení δ(q, a, a) = {(q, e)} pro x, *, +, (, ). Napiš čísla instrukcí výpočtu, který přijme slovo x*x.",
+   "hint": "čísla instrukcí v pořadí, bez mezer",
+   "answer": "23678467",
+   "solution": "(q, x*x, S) ⊢(2) (q, x*x, A) ⊢(3) (q, x*x, B*A) ⊢(6) (q, x*x, x*A) ⊢(7) (q, *x, *A) ⊢(8) (q, x, A) ⊢(4) (q, x, B) ⊢(6) (q, x, x) ⊢(7) (q, e, e). Expanze 2, 3, 6, 4, 6 jdou v pořadí levé derivace, krácení 7, 8, 7 jsou tři, jedno za každý znak slova. Ověřeno simulací. Přednáška 3. 12.",
+   "number": 41,
+   "id": "10-41"
+  },
+  {
+   "type": "input",
+   "text": "Gramatika: Π = {S, A, B}, Σ = {x, *, +, (, )}, pravidla (1) S → A+S, (2) S → A, (3) A → B*A, (4) A → B, (5) B → (S), (6) B → x. Počáteční symbol je S, * je terminál (násobení). Instrukce 1–6 jsou expanze podle pravidel 1–6, instrukce 7–11 krácení δ(q, a, a) = {(q, e)} pro x, *, +, (, ). Výpočet nad x*x v situaci (q, x*x, A) zvolí instrukci 4 (A → B) a dál pokračuje, jak jen to jde. V jaké situaci se zasekne?",
+   "hint": "situace bez mezer jako (q,zbytek,zásobník), vrchol vlevo, prázdné = e",
+   "answer": "(q,*x,e)",
+   "solution": "(q, x*x, A) ⊢(4) (q, x*x, B) ⊢(6) (q, x*x, x) ⊢(7) (q, *x, e). Zásobník je prázdný, ale na pásce zbývá *x, tahle větev slovo nepřijme. Slovo je přesto přijato, protože jiná větev (instrukce 3) skončí s přečtenou páskou a prázdným zásobníkem. Ověřeno simulací. Přednáška 3. 12.",
+   "number": 42,
+   "id": "10-42"
+  },
+  {
+   "type": "choice",
+   "text": "Na tabuli byl ve výpočtu automatu z gramatiky krok (q, x*x, B*A) ⊢ (q, x*x, B*B) podle pravidla A → B. Proč to není krok automatu?",
+   "options": {
+    "A": "Pravidlo A → B automat použít nesmí, je to jen derivace.",
+    "B": "Ve slově x*x se pravidlo A → B nikde nepoužije.",
+    "C": "Automat mění jen vrchol zásobníku a nahoře je B, ne A.",
+    "D": "Před expanzí musí automat přečíst ze vstupu znak x."
+   },
+   "correct": [
+    "C"
+   ],
+   "explanation": "Jako derivace (ne levá) je B*A ⇒ B*B v pořádku, automat ale musí nejdřív zpracovat B (B → x, krácení x a *) a až pak přepsat A. Proto jeho výpočet jde levou derivací. Ověřeno simulací: z (q, x*x, B*A) vedou jen kroky na (q, x*x, (S)*A) a (q, x*x, x*A). Chytil, Věta 4.5.1 a důkaz, s. 172–173. Přednáška 3. 12.",
+   "number": 43,
+   "id": "10-43"
+  },
+  {
+   "type": "input",
+   "text": "Gramatika: Π = {S, A, B}, Σ = {x, *, +, (, )}, pravidla (1) S → A+S, (2) S → A, (3) A → B*A, (4) A → B, (5) B → (S), (6) B → x. Počáteční symbol je S, * je terminál (násobení). Instrukce 1–6 jsou expanze podle pravidel 1–6, instrukce 7–11 krácení δ(q, a, a) = {(q, e)} pro x, *, +, (, ). Kolik kroků má výpočet automatu, který přijme slovo (x)?",
+   "hint": "číslo",
+   "answer": "9",
+   "solution": "(q, (x), S) ⊢(2) (q, (x), A) ⊢(4) (q, (x), B) ⊢(5) (q, (x), (S)) ⊢(10) (q, x), S)) ⊢(2) (q, x), A)) ⊢(4) (q, x), B)) ⊢(6) (q, x), x)) ⊢(7) (q, ), )) ⊢(11) (q, e, e). 6 expanzí (levá derivace 2, 4, 5, 2, 4, 6) + 3 krácení (jedno za každý znak). Ověřeno simulací. Přednáška 3. 12.",
+   "number": 44,
+   "id": "10-44"
+  },
+  {
+   "type": "input",
+   "reveal": true,
+   "text": "Gramatika: Π = {S, A, B}, Σ = {x, *, +, (, )}, pravidla (1) S → A+S, (2) S → A, (3) A → B*A, (4) A → B, (5) B → (S), (6) B → x. Počáteční symbol je S, * je terminál (násobení). Sestroj automat, který rozpoznává jazyk této gramatiky prázdným zásobníkem, a zapiš jeho výpočet nad x*x. U každého kroku řekni, proč je to expanze, nebo krácení.",
+   "solution": "ℳ = ({q}, {x, *, +, (, )}, {S, A, B, x, *, +, (, )}, δ, q, S, ∅)\nExpanze: δ(q, e, S) = {(q, A+S), (q, A)}, δ(q, e, A) = {(q, B*A), (q, B)}, δ(q, e, B) = {(q, (S)), (q, x)} (instrukce 1–6).\nKrácení: δ(q, a, a) = {(q, e)} pro a = x, *, +, (, ) (instrukce 7–11).\nVýpočet (vrchol vlevo):\n1. (q, x*x, S) ⊢(2) (q, x*x, A)\n2. (q, x*x, A) ⊢(3) (q, x*x, B*A)\n3. (q, x*x, B*A) ⊢(6) (q, x*x, x*A)\n4. (q, x*x, x*A) ⊢(7) (q, *x, *A)\n5. (q, *x, *A) ⊢(8) (q, x, A)\n6. (q, x, A) ⊢(4) (q, x, B)\n7. (q, x, B) ⊢(6) (q, x, x)\n8. (q, x, x) ⊢(7) (q, e, e)\nNahoře neterminál → expanze (hlava stojí): kroky 1 (ve slově není +, proto S → A), 2 (je tam *, proto A → B*A), 3 a 7 (na pásce x, proto B → x), 6 (další * nepřijde, proto A → B).\nNahoře terminál shodný se čteným znakem → krácení (hlava o 1 dál): kroky 4, 5, 8.\nKonec (q, e, e): páska přečtená, zásobník prázdný, x*x ∈ N(ℳ). Ověřeno simulací. Chytil, Věta 4.5.1 a důkaz, s. 172–173. Přednáška 3. 12.",
+   "number": 45,
+   "id": "10-45"
+  }
+ ]
+}
