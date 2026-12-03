@@ -30,6 +30,7 @@ SYM = {
     "iff": "⇔", "implies": "⇒", "leftrightarrow": "↔", "mid": "∣", "varepsilon": "ε", "epsilon": "ε",
     "Pi": "Π", "square": "□", "!": "", "supseteq": "⊇", "alpha": "α", "beta": "β", "gamma": "γ", "ne": "≠",
     "Gamma": "Γ", "eta": "η", "nu": "ν", "vdash": "⊢", "exists": "∃", "forall": "∀", "Lambda": "Λ", "pm": "±",
+    "langle": "⟨", "rangle": "⟩",
 }
 # jen pro výpisky (nastaví build_vypisky.py): ^x a _x bez závorek obalit do (x), ^* na horní index, \mathcal na psací písmena
 NOTES = False

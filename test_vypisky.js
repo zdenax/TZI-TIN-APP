@@ -18,7 +18,8 @@ for (const [stem, d] of Object.entries(banks)) {
     for (const [re, co] of [[/\$/, '$'], [/\\[A-Za-z]/, 'příkaz LaTeXu'], [/\[\[|\]\]/, 'wikilink'], [/!\[/, 'vložený soubor'], [/<\/?small>/, 'HTML <small>']])
       if (re.test(s.heading + s.body)) chyba(`${stem}: „${s.heading}“ obsahuje ${co}`);
   }
-  if (!d.sections.some(s => s.body.includes('Doplněno z Claude'))) chyba(`${stem}: chybí označení „Doplněno z Claude“ (zdroj ho obsahuje)`);
+  // novější výpisky (od 3. 12.) značí doplnění z AI 🤖 s poznámkou pod čarou místo „Doplněno z Claude“
+  if (!d.sections.some(s => s.body.includes('Doplněno z Claude') || s.body.includes('🤖'))) chyba(`${stem}: chybí označení „Doplněno z Claude“ ani 🤖 (zdroj ho obsahuje)`);
   console.log(`${stem}: ${d.sections.length} sekcí`);
 }
 // cvičení: stejné kontroly textu, banka existuje, id sekcí jsou unikátní
