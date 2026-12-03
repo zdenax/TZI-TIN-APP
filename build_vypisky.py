@@ -148,13 +148,25 @@ def slug(t, used):
     return s
 
 
+def footnotes(text):
+    """Obsidian poznámky pod čarou: odkaz [^id] → [n], definice „[^id]: …“ → odrážka „- [n] …“ (n podle pořadí definic)."""
+    ids = re.findall(r"^\[\^([^\]]+)\]:", text, re.M)
+    num = {k: i + 1 for i, k in enumerate(ids)}
+    text = re.sub(r"^\[\^([^\]]+)\]:\s*", lambda m: f"- [{num[m.group(1)]}] ", text, flags=re.M)
+    def ref(m):
+        if m.group(1) not in num:
+            raise SystemExit(f"CHYBA: poznámka pod čarou [^{m.group(1)}] nemá definici")
+        return f"[{num[m.group(1)]}]"
+    return re.sub(r"\[\^([^\]]+)\]", ref, text)
+
+
 def main(src, stem, cviceni=False):
     text = Path(src).read_text(encoding="utf-8")
     m = re.match(r"---\n(.*?)\n---\n", text, re.S)
     if not m:
         raise SystemExit("CHYBA: chybí frontmatter")
     meta = dict(l.split(": ", 1) for l in m.group(1).split("\n") if ": " in l)
-    text = text[m.end():]
+    text = footnotes(text[m.end():])
     head, orig, tail = text.partition("\n## Originál\n")
     if orig and tail.strip() != "![[" + Path(src).stem + ".pdf]]" and not re.fullmatch(r"(Plátno: )?!\[\[[^\]]+\]\]", tail.strip()):  # sešit ze cvika nemusí mít příponu .excalidraw
         raise SystemExit("CHYBA: sekce Originál obsahuje něco jiného než vložené pdf nebo plátno")
