@@ -22,6 +22,15 @@ for (const [stem, d] of Object.entries(banks)) {
   if (!d.sections.some(s => s.body.includes('Doplněno z Claude') || s.body.includes('🤖'))) chyba(`${stem}: chybí označení „Doplněno z Claude“ ani 🤖 (zdroj ho obsahuje)`);
   console.log(`${stem}: ${d.sections.length} sekcí`);
 }
+// md.js: hvězdička jako značka (Γ*, ⊢*, x*x) nesmí otevřít kurzívu, *Příklad:* ano
+{
+  const vm = require('vm'), ctx = {}; vm.createContext(ctx);
+  for (const f of ['ui/fmt.js', 'ui/md.js']) vm.runInContext(fs.readFileSync(path.join(__dirname, f), 'utf8'), ctx);
+  const g = t => vm.runInContext('gInline', ctx)(t);
+  for (const [vstup, cekam] of [['**Γ*** jsou slova, η ∈ Γ* se', '<b>Γ</b>* jsou slova, η ∈ Γ* se'],
+    ['(q, x*x, B*A) ⊢* (q, *x, *A)', '(q, x*x, B*A) ⊢* (q, *x, *A)'], ['*Příklad:* a ⇒* b', '<i>Příklad:</i> a ⇒* b']])
+    if (g(vstup) !== cekam) chyba(`md.js kurzíva: „${vstup}“ → „${g(vstup)}“`);
+}
 // cvičení: stejné kontroly textu, banka existuje, id sekcí jsou unikátní
 const cv = path.join(__dirname, 'vypisky', 'cviceni.json');
 if (fs.existsSync(cv)) for (const [id, d] of Object.entries(JSON.parse(fs.readFileSync(cv, 'utf8')).seminars)) {
