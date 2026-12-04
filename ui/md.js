@@ -2,7 +2,8 @@
 // Umí odstavce, odrážky, tabulky; v plném režimu i číslované seznamy, callouty „> [!typ]± název“ (vnořené),
 // display matematiku „@@ text“ a blok „{small}“ … „{/small}“. Formát generuje build_vypisky.py.
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const gInline = t => fmt(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<i>$1</i>').replace(/`(.+?)`/g, '<code>$1</code>')
+// Kurzíva *…* jen od začátku/mezery/závorky a bez mezery uvnitř okrajů, jinak Γ*, ⊢*, x*x sežere hvězdičky.
+const gInline = t => fmt(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/(^|[\s(\[„])\*(?!\s)(.+?)(?<!\s)\*/g, '$1<i>$2</i>').replace(/`(.+?)`/g, '<code>$1</code>')
   .replace(//g, '<u>').replace(//g, '</u>');
 
 const CO_LABEL = { info: 'Info', note: 'Poznámka', warning: 'Pozor', important: 'Důležité', example: 'Příklad', success: 'Řešení' };
