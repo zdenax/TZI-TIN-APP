@@ -119,6 +119,7 @@ def save_progress(data):
 UI_DIR = BASE / "ui"
 UI_FILES = {"novy": "novy.html", "klasicky": "klasicky.html"}
 AUTOMAT_FILES = {"/automat": ("text/html; charset=utf-8", "automat.html"),
+                "/krokovac": ("text/html; charset=utf-8", "krokovac.html"),
                 "/glosar": ("text/html; charset=utf-8", "glosar.html"),
                 "/vypisky": ("text/html; charset=utf-8", "vypisky.html"),
                 "/search.js": ("text/javascript; charset=utf-8", "search.js"),

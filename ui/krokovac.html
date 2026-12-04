@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<!-- Deklarace využití AI: vytvořeno s pomocí nástroje Claude Opus 5.5 (Anthropic, 2026), uvedeno v souladu se Směrnicí rektora UJEP č. 7/2026 (dobrovolně). -->
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Krokovač ZA · TZI Trenér</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<style>
+/* Krokovač zásobníkového automatu (/krokovac). Barvy a písmo = tokeny appky (Zvýrazňovač), převzaté z glosar.html.
+   VOICE everyday, studijní pomůcka: klidná, jasná, nic navíc
+   IDEA sešit ze cvika: diagram automatu nahoře, pod ním páska a zásobník jako krabičky
+   PICTURE živý diagram stavů se zvýrazněnou šipkou + páska s hlavou + sloupec zásobníku s mezikroky
+   COLOUR bílá / noční modrošedá, inkoust, modrá pro aktivní šipku, žlutá pro vrchol, šedá pro přečtené
+   TYPE Bricolage Grotesque jako zbytek appky
+   LAYOUT laptop: diagram přes celou šířku, pod ním páska | zásobník | karta kroku; telefon: pod sebou */
+:root {
+  --paper: #E4ECFC;      /* pozadí stránky: jasně světle modré */
+  --wash: linear-gradient(180deg, #CFDDFA 0, #E4ECFC 340px);
+  --surface: #F8FAFF;    /* karty, políčka */
+  --paper-2: #D2DEF7;    /* ponořená plocha (segmenty, hlavičky tabulek) */
+  --card: #F8FAFF;
+  --ink: #0F1B3D;
+  --muted: #465680;
+  --line: #B9C9EC;
+  --line-strong: #6F86BF;
+  --blue: #2433D6;       /* hlavní akcent: tlačítka, výběr, odkazy, fokus */
+  --blue-ink: #FFFFFF;
+  --focus: #2433D6;
+  --primary: #2433D6;    /* hlavní tlačítko (bílý text 8,5:1) */
+  --primary-ink: #FFFFFF;
+  --primary-hover: #1A26B3;
+  --marker: #FFD84A;     /* zvýrazňovač: jen logo a drobné štítky */
+  --marker-ink: #231C00;
+  --hl: #FFDF63;         /* žlutý hover */
+  --hl-ink: #1B1500;
+  --pick-bg: #C5D4F8;    /* vybraná přednáška */
+  --pick-ink: #0F1B2D;
+  --ok: #0F7A4F;
+  --bad: #C21F55;
+  --new: #7C8794;
+  --warn: #A24A06;
+  --active: #FFE58A;
+  --thumb: #8A97AE;
+  --exam: #0F1B2D;
+  --exam-text: #EEF2F6;
+  --exam-accent: #FFD84A;
+  --shadow: 0 10px 28px -14px rgba(15, 27, 45, .35);
+  --r-s: 8px; --r-m: 12px; --r-l: 16px;
+  --font: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --serif: "Source Serif 4", "Iowan Old Style", Georgia, "Times New Roman", serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0B1233; --wash: linear-gradient(180deg, #16275F 0, #0B1233 340px); --surface: #131D4A; --paper-2: #1B2A63; --card: #131D4A;
+    --ink: #E8EEFC; --muted: #A5B3DA; --line: #2B3C78; --line-strong: #5B70B3;
+    --blue: #93A1FF; --blue-ink: #0D1320; --focus: #B4BEFF;
+    --primary: #8795FF; --primary-ink: #0B1020; --primary-hover: #A3AEFF;
+    --pick-bg: #2B3C8A; --pick-ink: #E8EDF5;
+    --ok: #4CC38A; --bad: #FF7FA8; --new: #6D7A94; --warn: #F5A524; --active: #7A5C00; --thumb: #5A6B8F;
+    --exam: #1C2640; --exam-text: #E8EDF5; --exam-accent: #FFD84A;
+    --shadow: 0 10px 28px -12px rgba(0, 0, 0, .7);
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0B1233; --wash: linear-gradient(180deg, #16275F 0, #0B1233 340px); --surface: #131D4A; --paper-2: #1B2A63; --card: #131D4A;
+  --ink: #E8EEFC; --muted: #A5B3DA; --line: #2B3C78; --line-strong: #5B70B3;
+  --blue: #93A1FF; --blue-ink: #0D1320; --focus: #B4BEFF;
+  --primary: #8795FF; --primary-ink: #0B1020; --primary-hover: #A3AEFF;
+  --pick-bg: #2B3C8A; --pick-ink: #E8EDF5;
+  --ok: #4CC38A; --bad: #FF7FA8; --new: #6D7A94; --warn: #F5A524; --active: #7A5C00; --thumb: #5A6B8F;
+  --exam: #1C2640; --exam-text: #E8EDF5; --exam-accent: #FFD84A;
+  --shadow: 0 10px 28px -12px rgba(0, 0, 0, .7);
+}
+:root{--bg:var(--surface);--mut:var(--muted);--pan:var(--surface);--top:var(--marker);--topink:var(--marker-ink);--read:var(--paper-2)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--paper) var(--wash) no-repeat;color:var(--ink);font:16px/1.55 var(--font);overflow-x:clip;min-height:100vh}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px);max-width:1240px;margin:0 auto}
+.bar0{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:16px;margin-bottom:18px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none;font-weight:800;letter-spacing:-.02em;font-size:1.15rem}
+.mark{flex:none;display:grid;place-items:center;width:2.2rem;height:2.2rem;background:var(--marker);color:var(--marker-ink);border-radius:10px;font:700 .9rem/1 ui-monospace,Menlo,monospace}
+.chip{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line-strong);border-radius:999px;background:var(--surface);color:var(--ink);font-weight:500;text-decoration:none;white-space:nowrap}
+.chip:hover{background:var(--hl);color:var(--hl-ink)}
+h1{font:700 clamp(28px,4vw,40px)/1.05 var(--font);letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
+.sub{color:var(--mut);margin:0 0 18px;max-width:70ch}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;border-right:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;padding:10px 14px;min-height:44px;cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.go{border:0;border-radius:10px;background:var(--primary);color:var(--primary-ink);font:700 16px var(--font);padding:10px 20px;min-height:44px;cursor:pointer}
+.ghost{border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font:inherit;padding:10px 14px;min-height:44px;cursor:pointer}
+.go:disabled,.ghost:disabled{opacity:.4;cursor:default}
+.fig{position:relative;height:250px;border:1px solid var(--line);border-radius:14px;background:var(--pan)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:var(--font);paint-order:stroke;stroke:var(--pan);stroke-width:5px}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.6fr) minmax(0,1.3fr);gap:16px;margin-top:16px}
+.pan{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--pan)}
+.pan h2{font:500 15px var(--font);margin:0 0 10px;color:var(--mut)}
+.tape{display:flex;gap:4px;flex-wrap:wrap;padding-top:26px}
+.cell{position:relative;width:46px;height:46px;border:2px solid var(--ink);border-radius:6px;display:grid;place-items:center;font:700 22px var(--font);background:var(--bg)}
+.cell.read{background:var(--read);color:var(--mut);border-color:var(--line)}
+.cell.head::before{content:"▼";position:absolute;top:-26px;left:50%;transform:translateX(-50%);color:var(--blue);font-size:18px}
+.stk{display:flex;flex-direction:column;gap:4px;align-items:center;min-height:120px;justify-content:flex-end}
+.box{width:64px;height:40px;border:2px solid var(--ink);border-radius:6px;display:grid;place-items:center;font:700 19px var(--font);background:var(--bg)}
+.box.top{background:var(--top);color:var(--topink);border-color:var(--topink)}
+.box.new{outline:3px dashed var(--blue);outline-offset:2px}
+.empty{color:var(--mut);font-size:14px;padding:8px 0}
+.stkcap{font-size:13px;color:var(--mut);text-align:center;margin-top:6px}
+.sit{font:700 clamp(18px,2.2vw,22px) var(--font);margin:0 0 10px}
+.card p{margin:6px 0}
+.kdyz,.potom{border-radius:10px;padding:10px 12px;margin:8px 0;background:var(--bg);border:1px solid var(--line)}
+.kdyz b,.potom b{font-family:var(--font)}
+.mezi{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;margin-top:10px}
+.mezi .stk{min-height:0}
+.mezi .arr{color:var(--mut);font-size:22px;padding-bottom:30px}
+.verdict{font-weight:700;padding:10px 12px;border-radius:10px;border:2px solid currentColor;margin-top:10px}
+.verdict.ok{color:var(--ok)}.verdict.no{color:var(--bad)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}
+th{font:500 13px var(--font);color:var(--mut)}
+tr.on td{background:color-mix(in srgb,var(--blue) 16%,transparent)}
+.rules{margin-top:16px}
+.log{font:15px/1.7 var(--font);overflow-wrap:anywhere;margin-top:16px}
+.log sup{color:var(--blue)}
+.note{color:var(--mut);font-size:13px;margin-top:18px}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,.7fr)}.card{grid-column:1/-1}}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.fig{height:440px}.cell{width:40px;height:40px;font-size:19px}}
+@media(prefers-reduced-motion:no-preference){.box.new,tr.on td,.cell.head::before{transition:all .25s}}
+</style>
+</head>
+<body>
+<main class="band">
+<div class="bar0"><a class="brand" href="/"><span class="mark" aria-hidden="true">10</span>TZI Trenér</a><span><a class="chip" href="/vypisky?source=08-2026-11-19">Výpisky 8</a> <a class="chip" href="/">Zpět do menu</a></span></div>
+<h1>Zásobníkový automat krok za krokem</h1>
+<p class="sub">Každý krok má dvě fáze: nejdřív najdeš pravidlo (stav + čtené písmeno + vrchol zásobníku), pak ho provedeš (sundám vrchol, položím náhradu, hlava o 1 dál). Klikej na <b>Další</b> nebo mačkej šipku →.</p>
+
+<div class="bar">
+  <div class="seg" role="group" aria-label="Automat" id="autSeg"></div>
+  <div class="seg" role="group" aria-label="Slovo" id="wordSeg"></div>
+</div>
+<div class="bar">
+  <button class="ghost" id="back">← Zpět</button>
+  <button class="go" id="next">Další →</button>
+  <button class="ghost" id="reset">Znovu</button>
+</div>
+
+<div class="fig"><svg id="dia" role="img" aria-label="Stavový diagram zásobníkového automatu, zvýrazněná šipka je právě použité pravidlo"></svg></div>
+
+<div class="grid">
+  <section class="pan"><h2>Páska (šedé = přečtené, ▼ = hlava)</h2><div class="tape" id="tape"></div></section>
+  <section class="pan"><h2>Zásobník (žlutý = vrchol)</h2><div class="stk" id="stack"></div></section>
+  <section class="pan card" id="card"></section>
+</div>
+
+<section class="pan rules"><h2>Pravidla: popisek šipky „čtu, nahoře → nahradím“ přepsaný do tabulky</h2>
+  <div class="scroll"><table><thead><tr><th>#</th><th>KDYŽ stav</th><th>čtu</th><th>nahoře</th><th>POTOM stav</th><th>vrchol nahradím</th><th>lidsky</th></tr></thead><tbody id="rules"></tbody></table></div>
+</section>
+
+<div class="pan log" id="log"></div>
+<p class="note">Úloha 1 = Domácí cvičení 9 (přednáška 19. 11., F = ∅, přijímá prázdným zásobníkem). Vyřešený příklad = tabule 19. 11. (F = {q₂}, přijímá koncovým stavem). Úloha 3 = automat pro {0ⁿ1ⁿ; n ≥ 1} z výpisků 19. 11. (Chytil, Pozn. 4.4.9), dno zásobníku Z, prázdným zásobníkem. Koncový stav je značený výstupní šipkou jako u Chytila. Situace (stav, co zbývá přečíst, zásobník s vrcholem vlevo), e = prázdné slovo.</p>
+</main>
+
+<script>
+{
+const AUT = {
+  u1: {name: 'Úloha 1', states: ['q₀', 'q₁', 'q₂'], start: 'q₀', z0: 'Z₀', words: ['aba', 'ab', 'abb', 'ba'], F: [], mode: 'empty', rules: [
+    {f: 'q₀', r: 'a', t: 'Z₀', to: 'q₀', p: ['A'], h: 'Z₀ nahradím A (Z₀ zmizí)'},
+    {f: 'q₀', r: 'b', t: 'A', to: 'q₁', p: ['B'], h: 'A vyměním za B'},
+    {f: 'q₁', r: 'a', t: 'B', to: 'q₂', p: [], h: 'B sundám, nic nepoložím'}]},
+  tab: {name: 'Vyřešený příklad', states: ['q₀', 'q₁', 'q₂'], start: 'q₀', z0: 'Z₀', words: ['aba', 'ab', 'abb', 'ba'], F: ['q₂'], mode: 'final', rules: [
+    {f: 'q₀', r: 'a', t: 'Z₀', to: 'q₀', p: ['A', 'Z₀'], h: 'Z₀ vrátím a A dám navrch (push)'},
+    {f: 'q₀', r: 'b', t: 'A', to: 'q₁', p: ['B'], h: 'A vyměním za B'},
+    {f: 'q₁', r: 'a', t: 'B', to: 'q₂', p: ['A'], h: 'B vyměním za A'}]},
+  u3: {name: 'Úloha 3: 0ⁿ1ⁿ', states: ['q₁', 'q₂'], start: 'q₁', z0: 'Z', words: ['000111', '0011', '01', '0010', '001'], F: [], mode: 'empty', rules: [
+    {f: 'q₁', r: '0', t: 'Z', to: 'q₁', p: ['A', 'Z'], h: 'první 0: A dám nad dno Z'},
+    {f: 'q₁', r: '0', t: 'A', to: 'q₁', p: ['A', 'A'], h: 'další 0: přidám A'},
+    {f: 'q₁', r: '1', t: 'A', to: 'q₂', p: [], h: 'první 1: sundám A, jdu do q₂'},
+    {f: 'q₂', r: '1', t: 'A', to: 'q₂', p: [], h: 'další 1: sundám A'},
+    {f: 'q₂', r: '', t: 'Z', to: 'q₂', p: [], h: 'e-krok: nic nečtu, sundám dno Z'}]}
+};
+let aut = 'u1', word = 'aba', phase = 0, run = [];
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const etaTxt = p => p.length ? p.join('') : 'e';
+const sitTxt = s => `(${s.q}, ${s.w || 'e'}, ${s.st.join('') || 'e'})`;
+
+function simulate() {
+  const A = AUT[aut];
+  let s = {q: A.start, w: word, st: [A.z0]};
+  const out = [{s, rule: null}];
+  for (let guard = 0; guard < 20; guard++) {
+    const i = s.st.length ? A.rules.findIndex(r => r.f === s.q && r.t === s.st[0] && (r.r === '' || s.w[0] === r.r)) : -1;
+    if (i < 0) break;
+    const r = A.rules[i];
+    s = {q: r.to, w: r.r ? s.w.slice(1) : s.w, st: r.p.concat(s.st.slice(1))};
+    out.push({s, rule: i});
+  }
+  return out;
+}
+const maxPhase = () => 2 * (run.length - 1) + 1;
+
+function stackHtml(st, opts = {}) {
+  if (!st.length) return '<div class="empty">prázdný</div>';
+  return st.map((x, i) => `<div class="box${i === 0 ? ' top' : ''}${opts.fresh && i < opts.fresh ? ' new' : ''}">${esc(x)}</div>`).join('');
+}
+
+function verdict(s) {
+  const A = AUT[aut], read = s.w === '';
+  if (A.mode === 'empty') {
+    const ok = read && !s.st.length;
+    return `<div class="verdict ${ok ? 'ok' : 'no'}">${ok ? 'Přijato prázdným zásobníkem: slovo je celé přečtené a zásobník je prázdný. Na stavu nezáleží.' :
+      !read ? `Nepřijato: zbylo nepřečtené „${esc(s.w)}“.` : `Nepřijato: slovo je přečtené, ale v zásobníku zůstalo ${esc(s.st.join(''))}.`}</div>`;
+  }
+  const ok = read && A.F.includes(s.q);
+  return `<div class="verdict ${ok ? 'ok' : 'no'}">${ok ? `Přijato koncovým stavem: slovo je přečtené a ${s.q} ∈ F. Co zbylo v zásobníku, nevadí.` :
+    !read ? `Nepřijato: zbylo nepřečtené „${esc(s.w)}“.` : `Nepřijato: slovo je přečtené, ale ${s.q} ∉ F.`}</div>`;
+}
+
+function card() {
+  const A = AUT[aut];
+  if (phase === 0) return `<h2>Start</h2><p class="sit">${sitTxt(run[0].s)}</p><p>Automat je v počátečním stavu ${A.start}, na pásce celé slovo, v zásobníku jen dno ${A.z0}.</p><p><b>Další</b> = najdi pravidlo, které sedí.</p>`;
+  const k = Math.ceil(phase / 2);
+  if (phase === maxPhase()) {
+    const s = run[run.length - 1].s;
+    const why = !s.st.length ? 'zásobník je prázdný, bez vrcholu žádné pravidlo nesedí' :
+      `stav ${s.q}, čtu ${s.w ? s.w[0] : 'nic (páska je dočtená)'}, nahoře ${s.st[0]}: žádný řádek tabulky tomu neodpovídá`;
+    return `<h2>Konec výpočtu</h2><p class="sit">${sitTxt(s)}</p><p>Další krok nejde: ${esc(why)}.</p>${verdict(s)}`;
+  }
+  const before = run[k - 1].s, after = run[k].s, r = A.rules[run[k].rule];
+  const kdyz = `<div class="kdyz"><b>KDYŽ</b> stav ${r.f}, čtu ${r.r || 'nic (e-krok)'}, nahoře ${r.t} → sedí pravidlo <b>${run[k].rule + 1}</b></div>`;
+  const potom = `<div class="potom"><b>POTOM</b> přejdu do ${r.to}, vrchol ${r.t} nahradím <b>${etaTxt(r.p)}</b></div>`;
+  if (phase % 2 === 1) return `<h2>Krok ${k}: hledám pravidlo</h2><p class="sit">${sitTxt(before)}</p>${kdyz}${potom}<p>Zatím se nic nezměnilo. <b>Další</b> = proveď ho.</p>`;
+  const mid = before.st.slice(1);
+  return `<h2>Krok ${k}: provedeno</h2><p class="sit">${sitTxt(before)} ⊢<sup>${run[k].rule + 1}</sup> ${sitTxt(after)}</p>${potom}
+    <div class="mezi">
+      <div><div class="stk">${stackHtml(before.st)}</div><div class="stkcap">před</div></div><div class="arr">→</div>
+      <div><div class="stk">${stackHtml(mid)}</div><div class="stkcap">1. sundám ${esc(r.t)}</div></div><div class="arr">→</div>
+      <div><div class="stk">${stackHtml(after.st, {fresh: r.p.length})}</div><div class="stkcap">2. položím ${esc(etaTxt(r.p))}</div></div>
+    </div><p>3. ${r.r ? `hlava o 1 dál (přečteno ${esc(r.r)})` : 'hlava stojí (e-krok nic nečte)'}, stav ${before.q} → ${after.q}.</p>`;
+}
+
+function shown() {  // situace, která je právě na pásce a v zásobníku
+  const k = Math.floor(phase / 2);
+  return run[Math.min(k, run.length - 1)];
+}
+
+function drawDia() {
+  const svg = $('dia'), W = svg.clientWidth, H = svg.clientHeight, A = AUT[aut];
+  if (!W) return;
+  const S = A.states, n = S.length, vert = W < 560, R = 30;
+  const pos = vert ? S.map((_, i) => [W / 2 - 30, 70 + i * (H - 120) / (n - 1)]) : S.map((_, i) => [W * (0.14 + i * 0.72 / (n - 1)), H * 0.62]);
+  const k = Math.ceil(phase / 2), activeRule = phase > 0 && phase < maxPhase() ? run[k].rule : -1;
+  const cur = phase % 2 === 1 ? run[k - 1].s.q : shown().s.q;
+  const lab = r => `${r.r || 'e'}, ${r.t} → ${etaTxt(r.p)}`;
+  let g = `<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>`;
+  const col = i => i === activeRule ? 'var(--blue)' : 'var(--ink)', sw = i => i === activeRule ? 4 : 2;
+  const groups = {};
+  A.rules.forEach((r, i) => { (groups[r.f + '>' + r.to] = groups[r.f + '>' + r.to] || []).push(i); });
+  Object.values(groups).forEach(ids => {
+    const r = A.rules[ids[0]], a = pos[S.indexOf(r.f)], b = pos[S.indexOf(r.to)], on = ids.includes(activeRule);
+    const ec = on ? 'var(--blue)' : 'var(--ink)', ew = on ? 4 : 2;
+    const txt = (x, y, i, anchor) => `<text x="${x}" y="${y}" font-size="16" text-anchor="${anchor}" fill="${col(i)}" font-weight="${i === activeRule ? 700 : 500}">${esc(lab(A.rules[i]))}</text>`;
+    if (r.f === r.to) {
+      const [x, y] = a, d = vert ? `M${x + 22} ${y - 20}C${x + 95} ${y - 55} ${x + 95} ${y + 55} ${x + 22} ${y + 20}` : `M${x - 20} ${y - 22}C${x - 55} ${y - 95} ${x + 55} ${y - 95} ${x + 20} ${y - 22}`;
+      g += `<path d="${d}" fill="none" stroke="${ec}" stroke-width="${ew}" marker-end="url(#ah)"/>`;
+      ids.forEach((i, j) => { g += vert ? txt(x + 92, y + 5 + (j - (ids.length - 1) / 2) * 20, i, 'start') : txt(x, y - 84 - (ids.length - 1 - j) * 20, i, 'middle'); });
+    } else {
+      const [x1, y1] = a, [x2, y2] = b, L = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / L, uy = (y2 - y1) / L;
+      g += `<line x1="${x1 + ux * R}" y1="${y1 + uy * R}" x2="${x2 - ux * (R + 2)}" y2="${y2 - uy * (R + 2)}" stroke="${ec}" stroke-width="${ew}" marker-end="url(#ah)"/>`;
+      ids.forEach((i, j) => { g += vert ? txt(x1 + 16, (y1 + y2) / 2 + 5 + j * 20, i, 'start') : txt((x1 + x2) / 2, y1 - 14 - (ids.length - 1 - j) * 20, i, 'middle'); });
+    }
+  });
+  const [sx, sy] = pos[S.indexOf(A.start)];
+  g += vert ? `<line x1="${sx - 85}" y1="${sy}" x2="${sx - R - 2}" y2="${sy}" stroke="var(--ink)" stroke-width="2" marker-end="url(#ah)"/>` : `<line x1="${sx - 80}" y1="${sy}" x2="${sx - R - 2}" y2="${sy}" stroke="var(--ink)" stroke-width="2" marker-end="url(#ah)"/>`;
+  A.F.forEach(f => { const [x, y] = pos[S.indexOf(f)]; g += vert ? `<line x1="${x}" y1="${y + R}" x2="${x}" y2="${y + R + 40}" stroke="var(--ink)" stroke-width="2" marker-end="url(#ah)"/>` : `<line x1="${x + R}" y1="${y}" x2="${x + R + 60}" y2="${y}" stroke="var(--ink)" stroke-width="2" marker-end="url(#ah)"/>`; });
+  S.forEach((q, i) => {
+    const [x, y] = pos[i], on = q === cur;
+    g += `<circle cx="${x}" cy="${y}" r="${R}" fill="${on ? 'var(--top)' : 'var(--bg)'}" stroke="${on ? 'var(--topink)' : 'var(--ink)'}" stroke-width="2.5"/>`;
+    g += `<text x="${x}" y="${y + 7}" text-anchor="middle" font-size="20" font-weight="700" fill="${on ? '#141821' : 'var(--ink)'}" style="stroke:${on ? 'var(--top)' : 'var(--bg)'}">${q}</text>`;
+  });
+  svg.innerHTML = g;
+}
+
+function render() {
+  const A = AUT[aut], cur = shown().s, pos = word.length - cur.w.length;
+  $('autSeg').innerHTML = Object.entries(AUT).map(([k, a]) => `<button aria-pressed="${k === aut}" data-a="${k}">${esc(a.name)}</button>`).join('');
+  $('wordSeg').innerHTML = A.words.map(w => `<button aria-pressed="${w === word}" data-w="${w}">${w}</button>`).join('');
+  $('tape').innerHTML = [...word].map((c, i) => `<div class="cell${i < pos ? ' read' : ''}${i === pos ? ' head' : ''}">${esc(c)}</div>`).join('') + (pos === word.length ? '<div class="cell head" style="border-style:dashed;color:var(--mut);" title="konec pásky"></div>' : '');
+  $('stack').innerHTML = stackHtml(cur.st);
+  $('card').innerHTML = card();
+  const k = Math.ceil(phase / 2), act = phase > 0 && phase < maxPhase() ? run[k].rule : -1;
+  $('rules').innerHTML = A.rules.map((r, i) => `<tr class="${i === act ? 'on' : ''}"><td>${i + 1}</td><td>${r.f}</td><td>${r.r || 'e (nic)'}</td><td>${r.t}</td><td>${r.to}</td><td><b>${etaTxt(r.p)}</b></td><td>${esc(r.h)}</td></tr>`).join('');
+  const done = Math.floor(phase / 2);
+  $('log').innerHTML = '<b>Výpočet:</b> ' + run.slice(0, Math.min(done, run.length - 1) + 1).map((x, i) => (i ? ` ⊢<sup>${x.rule + 1}</sup> ` : '') + sitTxt(x.s)).join('');
+  $('back').disabled = phase === 0; $('next').disabled = phase === maxPhase();
+  drawDia();
+}
+
+function reset() { run = simulate(); phase = 0; render(); }
+$('autSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { aut = b.dataset.a; if (!AUT[aut].words.includes(word)) word = AUT[aut].words[0]; reset(); } });
+$('wordSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { word = b.dataset.w; reset(); } });
+$('next').addEventListener('click', () => { if (phase < maxPhase()) { phase++; render(); } });
+$('back').addEventListener('click', () => { if (phase > 0) { phase--; render(); } });
+$('reset').addEventListener('click', reset);
+document.addEventListener('keydown', e => { if (e.key === 'ArrowRight') $('next').click(); if (e.key === 'ArrowLeft') $('back').click(); });
+const ro = new ResizeObserver(drawDia); ro.observe($('dia'));
+reset();
+}
+</script>
+</body>
+</html>
