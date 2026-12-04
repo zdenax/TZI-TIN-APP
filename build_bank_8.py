@@ -9,13 +9,14 @@ uvedeno v souladu se Směrnicí rektora UJEP č. 7/2026 (dobrovolně).
 
 Obsah je jen to, co je ve výpiscích přednášky 19. 11. 2026 (vault TZI1: Prednasky/2026-11-19-zasobnikove-automaty),
 včetně označených doplňků „Doplněno z Claude“ ověřených proti Chytilovi (Automaty a gramatiky, kap. 4.4,
-s. 164–171). Látka z calloutu „Nad rámec přednášky“ (Lemma 4.4.6, Def. 4.4.10, věty čl. 4.5) a úlohy z Barilly
-(vyučující je nezadal) se nepoužívají.
+s. 164–171). Látka z calloutu „Nad rámec přednášky“ (Lemma 4.4.6, Def. 4.4.10, věty čl. 4.5) se nepoužívá.
+Z úloh z Barilly (vyučující je nezadal) je jen nedeterministický automat pro {wwᴿ} (Chytil, Př. 4.4.5), přidán
+4. 12. 2026 na žádost uživatele, aby banka měla aspoň jeden výpočet s volbou (ostatní příklady jsou deterministické).
 Odkazy na čísla definic, lemmat a stran jsou jen ve vysvětlení a řešení, ne v textu otázky ani v možnostech
 (hlídá ZAKAZ). Kroky, obsah zásobníku, přijetí slov, jazyky a determinismus se počítají simulací všech výpočtů
 a ověřují nezávisle (předpis jazyka, hodnoty z výpisků), ne ručně v JSON. Skript hlídá i délku možností
 (správná nesmí být poznat podle délky, build v build_bank_6.py).
-Pořadí otázek = výuková posloupnost (pojmy → definice → vlastnosti → příklady → rozbor).
+Pořadí otázek = výuková posloupnost, seznam PORADI (stará čísla ve skriptu → pořadí v bance).
 Zapisuje se JEN banky/08-2026-11-19.json.
 Spuštění:  python3 build_bank_8.py
 """
@@ -125,6 +126,16 @@ A2 = ("Zásobníkový automat: Q = {q₀, q₁, q₂}, Σ = {a, b}, Γ = {Z₀, 
 A01 = ("Zásobníkový automat: Q = {q₁, q₂}, Σ = {0, 1}, Γ = {Z, A}, počáteční stav q₁, Z₀ = Z, F = ∅, pravidla "
        "(1) δ(q₁, 0, Z) = {(q₁, AZ)}, (2) δ(q₁, 0, A) = {(q₁, AA)}, (3) δ(q₁, 1, A) = {(q₂, e)}, "
        "(4) δ(q₂, 1, A) = {(q₂, e)}, (5) δ(q₂, e, Z) = {(q₂, e)}.")
+# Nedeterministický příklad {wwᴿ; w ∈ {0, 1}*} prázdným zásobníkem (Chytil, Př. 4.4.5, s. 167; ve výpiscích jako
+# Úloha 2 z Barilly). Číslo pravidla = číslo hodnoty δ jako ve výpiscích; hodnoty 3 a 6 mají dvě dvojice.
+WW = [("p", "0", "A", [("p", "BA")]), ("p", "1", "A", [("p", "CA")]), ("p", "0", "B", [("p", "BB"), ("q", "")]),
+      ("p", "0", "C", [("p", "BC")]), ("p", "1", "B", [("p", "CB")]), ("p", "1", "C", [("p", "CC"), ("q", "")]),
+      ("q", "0", "B", [("q", "")]), ("q", "1", "C", [("q", "")]), ("p", "", "A", [("q", "")]), ("q", "", "A", [("q", "")])]
+RWW = [(q, a, X, p, eta) for q, a, X, vals in WW for p, eta in vals]  # plochý seznam pro moves()
+CISLO_WW = [n for n, (_, _, _, vals) in enumerate(WW, 1) for _ in vals]  # pořadí v RWW → číslo pravidla
+A_WW = ("Zásobníkový automat: Q = {p, q}, Σ = {0, 1}, Γ = {A, B, C}, počáteční stav p, Z₀ = A, F = ∅, pravidla "
+        + ", ".join(f"({n}) δ({q}, {a or 'e'}, {X}) = {{{', '.join(f'({p}, {e or chr(101)})' for p, e in vals)}}}"
+                    for n, (q, a, X, vals) in enumerate(WW, 1)) + ".")
 
 
 def verify():
@@ -146,6 +157,29 @@ def verify():
     # výpočet nad 0011 jako ve výpiscích
     check([sit_txt(s) for _, s in det_run(R01, "q1", "Z", "0011")]
           == ["(q₁, 011, AZ)", "(q₁, 11, AAZ)", "(q₂, 1, AZ)", "(q₂, e, Z)", "(q₂, e, e)"])
+    # wwᴿ: prázdným zásobníkem přijme právě palindromy sudé délky (nezávislý předpis), není deterministický
+    for w in words("01", 8):
+        check(acc_empty(RWW, "p", "A", w) == (len(w) % 2 == 0 and w == w[::-1]), w)
+    check(not deterministic(RWW, "01"))
+    check(A_WW.endswith("(3) δ(p, 0, B) = {(p, BB), (q, e)}, (4) δ(p, 0, C) = {(p, BC)}, (5) δ(p, 1, B) = {(p, CB)}, "
+                        "(6) δ(p, 1, C) = {(p, CC), (q, e)}, (7) δ(q, 0, B) = {(q, e)}, (8) δ(q, 1, C) = {(q, e)}, "
+                        "(9) δ(p, e, A) = {(q, e)}, (10) δ(q, e, A) = {(q, e)}."), A_WW)
+    # přijímající výpočet nad 01011010 jako ve výpiscích (pravidla 1, 5, 4, 5, 6, 7, 8, 7, 10)
+    check([CISLO_WW[n - 1] for n, _ in prijimajici(RWW, "p", "A", "01011010")] == [1, 5, 4, 5, 6, 7, 8, 7, 10])
+
+
+def prijimajici(rules, q0, z0, w, limit=40):
+    """Jediný výpočet, který w přečte a vyprázdní zásobník: [(pořadí pravidla v rules od 1, situace po kroku)]."""
+    cesty, todo = [], [((q0, w, z0), [])]
+    while todo:
+        sit, cesta = todo.pop()
+        if sit[1] == "" and sit[2] == "":
+            cesty.append(cesta)
+        for n, s in moves(rules, sit):
+            if len(s[2]) <= limit:
+                todo.append((s, cesta + [(n, s)]))
+    check(len(cesty) == 1, f"přijímajících výpočtů nad {w}: {len(cesty)}")
+    return cesty[0]
 
 
 def vypocet(rules, w, z0="Z", q0="q0"):
@@ -584,11 +618,110 @@ def bank():
          "zásobníkem, výpočet nad vu jde stejně, po v vyprázdní zásobník a zbytek u nedočte. Jazyk {a, aa} "
          f"je regulární, ale přijmout a i aa prázdným zásobníkem deterministicky nejde. {K8} {P}"),
     ]
+    # — nedeterministický výpočet: {wwᴿ} (Chytil, Př. 4.4.5), přidáno 4. 12. na konec, pořadí řeší PORADI —
+    def pr_txt(n):  # pořadí v RWW → „pravidlo 6: (q, e)“ (hodnoty 3 a 6 mají dvě dvojice)
+        _, _, _, p, eta = RWW[n - 1]
+        return f"pravidlo {CISLO_WW[n - 1]}: ({p}, {eta or 'e'})"
+
+    acc0110 = prijimajici(RWW, "p", "A", "0110")
+    sits0110 = [("p", "0110", "A")] + [s for _, s in acc0110]
+    po01 = next(s for s in sits0110 if s[1] == "10")
+    prechod_q = next(i for i, (_, s) in enumerate(acc0110, 1) if s[0] == "q")
+    kroky_00 = moves(RWW, ("p", "00", "BA"))
+    check([CISLO_WW[n - 1] for n, _ in acc0110] == [1, 5, 6, 7, 10] and po01 == ("p", "10", "CBA") and prechod_q == 3)
+    check(len(kroky_00) == 2 and {CISLO_WW[n - 1] for n, _ in kroky_00} == {3})
+    check(acc_empty(RWW, "p", "A", "0110") and not acc_empty(RWW, "p", "A", "0101"))
+    # odbočky z přijímajícího výpočtu: každá jiná volba vede jen k nepřijetí (ověřeno prohledáním všech výpočtů)
+    odbocky = []
+    for sit, (n_ok, _) in zip(sits0110, acc0110):
+        for n, s in moves(RWW, sit):
+            if n != n_ok:
+                check(not any(r == "" and st == "" for _, r, st in reach(RWW, *s)), f"odbočka {s} přijímá")
+                odbocky.append((sit, n, s))
+    check(len(odbocky) == 2)
+    sipka = " ⊢ ".join(sit_txt(s) for s in sits0110)
+
+    nedet_t = [
+        ("Automat pro {wwᴿ} (wᴿ = w pozpátku) ve stavu p čte 0, nahoře má B a δ(p, 0, B) = {(p, BB), (q, e)}. Proč tam jsou dvě dvojice?",
+         ["Neví, kde je polovina slova: může dál ukládat, nebo začít porovnávat.",
+          "Jedna dvojice je pro čtení 0, druhá pro e-krok bez čtení vstupu.",
+          "Automat použije obě dvojice najednou a zásobník se tím rozdvojí.",
+          "Druhá dvojice je záložní a použije se, jen když první selže."],
+         [0], "Polovinu slova ze vstupu nepozná, proto ji „hádá“: (p, BB) ukládá dál, (q, e) začne odebírat a "
+              "porovnávat. Obě dvojice čtou 0; e-krok by byl v δ(p, e, B). Chytil, Př. 4.4.5, s. 167–168 "
+              f"(ověřeno podle skenu). {P}"),
+        ("Výpočet nedeterministického ZA nad slovem w se zasekne, protože zvolil špatnou z možností. Co z toho plyne "
+         "pro w ∈ N(ℳ)?",
+         ["Nic: rozhoduje, jestli existuje jiný výpočet, který w přijme.",
+          "w ∉ N(ℳ), jeden nepřijímající výpočet slovo vždy vyřadí.",
+          "w ∈ N(ℳ), jen když přijmou i všechny ostatní výpočty.",
+          "Automat se vrátí k místu volby a pokračuje druhou možností."],
+         [0], "Slovo je přijato, když aspoň jeden výpočet přečte w celé a vyprázdní zásobník. Špatné volby nevadí. "
+              "Automat se nevrací, je to jen jiný výpočet ze stejné počáteční situace (zkoušet všechny větve je "
+              f"pohled zvenku). {K4} {P}"),
+    ]
+    nedet_i = [
+        (f"{A_WW} Kolik různých kroků vede ze situace (p, 00, BA)?", "číslo", str(len(kroky_00)),
+         f"Nahoře B, čte se 0, stav p: hodnota 3 má dvě dvojice, (p, 00, BA) ⊢ {sit_txt(kroky_00[0][1])} i "
+         f"(p, 00, BA) ⊢ {sit_txt(kroky_00[1][1])}. e-krok pro (p, B) není. Ověřeno programem. "
+         f"Chytil, Př. 4.4.5, s. 167 (ověřeno podle skenu)."),
+        (f"{A_WW} Přijme tento automat slovo 0110 prázdným zásobníkem?", YN, "ano",
+         f"Ano, existuje přijímající výpočet: {sipka}. Ostatní výpočty se zaseknou, ale stačí jeden. "
+         f"Prázdným zásobníkem přijme právě palindromy sudé délky, ověřeno simulací do délky 8."),
+        (f"{A_WW} Přijme tento automat slovo 0101 prázdným zásobníkem?", YN, "ne",
+         "Ne: 0101 není tvaru wwᴿ (pozpátku je 1010). Ať automat „hádá“ polovinu kdekoli, porovnání selže, žádný "
+         "výpočet zásobník nevyprázdní. Ověřeno prohledáním všech výpočtů."),
+        (f"{A_WW} Co je v zásobníku přijímajícího výpočtu nad 0110 po přečtení 01?", ST, po01[2],
+         f"{sipka}. Ve stavu p se 0 uloží jako B a 1 jako C (nad A), po 01 je zásobník CBA. Ověřeno simulací."),
+        (f"{A_WW} V kolikátém kroku přijímajícího výpočtu nad 0110 automat přejde z p do q?", "číslo",
+         str(prechod_q),
+         f"{sipka}. Krok {prechod_q}: čte druhou 1, nahoře C, z hodnoty 6 zvolí (q, e) = „jsem v polovině“, "
+         "C odebere. Ověřeno simulací."),
+    ]
+    nedet_r = [
+        (f"{A_WW} Odkrokuj slovo 0110: napiš přijímající výpočet s čísly pravidel a u situací, kde má automat "
+         "na výběr, i kam vede jiná volba.",
+         f"{sipka}\n"
+         + "\n".join(f"krok {i}: {pr_txt(n)}" for i, (n, _) in enumerate(acc0110, 1)) + "\n"
+         + "\n".join(f"jiná volba ze {sit_txt(sit)}: {pr_txt(n)} ⊢ {sit_txt(s)}, odtud žádný výpočet nepřijme"
+                     for sit, n, s in odbocky) + "\n"
+         "Slovo je přečtené a zásobník prázdný, tedy 0110 ∈ N(ℳ): stačí jeden přijímající výpočet. "
+         "Automat je nedeterministický (hodnoty 3 a 6 mají dvě dvojice, pro (p, A) je e-krok i čtení). "
+         "Ověřeno prohledáním všech výpočtů. Chytil, Př. 4.4.5, s. 167–168 (ověřeno podle skenu)."),
+    ]
     return [("choice", pojmy), ("choice", prechod), ("input", zasobnik), ("choice", ekrok), ("choice", situace),
             ("choice", krok_t), ("input", krok_i), ("choice", vic_t), ("input", vic_i), ("choice", rozp),
             ("choice", det_t), ("input", det_i), ("choice", pr1_t), ("input", pr1_i), ("input", pr2_i),
             ("choice", pr2_t), ("choice", zaver), ("choice", n01_t[:1]), ("input", n01_i),
-            ("choice", n01_t[1:]), ("reveal", reveal)]
+            ("choice", n01_t[1:]), ("reveal", reveal),
+            ("choice", nedet_t), ("input", nedet_i), ("reveal", nedet_r)]
+
+
+# Výuková posloupnost (4. 12. 2026): čísla = pořadí otázek ve skriptu (1–63 původní id, 64– wwᴿ).
+# Konkrétní instrukce a zásobník dřív než formální definiční obor δ; celý výpočet (aba) a nedeterminismus
+# dřív než podmínky determinismu; 0ⁿ1ⁿ před závěrem přednášky. Po přečíslování přemapovat progress.json v CT 119.
+PORADI = [
+    # co je ZA, sedmice, instrukce a jak mění zásobník
+    1, 2, 3, 8, 10, 11, 12, 13, 14, 15, 16,
+    # formálně: definiční obor a hodnota δ, Γ*, rozdíl proti KA, proč nedeterministický
+    4, 5, 6, 7, 9,
+    # situace a krok ⊢
+    17, 18, 19, 20, 21, 22, 23,
+    # ⊢*, přijímání L(ℳ) a N(ℳ)
+    24, 25, 26, 27, 28, 29, 30, 31,
+    # příklady aba (zápis bez závorek, výpočty, koncový stav vs. prázdný zásobník)
+    39, 40, 41, 42, 44, 45, 46,
+    # nedeterministický výpočet: wwᴿ
+    64, 65, 66, 67, 68, 69, 70,
+    # deterministický ZA
+    32, 33, 34, 35, 36, 37, 38, 43,
+    # 0ⁿ1ⁿ
+    50, 51, 52, 53, 54, 55, 56,
+    # závěr přednášky: prázdný zásobník vs. koncový stav
+    47, 48, 49, 57,
+    # rozbor
+    58, 59, 60, 61, 71, 62, 63,
+]
 
 
 # čísla vět, definic a stran z knihy a metapoznámky v textu otázky ani v možnostech nesmí být
@@ -598,6 +731,8 @@ ZAKAZ = re.compile(r"Vět|Def\.|Lemma|Pozn\.|Př\. ?\d|\bs\. ?\d|bude u zkoušky
 
 def write(groups):
     qs, longest = build(groups, random.Random(1119), "8")
+    check(sorted(PORADI) == list(range(1, len(qs) + 1)), "PORADI: chybí nebo přebývá číslo")
+    qs = [qs[n - 1] for n in PORADI]  # možnosti se míchají před přeřazením, pořadí A–D se tím nemění
     for i, q in enumerate(qs, 1):
         q["number"], q["id"] = i, f"8-{i}"
         check(not ZAKAZ.search(q["text"] + "".join(q.get("options", {}).values())), f"{q['id']}: odkaz na knihu nebo metapoznámka")
