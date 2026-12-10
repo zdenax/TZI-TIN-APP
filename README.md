@@ -6,6 +6,54 @@
 
 Kvíz na opakování přednášek z Teoretické informatiky (KI/TIN), stylem podobný [MTCNA-app](https://github.com/zdenax/MTCNA-app). Běží v prohlížeči, spouští se jedním `.py` souborem bez závislostí.
 
+## Náhledy
+
+<img src="docs/screenshots/2026-12/menu.png" width="860" alt="Hlavní menu">
+
+### Kvíz
+
+<table>
+<tr>
+<td align="center" valign="top"><b>Teoretická otázka</b><br><img src="docs/screenshots/2026-12/otazka-teorie.png" width="420" alt="Teoretická otázka"></td>
+<td align="center" valign="top"><b>Příklad s postupem</b><br><img src="docs/screenshots/2026-12/otazka-priklad.png" width="420" alt="Příklad s postupem"></td>
+</tr>
+<tr>
+<td align="center" valign="top"><b>Řekni větu</b><br><img src="docs/screenshots/2026-12/vety.png" width="420" alt="Řekni větu"></td>
+<td align="center" valign="top"><b>Doplňovačka</b><br><img src="docs/screenshots/2026-12/doplnovacka.png" width="420" alt="Doplňovačka"></td>
+</tr>
+<tr>
+<td align="center" valign="top"><b>Bloky po 10</b><br><img src="docs/screenshots/2026-12/bloky.png" width="420" alt="Bloky po 10"></td>
+<td align="center" valign="top"><b>Tmavý režim</b><br><img src="docs/screenshots/2026-12/menu-dark.png" width="420" alt="Tmavý režim"></td>
+</tr>
+</table>
+
+### Studium
+
+<table>
+<tr>
+<td align="center" valign="top"><b>Výpisky z přednášek</b><br><img src="docs/screenshots/2026-12/vypisky.png" width="420" alt="Výpisky z přednášek"></td>
+<td align="center" valign="top"><b>Příklady ze cvičení</b><br><img src="docs/screenshots/2026-12/cviceni.png" width="420" alt="Příklady ze cvičení"></td>
+</tr>
+<tr>
+<td align="center" valign="top"><b>Glosář</b><br><img src="docs/screenshots/2026-12/glosar.png" width="420" alt="Glosář"></td>
+<td align="center" valign="top"><b>Krokovač zásobníkového automatu</b><br><img src="docs/screenshots/2026-12/krokovac.png" width="420" alt="Krokovač zásobníkového automatu"></td>
+</tr>
+<tr>
+<td align="center" valign="top"><b>Návrhář automatů</b><br><img src="docs/screenshots/2026-12/automat.png" width="420" alt="Návrhář automatů"></td>
+</tr>
+</table>
+
+### Mobil
+
+<table>
+<tr>
+<td align="center" valign="top"><b>Menu</b><br><img src="docs/screenshots/2026-12/mobil-menu.png" width="200" alt="Menu"></td>
+<td align="center" valign="top"><b>Otázka</b><br><img src="docs/screenshots/2026-12/mobil-otazka.png" width="200" alt="Otázka"></td>
+<td align="center" valign="top"><b>Výpisky</b><br><img src="docs/screenshots/2026-12/mobil-vypisky.png" width="200" alt="Výpisky"></td>
+<td align="center" valign="top"><b>Krokovač</b><br><img src="docs/screenshots/2026-12/mobil-krokovac.png" width="200" alt="Krokovač"></td>
+</tr>
+</table>
+
 ## Spuštění
 
 ```
@@ -49,6 +97,12 @@ Aplikace má dva vzhledy. Výchozí je **nový** (postup je zobrazený jako bin�
 
 Soubory: `ui/novy.html`, `ui/klasicky.html`. Záloha celého původního skriptu je v `zaloha/tzi_trener_v1.py` (`python3 zaloha/tzi_trener_v1.py`) a v git tagu `ui-v1-klasicky` (`git checkout ui-v1-klasicky`).
 
+## Výpisky, cvičení a krokovač
+
+- **Výpisky** (`/vypisky`): přepsané poznámky z přednášek s obsahem, schématy a hledáním (Ctrl+F). Otevírají se z menu nebo odkazem u přednášky.
+- **Cvičení** (`/cviceni`): zadání ze cvičení, řešení jsou sbalená, ať si je nejdřív zkusíš sám.
+- **Krokovač** (`/krokovac`): zásobníkový automat krok za krokem (najdi pravidlo, proveď ho), se stavovým diagramem, páskou a zásobníkem. Odkaz je u 8. přednášky.
+
 ## Návrhář automatů
 
 Na adrese **`/automat`** (odkaz je v úvodu kvízu) se konečný automat nakreslí a hned zkontroluje:
@@ -61,67 +115,12 @@ Na adrese **`/automat`** (odkaz je v úvodu kvízu) se konečný automat nakresl
 
 Čistý JavaScript bez knihoven, logika je v `ui/automat-core.js` a testuje se `node test_automat.js`. Rozpracovaný návrh se ukládá v prohlížeči po úlohách.
 
-## Screenshoty
-
-### Desktop
-
-<table>
-<tr>
-<td align="center"><b>1. Hlavní menu</b><br><img src="docs/screenshots/desktop-menu.png" width="420"></td>
-<td align="center"><b>2. Bloky (Po 10)</b><br><img src="docs/screenshots/desktop-chunks.png" width="420"></td>
-</tr>
-<tr>
-<td align="center"><b>3. Detail bloku</b><br><img src="docs/screenshots/desktop-chunk-detail.png" width="420"></td>
-<td align="center"><b>4. Teoretická otázka</b><br><img src="docs/screenshots/desktop-question-choice.png" width="420"></td>
-</tr>
-<tr>
-<td align="center"><b>5. Příklad s postupem</b><br><img src="docs/screenshots/desktop-question-input.png" width="420"></td>
-<td align="center"><b>6. Studijní režim</b><br><img src="docs/screenshots/desktop-study.png" width="420"></td>
-</tr>
-<tr>
-<td align="center"><b>7. Výsledky</b><br><img src="docs/screenshots/desktop-results.png" width="420"></td>
-<td align="center"><b>8. Menu v tmavém režimu</b><br><img src="docs/screenshots/desktop-menu-dark.png" width="420"></td>
-</tr>
-</table>
-
-### Doplňovačka (na paměť)
+## Doplňovačka (na paměť)
 
 Čtvrtý filtr vedle Vše / Teorie / Příklady. Po jeho zapnutí pracují všechny režimy (Po 10, Vše popořadě, Náhodný výběr, Jen chybné, Ostrý test, Sudden Death) s doplňovacími otázkami napříč přednáškami; místo přednášek se vlevo vybírá kategorie (matematický zápis, soustavy, logika, důkazy, množiny, relace, zobrazení, kombinatorika, nebo všechny). Odpověď píšeš z hlavy, u otázky je napsáno, kolik slov se čeká, a uznává se víc variant (synonyma, bez diakritiky, jeden překlep). Špatně vyhodnocenou odpověď si můžeš ručně opravit.
 
-<table>
-<tr>
-<td align="center"><b>Filtr Doplňovačka v menu</b><br><img src="docs/screenshots/desktop-recall-menu.png" width="420"></td>
-<td align="center"><b>Otázka</b><br><img src="docs/screenshots/desktop-recall-question.png" width="420"></td>
-</tr>
-<tr>
-<td align="center"><b>Odpověď uznána jako překlep</b><br><img src="docs/screenshots/desktop-recall-answered.png" width="420"></td>
-<td align="center"><b>Na mobilu</b><br><img src="docs/screenshots/mobile-recall-answered.png" width="260"></td>
-</tr>
-</table>
+## Starý vzhled: screenshoty
 
-### Návrhář automatů
-
-<table>
-<tr>
-<td align="center"><b>Hotový příklad: automat z přednášky</b><br><img src="docs/screenshots/automat/automat-priklad.png" width="420"></td>
-<td align="center"><b>Úloha: návrh se nepovedl, ukáže se protipříklad</b><br><img src="docs/screenshots/automat/automat-uloha.png" width="420"></td>
-</tr>
-<tr>
-<td align="center"><b>Čtení slova a stavový strom</b><br><img src="docs/screenshots/automat/automat-slovo.png" width="420"></td>
-<td></td>
-</tr>
-</table>
-
-### Mobil (`--lan`)
-
-<table>
-<tr>
-<td align="center"><b>Menu</b><br><img src="docs/screenshots/mobile-menu.png" width="260"></td>
-<td align="center"><b>Otázka</b><br><img src="docs/screenshots/mobile-question.png" width="260"></td>
-</tr>
-</table>
-
-### Legacy (starý vzhled)
 
 <details>
 <summary>Původní screenshoty</summary>
@@ -159,7 +158,7 @@ Jedna přednáška = jeden soubor `banky/NN-RRRR-MM-DD.json`. Formát:
 ]}
 ```
 
-Banky 1. a 2. přednášky se generují skripty `build_bank.py` a `build_bank_2.py`, které odpovědi i postupy počítá, takže jsou správně. Nová přednáška = nový soubor v `banky/`, aplikace ho najde sama.
+Banky se generují skripty `build_bank*.py`; odpovědi výpočetních příkladů se v nich počítají nebo ověřují simulací, proto je neupravuj ručně v JSON. Nová přednáška = nový soubor v `banky/`, aplikace ho najde sama.
 
 ## Licence
 
