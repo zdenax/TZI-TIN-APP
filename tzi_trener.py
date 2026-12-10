@@ -26,6 +26,7 @@ GLOSAR = BASE / "glosar" / "glosar.json"  # hesla podle přednášky, generuje b
 VYPISKY = BASE / "vypisky" / "vypisky.json"  # výpisky z přednášek, generuje build_vypisky.py
 CVICENI = BASE / "vypisky" / "cviceni.json"  # příklady ze cvičení, generuje build_vypisky.py --cviceni
 RECALL_DIR = BANKS / "doplnovacka"  # otázky typu recall; běžné režimy čtou jen banky/*.json, tyhle nevidí
+VETY_DIR = BANKS / "vety"  # režim Řekni větu (build_bank_vety.py), stejně oddělený jako doplňovačka
 PROGRESS_FILE = BASE / "progress.json"
 PORT = 5051
 ALL = "_all"
@@ -99,9 +100,9 @@ def load_cviceni(cid):
     return {**d, "id": cid, "label": source_label(banks[d["bank"]]), "glosar": d["bank"] in banks}
 
 
-def load_recall():
-    """Otázky pro režim Doplňovačka ze všech bank v banky/doplnovacka/."""
-    return [q for p in sorted(RECALL_DIR.glob("*.json"))
+def load_recall(folder=RECALL_DIR):
+    """Otázky pro režim Doplňovačka ze všech bank v banky/doplnovacka/ (nebo Řekni větu z banky/vety/)."""
+    return [q for p in sorted(folder.glob("*.json"))
             for q in json.loads(p.read_text(encoding="utf-8"))["questions"]]
 
 
@@ -232,9 +233,9 @@ class Handler(BaseHTTPRequestHandler):
                 return self._json(load_cviceni(q.get("id", [""])[0]))
             except (KeyError, OSError, ValueError) as e:
                 return self._json({"error": str(e)}, 404)
-        if u.path == "/api/recall":
+        if u.path in ("/api/recall", "/api/vety"):
             try:
-                return self._json(load_recall())
+                return self._json(load_recall(VETY_DIR if u.path == "/api/vety" else RECALL_DIR))
             except (KeyError, OSError, ValueError) as e:
                 return self._json({"error": str(e)}, 500)
         if u.path == "/api/progress":

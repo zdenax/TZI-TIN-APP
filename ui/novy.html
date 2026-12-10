@@ -400,6 +400,9 @@ h2 { margin: 0 0 12px; font-size: 1.0625rem; font-weight: 700; display: flex; al
 .solution::before { content: "Postup"; display: block; font: 700 .8125rem/1 var(--font); color: var(--muted); margin-bottom: 10px; }
 .solution.explain { font: 400 1.0625rem/1.6 var(--serif); white-space: pre-wrap; overflow-wrap: anywhere; }
 .solution.explain::before { content: "Vysvětlení"; }
+.solution.veta::before { content: "Věta z výpisků"; }
+.solution .why { display: block; margin-top: 12px; color: var(--muted); }
+.ans-input.veta { font: 400 1.0625rem/1.4 var(--serif); }
 .frac, .binom > span { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; font-size: .85em; line-height: 1.3; }
 .frac { margin: 0 .1em; }
 .frac > span { padding: 0 .25em; white-space: nowrap; }
@@ -519,6 +522,7 @@ h2 { margin: 0 0 12px; font-size: 1.0625rem; font-weight: 700; display: flex; al
           <button data-t="choice" aria-pressed="false" onclick="setType('choice')">Teorie</button>
           <button data-t="input" aria-pressed="false" onclick="setType('input')">Příklady</button>
           <button data-t="recall" id="btn-recall" aria-pressed="false" onclick="setType('recall')">Doplňovačka</button>
+          <button data-t="vety" id="btn-vety" aria-pressed="false" onclick="setType('vety')" title="Teorie z přednášek vlastními slovy: nejdřív se větu nauč, pak se z ní zkoušej">Řekni větu</button>
         </div>
 
         <button class="go" id="go" onclick="goPrimary()">
@@ -654,6 +658,8 @@ let FULL = [];        // všechny otázky zdroje
 let ALL = [];         // po filtru typu
 let recallCat = '';   // vybraná kategorie doplňovačky, '' = všechny
 let RECALL = [];      // doplňovačka (type recall), napříč přednáškami, mimo FULL/ALL
+let VETY = [];        // Řekni větu (veta: true), napříč přednáškami, kategorie = přednáška
+let learnMode = false, learnStage = 0, learnFor = null; // Řekni větu, fáze Učit se
 let currentSource = '';
 let sources = [];
 let progress = {};    // {qid: "correct"|"wrong"}
@@ -675,6 +681,11 @@ const norm = s => { s = (s || '').toUpperCase().replace(/[\s_]/g, ''); return s.
 const isRecall = q => q.type === 'recall';
 const isInput = q => q.type === 'input' || isRecall(q); // recall = psaná odpověď z paměti
 const isReveal = q => q.reveal === true; // zadání bez políčka, řešení se jen odhalí
+const isVeta = q => q.veta === true;     // Řekni větu: reveal s volitelným psaním
+const crossType = () => typeFilter === 'recall' || typeFilter === 'vety'; // napříč přednáškami, vlevo kategorie
+const catPool = () => typeFilter === 'vety' ? VETY : RECALL;
+const inCat = () => catPool().filter(q => !recallCat || q.category === recallCat);
+const toLearn = q => !progress[q.id] || progress[q.id] === 'wrong'; // nová nebo nevěděná věta jde nejdřív do učení
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }; // Fisher-Yates
 // Možnosti se zobrazují zamíchané, ale všude uvnitř (selected, history, id opt-*) zůstávají původní klíče.
@@ -690,6 +701,7 @@ async function init() {
   cviceni = await fetch('/api/cviceni').then(r => r.ok ? r.json() : { seminars: [] }).then(d => d.seminars).catch(() => []); // cvičení, od nejstaršího
   renderNotes();
   RECALL = await fetch('/api/recall').then(r => r.ok ? r.json() : []).catch(() => []); // starý server endpoint nemá
+  VETY = await fetch('/api/vety').then(r => r.ok ? r.json() : []).catch(() => []);
   renderLectures();
   await loadSource(currentSource);
 }
@@ -701,7 +713,7 @@ function parseSource(s) {
   const m = /^(\d+)\. přednáška \((.+?)\): (.*)$/.exec(s.label);
   return m ? {n: m[1], date: m[2], title: m[3]} : {n: 'Σ', date: '', title: s.label};
 }
-const recallCats = () => [...new Set(RECALL.map(q => q.category))];
+const recallCats = () => [...new Set(catPool().map(q => q.category))];
 function selectRecallCat(i) { recallCat = i < 0 ? '' : recallCats()[i]; renderLectures(); applyFilter(); }
 // seznam přednášek se vejde celý (kompaktní řádky, dva sloupce), žádný strop výšky ani vnitřní posuv
 function fitLectures() { // vybraná přednáška se při prvním zobrazení vycentruje v seznamu (seznam se v rámečku posouvá)
@@ -755,13 +767,14 @@ function renderLectures() {
   fitLectures();
 }
 function _renderLectures() {
-  const rc = typeFilter === 'recall';
-  $('h-lec').textContent = rc ? 'Kategorie' : 'Přednáška';
+  const rc = crossType();
+  $('h-lec').textContent = typeFilter === 'vety' ? 'Přednáška' : rc ? 'Kategorie' : 'Přednáška';
   if (rc) { // doplňovačka: místo přednášek kategorie
     const row = (i, n, name, count, on) => `<li><button class="lec" title="${esc(name)}" onclick="selectRecallCat(${i})" aria-pressed="${on}">` +
       `<span class="n">${n}</span><span class="t">${esc(name)}</span><span class="d">${count}</span></button></li>`;
-    $('lectures').innerHTML = recallCats().map((c, i) => row(i, i + 1, c, RECALL.filter(q => q.category === c).length, c === recallCat)).join('')
-      + row(-1, 'Σ', 'Všechny kategorie', RECALL.length, !recallCat);
+    const pool = catPool(), num = (c, i) => typeFilter === 'vety' ? pool.find(q => q.category === c).lecture : i + 1;
+    $('lectures').innerHTML = recallCats().map((c, i) => row(i, num(c, i), c, pool.filter(q => q.category === c).length, c === recallCat)).join('')
+      + row(-1, 'Σ', typeFilter === 'vety' ? 'Všechny přednášky' : 'Všechny kategorie', pool.length, !recallCat);
     return;
   }
   $('lectures').innerHTML = sources.map(s => {
@@ -788,6 +801,7 @@ async function loadSource(source) {
 }
 
 function setType(t) {
+  if (t !== typeFilter) recallCat = '';
   typeFilter = t;
   document.querySelectorAll('#type-row button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === t));
   renderLectures();
@@ -795,7 +809,8 @@ function setType(t) {
 }
 
 function applyFilter() {
-  ALL = typeFilter === 'recall' ? RECALL.filter(q => !recallCat || q.category === recallCat) : typeFilter === 'all' ? FULL : FULL.filter(q => q.type === typeFilter); // doplňovačka: napříč přednáškami, místo přednášky se vybírá kategorie
+  ALL = typeFilter === 'vety' ? inCat().filter(q => !toLearn(q)) // zkoušet jen naučené věty
+    : typeFilter === 'recall' ? inCat() : typeFilter === 'all' ? FULL : FULL.filter(q => q.type === typeFilter); // doplňovačka: napříč přednáškami, místo přednášky se vybírá kategorie
   $('rand-count').max = ALL.length;
   $('rand-count').value = Math.min(10, ALL.length);
   updateMenuStats(true);
@@ -818,13 +833,22 @@ function updateMenuStats(animate) {
   $('btn-wrongs').disabled = bad === 0;
   $('btn-correct').disabled = good === 0;
   $('btn-recall').style.display = RECALL.length ? '' : 'none'; // starý server /api/recall nemá
+  $('btn-vety').style.display = VETY.length ? '' : 'none';
+  document.querySelector('.exam').hidden = typeFilter === 'vety'; // věty se hodnotí samy, ostrý test na ně nesedí
   const n = Math.min(15, total), min = Math.max(5, Math.round(n * 2));
   $('exam-n').textContent = n;
   $('exam-min').textContent = min;
   $('exam-clock').textContent = String(min).padStart(2, '0') + ':00';
-  const q = typeFilter !== 'recall' && session && session.idx < session.queue_ids.length ? FULL.find(x => x.id === session.queue_ids[session.idx]) : null;
+  const q = !crossType() && session && session.idx < session.queue_ids.length ? FULL.find(x => x.id === session.queue_ids[session.idx]) : null;
   resumable = !!q;
-  if (q) {
+  const learnN = typeFilter === 'vety' ? inCat().filter(toLearn).length : 0;
+  if (learnN) {
+    $('go-title').textContent = `Učit se: ${learnN} ${plural(learnN, 'věta', 'věty', 'vět')}`;
+    $('go-sub').textContent = 'Nové a nevěděné věty: celá věta, pak skrytá klíčová slova, pak jen začátek. Naučené jdou do zkoušení níž.';
+  } else if (typeFilter === 'vety') {
+    $('go-title').textContent = 'Zkoušet věty';
+    $('go-sub').textContent = total ? `${total} naučených vět: otázka, řekni z hlavy, zobraz, věděl/nevěděl` : 'Ve výběru nejsou žádné věty';
+  } else if (q) {
     $('go-title').textContent = `Pokračovat od otázky ${q.number}`;
     $('go-sub').textContent = `V rozdělané sadě zbývá ${session.queue_ids.length - session.idx} z ${session.queue_ids.length} otázek`;
   } else {
@@ -836,7 +860,8 @@ function updateMenuStats(animate) {
   renderBits(!!animate);
 }
 let resumable = false;
-function goPrimary() { if (resumable) resumeSession(); else startAll(); }
+function goPrimary() { if (typeFilter === 'vety' && inCat().some(toLearn)) startLearn(); else if (resumable) resumeSession(); else startAll(); }
+function startLearn() { beginSession(inCat().filter(toLearn), false, true); }
 
 // Postup jako binární řetězec: jeden řádek = jeden blok, 1 správně, 0 chybně, · nová.
 function renderBits(animate) {
@@ -859,9 +884,9 @@ function openBlock(i) { const qs = getChunks()[i]; if (qs) showChunkDetail(qs, i
 
 async function saveProgress() {
   const m = {};
-  for (const h of history) m[h.id] = h.isCorrect ? 'correct' : 'wrong';
+  for (const h of history) m[h.id] = h.learned ? 'learned' : h.isCorrect ? 'correct' : 'wrong'; // learned = naučená věta, čeká na zkoušení
   const newProgress = Object.assign({}, progress, m);
-  const recall = queue.length > 0 && isRecall(queue[0]); // doplňovačka: bez rozdělané sady, nesmí přepsat sadu přednášky
+  const recall = queue.length > 0 && (isRecall(queue[0]) || isVeta(queue[0])); // doplňovačka a věty: bez rozdělané sady, nesmí přepsat sadu přednášky
   const newSession = (idx < queue.length && !examMode && !recall) ? {queue_ids: queue.map(q => q.id), idx, sudden_death: suddenDeath, history} : null;
   await fetch(`/api/progress?source=${encodeURIComponent(recall ? '_recall' : currentSource)}`, {
     method: 'POST', headers: {'Content-Type': 'application/json', 'X-TZI': '1'},
@@ -885,7 +910,7 @@ function timerToggle() { timer = timer && timer.since ? { acc: timerMs(), since:
 function timerReset() { timer = { acc: 0, since: Date.now() }; timerSave(); timerDraw(); }
 setInterval(() => { if (timer && timer.since) timerDraw(); }, 1000);
 
-function showMenu() { updateMenuStats(false); show('menu'); fitLectures(); }
+function showMenu() { learnMode = false; if (typeFilter === 'vety') applyFilter(); else updateMenuStats(false); show('menu'); fitLectures(); } // u vět se po sadě přesouvají mezi učením a zkoušením
 function showResults() { show('results'); renderResults(); }
 
 // ── bloky ──
@@ -980,7 +1005,7 @@ function startRandom() {
 }
 function startStudy(qs) {
   if (!qs.length) return;
-  studyPicks = [...qs]; studyMode = true; examMode = false;
+  studyPicks = [...qs]; studyMode = true; examMode = false; learnMode = false;
   queue = [...qs]; idx = 0; history = []; optOrder = {}; suddenDeath = false;
   $('sudden-banner').style.display = 'none';
   show('quiz'); renderQ();
@@ -990,7 +1015,7 @@ function startSuddenDeath() { beginSession(shuffle(ALL), true); }
 function startExam() {
   const n = Math.min(15, ALL.length);
   if (!n) return;
-  examMode = true; studyMode = false;
+  examMode = true; studyMode = false; learnMode = false;
   queue = shuffle(ALL).slice(0, n); idx = 0; history = []; optOrder = {}; suddenDeath = false;
   $('sudden-banner').style.display = 'none';
   show('quiz');
@@ -1005,9 +1030,9 @@ function updateExamTimer() {
   if (remain <= 0) { clearExamTimer(); saveProgress(); showResults(); }
 }
 
-function beginSession(qs, sd) {
+function beginSession(qs, sd, learn = false) {
   if (!qs.length) return;
-  queue = qs; idx = 0; history = []; optOrder = {}; theoryRead = new Set(); suddenDeath = sd; studyMode = false; examMode = false;
+  queue = qs; idx = 0; history = []; optOrder = {}; theoryRead = new Set(); suddenDeath = sd; studyMode = false; examMode = false; learnMode = learn;
   $('sudden-banner').style.display = sd ? 'block' : 'none';
   show('quiz'); renderQ();
 }
@@ -1104,18 +1129,21 @@ function renderQ() {
   const src = sources.find(s => s.id === currentSource);
   const lec = q.id.split('-')[0];
   $('q-src').textContent = isRecall(q) ? `Doplňovačka · ${q.category} · otázka ${q.number}`
+    : isVeta(q) ? `Řekni větu · ${q.lecture}. přednáška · ${q.category}` + (learnMode ? ' · učení' : '')
     : `${lec}. přednáška · otázka ${q.number}` + (isReveal(q) ? ' · zadání na rozbor' : isInput(q) ? ' · příklad na výsledek' : ' · teorie');
   $('q-theory').innerHTML = q.theory ? q.theory.split('\n').map(r => `<p>${fmt(r)}</p>`).join('') : ''; // výklad před otázkou (pole theory)
   const t = $('q-text'); t.innerHTML = fmtZadani(q.text); t.className = 'question-text' + (q.type === 'input' ? ' calc' : '');
   $('q-hint').textContent = isRecall(q) ? `Očekáváno: ${wordsLabel(q.words)}` + (q.hint ? `. ${q.hint}` : '')
+    : isVeta(q) ? 'Řekni větu nahlas vlastními slovy (napsat ji můžeš, nemusíš), pak ji zobraz.'
     : isInput(q) ? (q.hint || '') : (q.correct.length > 1 ? '(Vyberte více správných odpovědí)' : '');
   $('feedback').textContent = ''; $('feedback').className = 'feedback';
   const sol = $('solution'); sol.style.display = 'none'; sol.textContent = '';
 
   const optsEl = $('opts'); optsEl.innerHTML = '';
   const inp = $('ans-input'); inp.value = ''; inp.disabled = false; inp.className = 'ans-input';
-  inp.style.display = isInput(q) && !isReveal(q) ? 'block' : 'none';
-  inp.setAttribute('autocapitalize', isRecall(q) ? 'off' : 'characters');
+  inp.style.display = isInput(q) && (!isReveal(q) || (isVeta(q) && !studyMode && !learnMode)) ? 'block' : 'none';
+  inp.setAttribute('autocapitalize', isRecall(q) || isVeta(q) ? 'off' : 'characters');
+  inp.classList.toggle('veta', isVeta(q)); inp.placeholder = isVeta(q) ? 'Nepovinné: napiš větu vlastními slovy' : '';
   if (!isInput(q)) {
     const keys = optOrder[q.id] || (optOrder[q.id] = shuffle(Object.keys(q.options)));
     keys.forEach((letter, i) => {
@@ -1133,9 +1161,10 @@ function renderQ() {
   $('btn-action').innerHTML = 'Potvrdit<span class="kh">Enter</span>';
   renderChain();
   $('btn-action').disabled = true;
-  if (isReveal(q)) { $('btn-action').disabled = false; $('btn-action').innerHTML = 'Ukázat řešení<span class="kh">Enter</span>'; }
+  if (isReveal(q)) { $('btn-action').disabled = false; $('btn-action').innerHTML = (isVeta(q) ? 'Zobrazit větu' : 'Ukázat řešení') + '<span class="kh">Enter</span>'; }
 
   if (studyMode) { renderStudy(q); return; }
+  if (learnMode) { renderLearn(q); return; }
   const rec = history.find(h => h.id === q.id);
   if (examMode) {
     if (rec) {
@@ -1192,7 +1221,7 @@ function showSolution(q) {
   const text = isRecall(q) ? `Odpověď: ${q.accept[0]}\nUznává se i: ${q.accept.slice(1).join(', ') || '–'}` + (q.explanation ? `\n\n${q.explanation}` : '')
     : isInput(q) ? q.solution : q.explanation;
   if (!text) return;
-  el.className = 'solution' + (q.type === 'input' && !isReveal(q) ? '' : ' explain');
+  el.className = 'solution' + (q.type === 'input' && !isReveal(q) ? '' : ' explain') + (isVeta(q) ? ' veta' : '');
   el.innerHTML = fmt(text); el.style.display = 'block';
 }
 
@@ -1209,6 +1238,7 @@ function toggleOpt(letter) {
 }
 
 function handleAction() {
+  if (learnMode) { learnNext(); return; }
   if (theoryPhase) { theoryRead.add(queue[idx].id); renderQ(); return; }
   if (studyMode) { studyNext(); return; }
   if (examMode) { examNext(); return; }
@@ -1238,10 +1268,11 @@ function toggleSolution(btn) {
 function revealTask(q) {
   checked = true;
   showSolution(q);
+  const v = isVeta(q); $('ans-input').disabled = v; // napsaná věta zůstane vedle té z výpisků
   const rec = history.find(h => h.id === q.id);
-  const mark = rec ? (rec.isCorrect ? 'Označeno: zvládl jsem. ' : 'Označeno: nezvládl jsem. ') : '';
-  $('feedback').innerHTML = mark + '<button class="btn-end" onclick="toggleSolution(this)">Skrýt řešení</button> <button class="btn-end" onclick="gradeTask(false)">Nezvládl jsem</button>';
-  $('btn-action').innerHTML = 'Zvládl jsem<span class="kh">Enter</span>';
+  const mark = rec ? (rec.isCorrect ? (v ? 'Označeno: věděl jsem. ' : 'Označeno: zvládl jsem. ') : (v ? 'Označeno: nevěděl jsem, věta se vrátí do učení. ' : 'Označeno: nezvládl jsem. ')) : '';
+  $('feedback').innerHTML = mark + `<button class="btn-end" onclick="toggleSolution(this)">${v ? 'Skrýt větu' : 'Skrýt řešení'}</button> <button class="btn-end" onclick="gradeTask(false)">${v ? 'Nevěděl jsem' : 'Nezvládl jsem'}</button>`;
+  $('btn-action').innerHTML = (v ? 'Věděl jsem' : 'Zvládl jsem') + '<span class="kh">Enter</span>';
   $('btn-action').focus();
 }
 
@@ -1302,16 +1333,49 @@ function restoreState(rec) {
   btn.focus();
 }
 
+// ── Řekni větu: učení ──
+// stupně: 0 celá věta (a „lidsky“), 1 klíčová slova ⟦…⟧ skrytá, 2 jen začátek každého řádku; bez klíčových slov se 1 vynechá
+const learnStages = q => /⟦/.test(q.learn) ? [0, 1, 2] : [0, 2];
+function learnText(learn, stage) {
+  const lines = learn.split('\n');
+  if (stage === 1) return lines.map(l => l.replace(/⟦[^⟧]*⟧/g, '[…]')).join('\n');
+  const plain = lines.map(l => l.replace(/[⟦⟧]/g, ''));
+  if (stage === 0) return plain.join('\n');
+  return plain.map(l => { const w = l.split(' '); return w.length > 3 ? w.slice(0, 3).join(' ') + ' …' : '…'; }).join('\n');
+}
+function renderLearn(q) {
+  if (learnFor !== q.id) { learnFor = q.id; learnStage = 0; }
+  const st = learnStages(q), s = st[learnStage], last = learnStage === st.length - 1;
+  $('q-hint').textContent = ['Přečti si větu nahlas a pochop ji.', 'Řekni větu nahlas i se skrytými slovy.', 'Řekni celou větu jen podle začátku.'][s];
+  const el = $('solution'); el.className = 'solution explain veta'; el.style.display = 'block';
+  el.innerHTML = fmt(learnText(q.learn, s)) + (q.why && s === 0 ? `<span class="why">Lidsky (z výpisků): ${fmt(q.why)}</span>` : '');
+  $('feedback').innerHTML = learnStage ? '<button class="btn-end" onclick="learnStage = 0; renderQ()">Ukázat celou větu</button>' : '';
+  $('btn-action').disabled = false;
+  $('btn-action').innerHTML = (last ? 'Umím, příště zkoušet' : 'Skrýt víc') + '<span class="kh">Enter</span>';
+  $('btn-action').focus();
+}
+function learnNext() {
+  const q = queue[idx];
+  if (learnStage < learnStages(q).length - 1) { learnStage++; renderQ(); return; }
+  history = history.filter(h => h.id !== q.id).concat({id: q.id, userKeys: [], correctKeys: [], isCorrect: true, learned: true});
+  nextQ();
+}
+
 function prevQ() {
   if (studyMode || idx === 0) return;
   if (examMode && hasAnswer()) record(queue[idx]);
   idx--; renderQ();
 }
-function nextQ() { idx++; if (idx < queue.length) { renderQ(); saveProgress(); } else { saveProgress(); showResults(); } }
+function nextQ() {
+  idx++;
+  if (idx < queue.length) { renderQ(); saveProgress(); }
+  else if (learnMode) { learnMode = false; saveProgress().then(showMenu); } // po učení zpět do menu, naučené už čekají na zkoušení
+  else { saveProgress(); showResults(); }
+}
 
 function finishEarly() {
   if (!history.length) { if (confirm('Zatím žádné odpovědi. Vrátit se do menu?')) { clearExamTimer(); examMode = false; backFromResults(); } return; }
-  if (confirm('Ukončit sadu předčasně a uložit postup?')) { clearExamTimer(); saveProgress(); showResults(); }
+  if (confirm('Ukončit sadu předčasně a uložit postup?')) { clearExamTimer(); if (learnMode) { learnMode = false; saveProgress().then(showMenu); } else { saveProgress(); showResults(); } }
 }
 
 function renderResults() {
@@ -1345,10 +1409,10 @@ function renderResults() {
   } else if (suddenDeath) {
     note.textContent = 'Všechny otázky zvládnuté bez jediné chyby.';
   } else {
-    note.textContent = n && correct === n ? 'Bez chyby.' : 'Správně je 1, chybně 0.';
+    note.textContent = n && correct === n ? 'Bez chyby.' : queue.length && isVeta(queue[0]) ? 'Nevěděné věty se vrátily do učení (Učit se v menu).' : 'Správně je 1, chybně 0.';
   }
   const wrongIds = new Set(history.filter(h => !h.isCorrect).map(h => h.id));
-  const wrongQ = FULL.concat(RECALL).filter(q => wrongIds.has(q.id));
+  const wrongQ = FULL.concat(RECALL, VETY).filter(q => wrongIds.has(q.id) && !isVeta(q)); // nevěděné věty se vracejí do učení, ne do zkoušení
   const wb = $('btn-wrong');
   if (wrongQ.length && !suddenDeath) { wb.style.display = 'block'; wb.textContent = `Procvičit jen chyby (${wrongQ.length})`; wb._wrongQ = wrongQ; }
   else wb.style.display = 'none';
