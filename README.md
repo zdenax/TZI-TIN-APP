@@ -35,6 +35,8 @@ U každé přednášky (i u „Všechny přednášky dohromady“) je odkaz **Gl
 | 🎯 Ostrý test | 15 otázek, 30 minut, orientačně 60 % na úspěch |
 | 💀 Sudden Death | První chyba = konec |
 
+**Řekni větu** (pátý filtr typu otázek): teoretické věty z přednášek, které má student umět říct vlastními slovy. Nejdřív **Učit se**: věta z výpisků celá (u některých i „lidsky“), pak se skryjí klíčová slova, pak zůstane jen začátek; „Umím“ ji pošle do zkoušení. Pak **Zkoušet**: otázka, odpověď nahlas (napsat ji jde, nemusí se), „Zobrazit větu“, Věděl / Nevěděl jsem. Nevěděná věta se vrátí do učení. Věty jsou doslovné úryvky z výpisků, generuje je `build_bank_vety.py`.
+
 Postup (správně/chybně) se ukládá do `progress.json`, nabídne se **Pokračovat od poslední otázky**. U příkladů se po odpovědi ukáže celý postup (tabulka dělení, rozvoj, skupiny bitů).
 
 ## Vzhled
