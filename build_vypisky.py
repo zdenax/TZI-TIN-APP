@@ -188,7 +188,7 @@ def main(src, stem, cviceni=False):
             secs[-1]["body"].append(ln)
     for s in secs:
         s["body"] = re.sub(r"\n{3,}", "\n\n", "\n".join(s["body"]).strip())
-    vault = str(Path(src).resolve()).split("/Vault/", 1)[-1]
+    vault = str(Path(src).resolve()).split("/Vault/", 1)[-1].removeprefix(f"{Path(__file__).resolve().parent}/")  # zdroj v repu: jen relativní cesta
     out, key = (CVICENI, "seminars") if cviceni else (OUT, "banks")
     data = json.loads(out.read_text(encoding="utf-8")) if out.exists() else {key: {}}
     rec = {"title": title, "date": f"{int(d)}. {int(mo)}. {y}", "source": vault, "sections": secs}

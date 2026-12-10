@@ -1,0 +1,372 @@
+{
+ "title": "Analýza shora dolů a LL(1) gramatiky",
+ "lecture": 11,
+ "date": "2026-12-10",
+ "questions": [
+  {
+   "type": "choice",
+   "text": "Co je klíčovým problémem při analýze shora dolů?",
+   "options": {
+    "A": "Zjistit, kolik kroků bude mít výpočet zásobníkového automatu.",
+    "B": "Rozhodnout, ve kterém místě slova má analýza začít číst.",
+    "C": "Najít počáteční neterminál, ze kterého se slovo dá odvodit.",
+    "D": "Rozhodnout, které pravidlo použít, když jich má neterminál víc."
+   },
+   "correct": [
+    "D"
+   ],
+   "explanation": "Při více možnostech expanze se musí vybrat správná. Přednáška 10. 12.",
+   "number": 1,
+   "id": "11-1"
+  },
+  {
+   "type": "choice",
+   "text": "Proč mají speciální gramatiky pro analýzu shora dolů omezení na tvar pravidel?",
+   "options": {
+    "A": "Aby se daly analyzovat bez použití zásobníku, jen stavy.",
+    "B": "Aby generovaly víc jazyků než obecné bezkontextové gramatiky.",
+    "C": "Aby každý neterminál měl nejvýše jedno přepisovací pravidlo.",
+    "D": "Aby u jednoho neterminálu nevznikla nejednoznačnost při volbě pravidla."
+   },
+   "correct": [
+    "D"
+   ],
+   "explanation": "Pravidel může být víc, jen se musí dát jednoznačně vybrat. Přednáška 10. 12.",
+   "number": 2,
+   "id": "11-2"
+  },
+  {
+   "type": "choice",
+   "text": "Co je v tomto kontextu kolize?",
+   "options": {
+    "A": "Dva různé neterminály mají pravidla začínající stejným terminálem.",
+    "B": "Jedno pravidlo obsahuje na pravé straně dvakrát stejný terminál.",
+    "C": "Pravidlo má na pravé straně stejný neterminál jako na levé.",
+    "D": "Dvě pravidla pro stejný neterminál se přepisují na stejný první terminál."
+   },
+   "correct": [
+    "D"
+   ],
+   "explanation": "Pak se podle dalšího znaku slova nedá rozhodnout. U různých neterminálů to nevadí. Přednáška 10. 12.",
+   "number": 3,
+   "id": "11-3"
+  },
+  {
+   "type": "choice",
+   "text": "Čím by situaci zkomplikovala vypouštěcí pravidla X → e?",
+   "options": {
+    "A": "Neterminály by mohly mizet a kolize by se hůř odhalovaly.",
+    "B": "Gramatika by přestala být bezkontextová a nešla by analyzovat.",
+    "C": "Každé slovo by pak mělo jen jedinou možnou derivaci.",
+    "D": "Zásobník by nikdy nešlo vyprázdnit a slovo by se nepřijalo."
+   },
+   "correct": [
+    "A"
+   ],
+   "explanation": "Gramatika z příkladu je nemá. Přednáška 10. 12.",
+   "number": 4,
+   "id": "11-4"
+  },
+  {
+   "type": "choice",
+   "text": "Kterou podmínku musí splnit každé pravidlo jednoduché LL(1) gramatiky?",
+   "options": {
+    "A": "Jeho pravá strana má právě dva symboly.",
+    "B": "Jeho pravá strana začíná terminálem.",
+    "C": "Jeho pravá strana začíná neterminálem.",
+    "D": "Jeho pravá strana končí terminálem."
+   },
+   "correct": [
+    "B"
+   ],
+   "explanation": "Tvar X → aα, kde a ∈ Σ a α ∈ (Π ∪ Σ)*. Přednáška 10. 12.",
+   "number": 5,
+   "id": "11-5"
+  },
+  {
+   "type": "choice",
+   "text": "Co musí v jednoduché LL(1) gramatice platit pro pravidla X → aα a X → bβ?",
+   "options": {
+    "A": "α ≠ β, liší se zbytkem pravé strany.",
+    "B": "α = β, zbytek pravé strany mají stejný.",
+    "C": "a ≠ b, začínají různými terminály.",
+    "D": "a = b, začínají stejným terminálem."
+   },
+   "correct": [
+    "C"
+   ],
+   "explanation": "Dvě pravidla pro stejný neterminál nesmí začínat stejně. Přednáška 10. 12.",
+   "number": 6,
+   "id": "11-6"
+  },
+  {
+   "type": "choice",
+   "text": "Co udává číslo 1 v názvu SLL(1)?",
+   "options": {
+    "A": "Kolikrát se při analýze musí přečíst celé vstupní slovo.",
+    "B": "Kolik symbolů slova musíme znát dopředu, abychom vybrali pravidlo.",
+    "C": "Kolik stavů má zásobníkový automat, který analýzu provádí.",
+    "D": "Kolik pravidel smí mít každý neterminál na levé straně."
+   },
+   "correct": [
+    "B"
+   ],
+   "explanation": "Stačí první nepřečtený znak. Přednáška 10. 12.",
+   "number": 7,
+   "id": "11-7"
+  },
+  {
+   "type": "choice",
+   "text": "Která gramatika není jednoduchá LL(1)?",
+   "options": {
+    "A": "S → aAb | b, A → a | cS",
+    "B": "S → aSbS | aA, A → bA | a",
+    "C": "S → aS | b",
+    "D": "S → aSbS | bA, A → bA | a"
+   },
+   "correct": [
+    "B"
+   ],
+   "explanation": "Obě pravidla pro S začínají a, to je kolize. Přednáška 10. 12.",
+   "number": 8,
+   "id": "11-8"
+  },
+  {
+   "type": "choice",
+   "text": "Proč pravidlo S → Ab porušuje definici jednoduché LL(1) gramatiky?",
+   "options": {
+    "A": "Pravá strana musí mít aspoň tři symboly.",
+    "B": "Na levé straně smí stát jen terminál.",
+    "C": "Pravá strana končí terminálem, ne neterminálem.",
+    "D": "Pravá strana začíná neterminálem, ne terminálem."
+   },
+   "correct": [
+    "D"
+   ],
+   "explanation": "Podle takového pravidla nejde z prvního znaku poznat, co vybrat. Přednáška 10. 12.",
+   "number": 9,
+   "id": "11-9"
+  },
+  {
+   "type": "choice",
+   "text": "Co určuje rozkladová tabulka?",
+   "options": {
+    "A": "Které terminály lze z daného neterminálu odvodit v libovolném počtu kroků.",
+    "B": "Do kterého stavu přejde konečný automat po přečtení daného symbolu.",
+    "C": "V jakém pořadí se mají symboly slova ukládat na zásobník.",
+    "D": "Podle kterého pravidla expandovat daný neterminál při daném vstupním symbolu."
+   },
+   "correct": [
+    "D"
+   ],
+   "explanation": "Řádek = neterminál, sloupec = vstupní symbol. Přednáška 10. 12.",
+   "number": 10,
+   "id": "11-10"
+  },
+  {
+   "type": "choice",
+   "text": "Co znamená prázdné políčko rozkladové tabulky?",
+   "options": {
+    "A": "Chybu: slovo do jazyka nepatří.",
+    "B": "Vymazání neterminálu ze zásobníku.",
+    "C": "Přečtení symbolu bez změny zásobníku.",
+    "D": "Přijetí slova prázdným zásobníkem."
+   },
+   "correct": [
+    "A"
+   ],
+   "explanation": "Pro danou dvojici není definovaná akce. Přednáška 10. 12.",
+   "number": 11,
+   "id": "11-11"
+  },
+  {
+   "type": "input",
+   "text": "Gramatika: Π = {S, A}, Σ = {a, b, c}, pravidla (1) S → aASc, (2) S → b, (3) A → a, (4) A → cSAb. Které číslo pravidla je v rozkladové tabulce v políčku M(A, c)?",
+   "hint": "číslo",
+   "answer": "4",
+   "solution": "Řádek A, sloupec c: A → cSAb je pravidlo 4. Přednáška 10. 12.",
+   "number": 12,
+   "id": "11-12"
+  },
+  {
+   "type": "input",
+   "text": "Gramatika: Π = {S, A}, Σ = {a, b, c}, pravidla (1) S → aASc, (2) S → b, (3) A → a, (4) A → cSAb. Které číslo pravidla je v rozkladové tabulce v políčku M(S, b)?",
+   "hint": "číslo",
+   "answer": "2",
+   "solution": "S → b je pravidlo 2. Přednáška 10. 12.",
+   "number": 13,
+   "id": "11-13"
+  },
+  {
+   "type": "input",
+   "reveal": true,
+   "text": "Gramatika: Π = {S, A}, Σ = {a, b, c}, pravidla (1) S → aASc, (2) S → b, (3) A → a, (4) A → cSAb. Sestav rozkladovou tabulku M a popiš postup.",
+   "solution": "Řádky = neterminály, sloupce = terminály. Pravidlo X → aα číslo i zapíšu do řádku X, sloupce a.\nM(S, a) = aASc, 1\nM(S, b) = b, 2\nM(S, c) = prázdné (chyba)\nM(A, a) = a, 3\nM(A, b) = prázdné (chyba)\nM(A, c) = cSAb, 4\nPřednáška 10. 12.",
+   "number": 14,
+   "id": "11-14"
+  },
+  {
+   "type": "choice",
+   "text": "Které čtyři operace provádí algoritmus analýzy pro LL(1) gramatiky?",
+   "options": {
+    "A": "Přesun, redukce, porovnání, přijetí.",
+    "B": "Expanze, redukce, přijetí, chyba.",
+    "C": "Expanze, porovnání, přijetí, chyba.",
+    "D": "Expanze, porovnání, redukce, návrat."
+   },
+   "correct": [
+    "C"
+   ],
+   "explanation": "Redukce patří k analýze zdola nahoru. Přednáška 10. 12.",
+   "number": 15,
+   "id": "11-15"
+  },
+  {
+   "type": "choice",
+   "text": "Co znamenají složky konfigurace (x, α, π)?",
+   "options": {
+    "A": "Zbytek slova, obsah zásobníku, použitá pravidla.",
+    "B": "Celé slovo, použitá pravidla, počet kroků.",
+    "C": "Zbytek slova, aktuální stav, obsah zásobníku.",
+    "D": "Přečtená část slova, obsah zásobníku, aktuální stav."
+   },
+   "correct": [
+    "A"
+   ],
+   "explanation": "π je posloupnost čísel pravidel, tedy levý rozklad. Přednáška 10. 12.",
+   "number": 16,
+   "id": "11-16"
+  },
+  {
+   "type": "choice",
+   "text": "Jaká je počáteční konfigurace analýzy slova w?",
+   "options": {
+    "A": "(e, e, w)",
+    "B": "(e, S, w)",
+    "C": "(w, S, e)",
+    "D": "(w, e, S)"
+   },
+   "correct": [
+    "C"
+   ],
+   "explanation": "Celé slovo nepřečtené, na zásobníku S, žádné pravidlo. Přednáška 10. 12.",
+   "number": 17,
+   "id": "11-17"
+  },
+  {
+   "type": "choice",
+   "text": "Kdy se provede expanze a kdy porovnání?",
+   "options": {
+    "A": "Expanze na začátku slova; porovnání až po jeho přečtení.",
+    "B": "Expanze, když je zásobník prázdný; porovnání, když není.",
+    "C": "Expanze, když je nahoře terminál; porovnání, když neterminál.",
+    "D": "Expanze, když je nahoře neterminál; porovnání, když terminál."
+   },
+   "correct": [
+    "D"
+   ],
+   "explanation": "Rozhoduje vrchol zásobníku. Přednáška 10. 12.",
+   "number": 18,
+   "id": "11-18"
+  },
+  {
+   "type": "choice",
+   "text": "Co se při expanzi stane se vstupem?",
+   "options": {
+    "A": "Vymaže se z něj symbol shodný s vrcholem zásobníku.",
+    "B": "Přečte se z něj právě jeden terminální symbol.",
+    "C": "Nic, mění se jen zásobník a posloupnost pravidel.",
+    "D": "Přečte se tolik symbolů, jak dlouhá je pravá strana."
+   },
+   "correct": [
+    "C"
+   ],
+   "explanation": "(ax, Aα, π) ⇒ (ax, βα, πi), pokud M(A, a) = β, i. Přednáška 10. 12.",
+   "number": 19,
+   "id": "11-19"
+  },
+  {
+   "type": "choice",
+   "text": "Co se při porovnání stane s posloupností pravidel π?",
+   "options": {
+    "A": "Nemění se.",
+    "B": "Vyprázdní se.",
+    "C": "Smaže se poslední číslo.",
+    "D": "Připíše se číslo pravidla."
+   },
+   "correct": [
+    "A"
+   ],
+   "explanation": "(ax, aα, π) ⇒ (x, α, π). Číslo se připisuje jen při expanzi. Přednáška 10. 12.",
+   "number": 20,
+   "id": "11-20"
+  },
+  {
+   "type": "choice",
+   "text": "Která konfigurace znamená přijetí slova?",
+   "options": {
+    "A": "(e, e, π)",
+    "B": "(w, e, π)",
+    "C": "(e, S, π)",
+    "D": "(w, S, e)"
+   },
+   "correct": [
+    "A"
+   ],
+   "explanation": "Slovo přečtené a zásobník prázdný. Přednáška 10. 12.",
+   "number": 21,
+   "id": "11-21"
+  },
+  {
+   "type": "input",
+   "text": "Gramatika: Π = {S, A}, Σ = {a, b, c}, pravidla (1) S → aASc, (2) S → b, (3) A → a, (4) A → cSAb. Analyzujeme acbabbc a jsme v konfiguraci (cbabbc, ASc, 1). Které číslo pravidla se použije?",
+   "hint": "číslo",
+   "answer": "4",
+   "solution": "Nahoře A, čtu c: M(A, c) = cSAb, 4. Přednáška 10. 12.",
+   "number": 22,
+   "id": "11-22"
+  },
+  {
+   "type": "input",
+   "text": "Gramatika: Π = {S, A}, Σ = {a, b, c}, pravidla (1) S → aASc, (2) S → b, (3) A → a, (4) A → cSAb. Napiš posloupnost čísel pravidel π pro slovo acbabbc.",
+   "hint": "číslice bez čárek",
+   "answer": "14232",
+   "solution": "(acbabbc, S, e) ⇒ (acbabbc, aASc, 1) ⇒ (cbabbc, ASc, 1) ⇒ (cbabbc, cSAbSc, 14) ⇒ (babbc, SAbSc, 14) ⇒ (babbc, bAbSc, 142) ⇒ (abbc, AbSc, 142) ⇒ (abbc, abSc, 1423) ⇒ (bbc, bSc, 1423) ⇒ (bc, Sc, 1423) ⇒ (bc, bc, 14232) ⇒ (c, c, 14232) ⇒ (e, e, 14232). Ověřeno simulací. Přednáška 10. 12.",
+   "number": 23,
+   "id": "11-23"
+  },
+  {
+   "type": "input",
+   "text": "Gramatika: Π = {S, A}, Σ = {a, b, c}, pravidla (1) S → aASc, (2) S → b, (3) A → a, (4) A → cSAb. Napiš posloupnost čísel pravidel π pro slovo aabc.",
+   "hint": "číslice bez čárek",
+   "answer": "132",
+   "solution": "(aabc, S, e) ⇒ (aabc, aASc, 1) ⇒ (abc, ASc, 1) ⇒ (abc, aSc, 13) ⇒ (bc, Sc, 13) ⇒ (bc, bc, 132) ⇒ (c, c, 132) ⇒ (e, e, 132). Ověřeno simulací.",
+   "number": 24,
+   "id": "11-24"
+  },
+  {
+   "type": "input",
+   "reveal": true,
+   "text": "Gramatika: Π = {S, A}, Σ = {a, b, c}, pravidla (1) S → aASc, (2) S → b, (3) A → a, (4) A → cSAb. Proveď celou analýzu slova acbabbc po konfiguracích (x, α, π).",
+   "solution": "0. (acbabbc, S, e)\n1. (acbabbc, aASc, 1)\n2. (cbabbc, ASc, 1)\n3. (cbabbc, cSAbSc, 14)\n4. (babbc, SAbSc, 14)\n5. (babbc, bAbSc, 142)\n6. (abbc, AbSc, 142)\n7. (abbc, abSc, 1423)\n8. (bbc, bSc, 1423)\n9. (bc, Sc, 1423)\n10. (bc, bc, 14232)\n11. (c, c, 14232)\n12. (e, e, 14232)\nPřijato, π = 14232. Přednáška 10. 12.",
+   "number": 25,
+   "id": "11-25"
+  },
+  {
+   "type": "input",
+   "reveal": true,
+   "text": "Gramatika: Π = {S, B, C}, Σ = {a, b, c}, pravidla (1) S → aBb, (2) B → aCc, (3) C → bBa, (4) B → a, (5) C → b. Sestroj zásobníkový automat s jedním stavem, napiš derivaci slova aabcb a výpočet nad ním.",
+   "solution": "M = ({q}, {a, b, c}, {S, B, C, a, b, c}, δ, q, S, ∅)\nExpanze: 1) δ(q, e, S) ∋ (q, aBb), 2) δ(q, e, B) ∋ (q, aCc), 3) δ(q, e, C) ∋ (q, bBa), 4) δ(q, e, B) ∋ (q, a), 5) δ(q, e, C) ∋ (q, b)\nPorovnání: 6) δ(q, a, a) = {(q, e)}, 7) δ(q, b, b) = {(q, e)}, 8) δ(q, c, c) = {(q, e)}\nDerivace: S ⇒ aBb ⇒ aaCcb ⇒ aabcb\nVýpočet: (q, aabcb, S) ⊢(1) (q, aabcb, aBb) ⊢(6) (q, abcb, Bb) ⊢(2) (q, abcb, aCcb) ⊢(6) (q, bcb, Ccb) ⊢(5) (q, bcb, bcb) ⊢(7) (q, cb, cb) ⊢(8) (q, b, b) ⊢(7) (q, e, e)\nCvičení 10. 12.",
+   "number": 26,
+   "id": "11-26"
+  },
+  {
+   "type": "input",
+   "reveal": true,
+   "text": "Turingův stroj nad Σ = {a, b, c, Λ} má přepsat a na c a skočit na poslední znak slova. Napiš instrukce, M = (Q, Σ, δ, q₀, F) a výpočet pro slovo cba.",
+   "solution": "M = (Q, Σ, δ, q₀, F), Q = {q₀, q₁, q_f}, F = {q_f}\n1) δ(q₀, c) = (q₀, c, +1)\n2) δ(q₀, b) = (q₀, b, +1)\n3) δ(q₀, a) = (q₀, c, +1)\n4) δ(q₀, Λ) = (q₁, Λ, −1)\n5) δ(q₁, b) = (q_f, b, +1)\n6) δ(q₁, c) = (q_f, c, +1)\nVýpočet: q₀cba ⊢(1) cq₀baΛ ⊢(2) cbq₀aΛ ⊢(3) cbcq₀Λ ⊢(4) cbq₁cΛ ⊢(6) cbcq_fΛ\nCvičení 10. 12.",
+   "number": 27,
+   "id": "11-27"
+  }
+ ]
+}

@@ -213,6 +213,32 @@
      "body": "- Konstrukce automatu: Chytil, *Automaty a gramatiky*, Věta 4.5.1 s důkazem, s. 172–173 (ověřeno podle skenu), jak je v 2026-11-26-za-a-bezkontextove-jazyky.\n- Gramatika pro 0^(n)1^(n): Chytil, Příklad 3.1.6 bod 1, s. 120; pro stejný počet a, b, c: bod 2, s. 120–121 (ověřeno podle skenu).\n- Typ gramatiky: Chytil, Def. 3.2.1, s. 124; levá strana pravidla s neterminálem: Def. 3.1.5, s. 119 (přepis 03-pojem-gramatiky)."
     }
    ]
+  },
+  "cviko-2026-12-10": {
+   "bank": "11-2026-12-10",
+   "title": "Cvičení 10. 12. 2026: zásobníkový automat z gramatiky a Turingův stroj",
+   "date": "10. 12. 2026",
+   "source": "vypisky/zdroje/cviko-2026-12-10.md",
+   "sections": [
+    {
+     "level": 0,
+     "heading": "Cvičení 10. 12. 2026: zásobníkový automat z gramatiky a Turingův stroj",
+     "id": "uvod",
+     "body": "Zadání ze cvičení. Řešení jsou sbalená: nejdřív zkus sám. Řešení sepsal Claude (Doplněno z Claude, Claude Sonnet 5.5), výpočty ověřeny simulací."
+    },
+    {
+     "level": 2,
+     "heading": "Úloha 1: zásobníkový automat z gramatiky",
+     "id": "uloha-1-zasobnikovy-automat-z-gramatiky",
+     "body": "Je dána bezkontextová gramatika 𝒢 = (Π, Σ, S, P), kde Π = {S, B, C}, Σ = {a, b, c} a pravidla:\n\n- (1) S → aBb\n- (2) B → aCc\n- (3) C → bBa\n- (4) B → a\n- (5) C → b\n\nK této gramatice sestrojte zásobníkový automat s jediným stavem, který rozpoznává prázdným zásobníkem každé slovo vygenerované gramatikou.\n\n- a) Napište sedmici ℳ a přechodovou funkci δ (instrukce očíslujte).\n- b) Napište derivaci slova aabcb.\n- c) Napište výpočet nad slovem aabcb po jednotlivých krocích.\n\n> [!success]- Řešení (Doplněno z Claude)\n> ℳ = ({q}, {a, b, c}, {S, B, C, a, b, c}, δ, q, S, ∅)\n>\n> Expanze, z každého pravidla jedna instrukce:\n>\n> - 1) (q, aBb) ∈ δ(q, e, S)\n> - 2) (q, aCc) ∈ δ(q, e, B)\n> - 3) (q, bBa) ∈ δ(q, e, C)\n> - 4) (q, a) ∈ δ(q, e, B)\n> - 5) (q, b) ∈ δ(q, e, C)\n>\n> Porovnání, pro každý terminál jedna instrukce:\n>\n> - 6) δ(q, a, a) = {(q, e)}\n> - 7) δ(q, b, b) = {(q, e)}\n> - 8) δ(q, c, c) = {(q, e)}\n>\n> Derivace: S ⇒ aBb ⇒ aaCcb ⇒ aabcb\n>\n> Výpočet (číslo za ⊢ je instrukce):\n>\n> - (q, aabcb, S)\n> - ⊢(1) (q, aabcb, aBb)\n> - ⊢(6) (q, abcb, Bb)\n> - ⊢(2) (q, abcb, aCcb)\n> - ⊢(6) (q, bcb, Ccb)\n> - ⊢(5) (q, bcb, bcb)\n> - ⊢(7) (q, cb, cb)\n> - ⊢(8) (q, b, b)\n> - ⊢(7) (q, e, e)"
+    },
+    {
+     "level": 2,
+     "heading": "Úloha 2: Turingův stroj",
+     "id": "uloha-2-turinguv-stroj",
+     "body": "Je dáno Σ = {a, b, c, Λ}. Turingův stroj má přepsat a na c a skočit na poslední znak slova. Vstupní slovo: cba.\n\n- a) Napište instrukce δ a ℳ = (Q, Σ, δ, q_(0), F).\n- b) Zapište výpočet pro slovo cba.\n- c) Nakreslete stavový diagram.\n\n> [!success]- Řešení (Doplněno z Claude)\n> ℳ = (Q, Σ, δ, q_(0), F), Q = {q_(0), q_(1), q_(f)}, F = {q_(f)}\n>\n> - 1) δ(q_(0), c) = (q_(0), c, +1)\n> - 2) δ(q_(0), b) = (q_(0), b, +1)\n> - 3) δ(q_(0), a) = (q_(0), c, +1)\n> - 4) δ(q_(0), Λ) = (q_(1), Λ, -1)\n> - 5) δ(q_(1), b) = (q_(f), b, +1)\n> - 6) δ(q_(1), c) = (q_(f), c, +1)\n>\n> Výpočet (stav stojí před písmenem pod hlavou):\n>\n> - q_(0) cba\n> - ⊢(1) c q_(0) ba\n> - ⊢(2) cb q_(0) a\n> - ⊢(3) cbc q_(0) Λ\n> - ⊢(4) cb q_(1) c Λ\n> - ⊢(6) cbc q_(f) Λ\n>\n> Stavový diagram: tři kolečka. Do q_(0) vede vstupní šipka, na q_(0) smyčky pro instrukce 1–3, z q_(0) do q_(1) hrana pro instrukci 4, z q_(1) do q_(f) hrana pro instrukce 5 a 6. Z q_(f) vede výstupní šipka (koncový stav)."
+    }
+   ]
   }
  }
 }

@@ -465,6 +465,23 @@ VETY = {
         Q("Co mají speciální typy gramatik pro analýzu shora dolů a proč?",
           r"**Speciální typy gramatik** pro tento typ analýzy proto mají **omezení**, které má především **zabránit vzniku nejednoznačnosti** při použití přepisovacího pravidla u stejného neterminálu."),
     ]),
+    "11-2026-12-10": ("2026-12-10-analyza-shora-dolu-a-jednoznacnost.md", [
+        Q("Co umožňuje rozhodnout o pravidle, i když má každý neterminál dvě pravidla?",
+          r"**každé z pravidel pro určitý neterminál začíná různým symbolem**. Nabízí se tedy možnost **rozhodnout se podle toho, jaký symbol v analyzovaném slově následuje**."),
+        Q("Co je kolize?",
+          r"A také vidíme, zda nedochází k přepisu na stejný terminál u dvou různých pravidel, která mají na levé straně stejný neterminál. To je takzvaná **KOLIZE**."),
+        Q("Jaké dvě podmínky splňuje jednoduchá LL(1) gramatika? (definice)",
+          r"Každé pravidlo je ve tvaru $X \to a\alpha \in P$, kde $a \in \Sigma$, $X \in \Pi$, $\alpha \in (\Pi \cup \Sigma)^*$,",
+          r"$X \to a\alpha \in P \ \wedge\ X \to b\beta \in P \implies a \neq b$."),
+        Q("Co určuje číslo 1 v názvu LL(1)?",
+          r"**Číslo 1** (v názvu LL(1) / SLL(1)) určuje **počet symbolů, které musíme dopředu znát v analyzovaném slově**, abychom byli schopni určit, jaké pravidlo použít."),
+        Q("K čemu slouží sestavená rozkladová tabulka?",
+          r"Máme-li sestavenou tabulku, můžeme pomocí **algoritmu pro syntaktickou analýzu** provést **rozpoznání daného slova**."),
+        Q("Co dělá algoritmus syntaktické analýzy pro LL(1) gramatiky a jakou má paměť?",
+          r"Tento algoritmus postupně **čte slovo**, používá paměť typu **zásobník** a provádí **4 možné operace**:"),
+        Q("Kdy algoritmus slovo přijme?",
+          r"Přečetli jsme celé slovo a zásobník je prázdný, takže **přijímáme prázdným zásobníkem**."),
+    ]),
 }
 
 

@@ -1738,6 +1738,90 @@
    "learn": "⟦Speciální typy gramatik⟧ pro tento typ analýzy proto mají ⟦omezení⟧, které má především ⟦zabránit vzniku nejednoznačnosti⟧ při použití přepisovacího pravidla u stejného neterminálu.",
    "number": 14,
    "id": "v10-14"
+  },
+  {
+   "type": "input",
+   "reveal": true,
+   "veta": true,
+   "category": "Analýza shora dolů a LL(1) gramatiky",
+   "lecture": 11,
+   "text": "Co umožňuje rozhodnout o pravidle, i když má každý neterminál dvě pravidla?",
+   "solution": "každé z pravidel pro určitý neterminál začíná různým symbolem. Nabízí se tedy možnost rozhodnout se podle toho, jaký symbol v analyzovaném slově následuje.\n\nZdroj: výpisky z přednášky 10. 12. 2026.",
+   "learn": "⟦každé z pravidel pro určitý neterminál začíná různým symbolem⟧. Nabízí se tedy možnost ⟦rozhodnout se podle toho, jaký symbol v analyzovaném slově následuje⟧.",
+   "number": 1,
+   "id": "v11-1"
+  },
+  {
+   "type": "input",
+   "reveal": true,
+   "veta": true,
+   "category": "Analýza shora dolů a LL(1) gramatiky",
+   "lecture": 11,
+   "text": "Co je kolize?",
+   "solution": "A také vidíme, zda nedochází k přepisu na stejný terminál u dvou různých pravidel, která mají na levé straně stejný neterminál. To je takzvaná KOLIZE.\n\nZdroj: výpisky z přednášky 10. 12. 2026.",
+   "learn": "A také vidíme, zda nedochází k přepisu na stejný terminál u dvou různých pravidel, která mají na levé straně stejný neterminál. To je takzvaná ⟦KOLIZE⟧.",
+   "number": 2,
+   "id": "v11-2"
+  },
+  {
+   "type": "input",
+   "reveal": true,
+   "veta": true,
+   "category": "Analýza shora dolů a LL(1) gramatiky",
+   "lecture": 11,
+   "text": "Jaké dvě podmínky splňuje jednoduchá LL(1) gramatika? (definice)",
+   "solution": "Každé pravidlo je ve tvaru X → aα ∈ P, kde a ∈ Σ, X ∈ Π, α ∈ (Π ∪ Σ)^(∗),\nX → aα ∈ P ∧ X → bβ ∈ P ⇒ a ≠ b.\n\nZdroj: výpisky z přednášky 10. 12. 2026.",
+   "learn": "Každé pravidlo je ve tvaru X → aα ∈ P, kde a ∈ Σ, X ∈ Π, α ∈ (Π ∪ Σ)^(∗),\nX → aα ∈ P ∧ X → bβ ∈ P ⇒ a ≠ b.",
+   "number": 3,
+   "id": "v11-3"
+  },
+  {
+   "type": "input",
+   "reveal": true,
+   "veta": true,
+   "category": "Analýza shora dolů a LL(1) gramatiky",
+   "lecture": 11,
+   "text": "Co určuje číslo 1 v názvu LL(1)?",
+   "solution": "Číslo 1 (v názvu LL(1) / SLL(1)) určuje počet symbolů, které musíme dopředu znát v analyzovaném slově, abychom byli schopni určit, jaké pravidlo použít.\n\nZdroj: výpisky z přednášky 10. 12. 2026.",
+   "learn": "⟦Číslo 1⟧ (v názvu LL(1) / SLL(1)) určuje ⟦počet symbolů, které musíme dopředu znát v analyzovaném slově⟧, abychom byli schopni určit, jaké pravidlo použít.",
+   "number": 4,
+   "id": "v11-4"
+  },
+  {
+   "type": "input",
+   "reveal": true,
+   "veta": true,
+   "category": "Analýza shora dolů a LL(1) gramatiky",
+   "lecture": 11,
+   "text": "K čemu slouží sestavená rozkladová tabulka?",
+   "solution": "Máme-li sestavenou tabulku, můžeme pomocí algoritmu pro syntaktickou analýzu provést rozpoznání daného slova.\n\nZdroj: výpisky z přednášky 10. 12. 2026.",
+   "learn": "Máme-li sestavenou tabulku, můžeme pomocí ⟦algoritmu pro syntaktickou analýzu⟧ provést ⟦rozpoznání daného slova⟧.",
+   "number": 5,
+   "id": "v11-5"
+  },
+  {
+   "type": "input",
+   "reveal": true,
+   "veta": true,
+   "category": "Analýza shora dolů a LL(1) gramatiky",
+   "lecture": 11,
+   "text": "Co dělá algoritmus syntaktické analýzy pro LL(1) gramatiky a jakou má paměť?",
+   "solution": "Tento algoritmus postupně čte slovo, používá paměť typu zásobník a provádí 4 možné operace\n\nZdroj: výpisky z přednášky 10. 12. 2026.",
+   "learn": "Tento algoritmus postupně ⟦čte slovo⟧, používá paměť typu ⟦zásobník⟧ a provádí ⟦4 možné operace⟧",
+   "number": 6,
+   "id": "v11-6"
+  },
+  {
+   "type": "input",
+   "reveal": true,
+   "veta": true,
+   "category": "Analýza shora dolů a LL(1) gramatiky",
+   "lecture": 11,
+   "text": "Kdy algoritmus slovo přijme?",
+   "solution": "Přečetli jsme celé slovo a zásobník je prázdný, takže přijímáme prázdným zásobníkem.\n\nZdroj: výpisky z přednášky 10. 12. 2026.",
+   "learn": "Přečetli jsme celé slovo a zásobník je prázdný, takže ⟦přijímáme prázdným zásobníkem⟧.",
+   "number": 7,
+   "id": "v11-7"
   }
  ]
 }
