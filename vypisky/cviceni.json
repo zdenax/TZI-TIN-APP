@@ -320,27 +320,27 @@
     },
     {
      "level": 3,
-     "heading": "Úloha 1: variace bez opakování (cviko 5. 11.)",
-     "id": "uloha-1-variace-bez-opakovani-cviko-5-11",
-     "body": "M = {1, 2, 3, 4, 5}. Kolik trojciferných čísel lze z nich sestavit, jestliže se cifry neopakují?\n\n> [!success]- Řešení\n> n = 5, k = 3, záleží na pořadí, neopakuje se: V_(3)(5) = (5!) / (2!) = 5 · 4 · 3 = 60"
+     "heading": "Úloha 1: trojciferná čísla (cviko 5. 11.)",
+     "id": "uloha-1-trojciferna-cisla-cviko-5-11",
+     "body": "M = {1, 2, 3, 4, 5}. Kolik trojciferných čísel lze z nich sestavit, jestliže se cifry neopakují? Nejdřív urči, o jaký typ výběru jde.\n\n> [!success]- Řešení\n> **Typ: variace bez opakování.** Záleží na pořadí (123 ≠ 321), cifra se neopakuje, nebereme všech 5.\n>\n> n = 5, k = 3: V_(3)(5) = (5!) / (2!) = 5 · 4 · 3 = 60"
     },
     {
      "level": 3,
-     "heading": "Úloha 2: variace s opakováním (cviko 5. 11.)",
-     "id": "uloha-2-variace-s-opakovanim-cviko-5-11",
-     "body": "M = {1, 2, 3, 4, 5}. Kolik trojciferných čísel lze sestavit, když se cifry opakovat smějí?\n\n> [!success]- Řešení\n> V'_(3)(5) = 5^(3) = 125"
+     "heading": "Úloha 2: trojciferná čísla, cifry se smí opakovat (cviko 5. 11.)",
+     "id": "uloha-2-trojciferna-cisla-cifry-se-smi-opakovat-cviko-5-11",
+     "body": "M = {1, 2, 3, 4, 5}. Kolik trojciferných čísel lze sestavit, když se cifry opakovat smějí?\n\n> [!success]- Řešení\n> **Typ: variace s opakováním.** Záleží na pořadí a cifra se smí opakovat (113, 555).\n>\n> n = 5, k = 3: V'_(3)(5) = 5^(3) = 125"
     },
     {
      "level": 3,
-     "heading": "Úloha 3: permutace (cviko 5. 11.)",
-     "id": "uloha-3-permutace-cviko-5-11",
-     "body": "Kolik přesmyček lze vytvořit použitím všech písmen slova FYZIKA?\n\n> [!success]- Řešení\n> Písmena F, Y, Z, I, K, A jsou všechna různá, n = 6: P(6) = 6! = 720"
+     "heading": "Úloha 3: přesmyčky FYZIKA (cviko 5. 11.)",
+     "id": "uloha-3-presmycky-fyzika-cviko-5-11",
+     "body": "Kolik přesmyček lze vytvořit použitím všech písmen slova FYZIKA?\n\n> [!success]- Řešení\n> **Typ: permutace.** Seřazujeme všechna písmena a jsou všechna různá (F, Y, Z, I, K, A), n = 6: P(6) = 6! = 720"
     },
     {
      "level": 3,
-     "heading": "Úloha 4: permutace s opakováním (cviko 5. 11.)",
-     "id": "uloha-4-permutace-s-opakovanim-cviko-5-11",
-     "body": "Kolik přesmyček lze vytvořit použitím všech písmen slova MATEMATIKA?\n\n> [!success]- Řešení\n> 10 písmen: M 2×, A 3×, T 2×, E, I, K po 1×.\n>\n> P'(2, 3, 2, 1, 1, 1) = (10!) / (2! · 3! · 2!) = (3628800) / (24) = 151200"
+     "heading": "Úloha 4: přesmyčky MATEMATIKA (cviko 5. 11.)",
+     "id": "uloha-4-presmycky-matematika-cviko-5-11",
+     "body": "Kolik přesmyček lze vytvořit použitím všech písmen slova MATEMATIKA?\n\n> [!success]- Řešení\n> **Typ: permutace s opakováním.** Seřazujeme všechna písmena, ale některá jsou stejná. 10 písmen: M 2×, A 3×, T 2×, E, I, K po 1×.\n>\n> P'(2, 3, 2, 1, 1, 1) = (10!) / (2! · 3! · 2!) = (3628800) / (24) = 151200"
     },
     {
      "level": 2,
