@@ -132,33 +132,37 @@ Které přirozené číslo $x$ vyhovuje rovnici $\binom{x+1}{2} + \binom{x}{2} =
 > - **S opakováním**: prvek se smí použít víckrát (u permutací: některé prvky jsou stejné).
 > - Jak poznat: záleží na pořadí? → variace / permutace. Beru všechny? → permutace. Smí se opakovat? → s opakováním.
 
-### Úloha 1: variace bez opakování (cviko 5. 11.)
+### Úloha 1: trojciferná čísla (cviko 5. 11.)
 
-$M = \{1, 2, 3, 4, 5\}$. Kolik trojciferných čísel lze z nich sestavit, jestliže se cifry neopakují?
+$M = \{1, 2, 3, 4, 5\}$. Kolik trojciferných čísel lze z nich sestavit, jestliže se cifry neopakují? Nejdřív urči, o jaký typ výběru jde.
 
 > [!success]- Řešení
-> $n = 5$, $k = 3$, záleží na pořadí, neopakuje se: $V_3(5) = \frac{5!}{2!} = 5 \cdot 4 \cdot 3 = 60$
+> **Typ: variace bez opakování.** Záleží na pořadí (123 ≠ 321), cifra se neopakuje, nebereme všech 5.
+>
+> $n = 5$, $k = 3$: $V_3(5) = \frac{5!}{2!} = 5 \cdot 4 \cdot 3 = 60$
 
-### Úloha 2: variace s opakováním (cviko 5. 11.)
+### Úloha 2: trojciferná čísla, cifry se smí opakovat (cviko 5. 11.)
 
 $M = \{1, 2, 3, 4, 5\}$. Kolik trojciferných čísel lze sestavit, když se cifry opakovat smějí?
 
 > [!success]- Řešení
-> $V'_3(5) = 5^3 = 125$
+> **Typ: variace s opakováním.** Záleží na pořadí a cifra se smí opakovat (113, 555).
+>
+> $n = 5$, $k = 3$: $V'_3(5) = 5^3 = 125$
 
-### Úloha 3: permutace (cviko 5. 11.)
+### Úloha 3: přesmyčky FYZIKA (cviko 5. 11.)
 
 Kolik přesmyček lze vytvořit použitím všech písmen slova FYZIKA?
 
 > [!success]- Řešení
-> Písmena F, Y, Z, I, K, A jsou všechna různá, $n = 6$: $P(6) = 6! = 720$
+> **Typ: permutace.** Seřazujeme všechna písmena a jsou všechna různá (F, Y, Z, I, K, A), $n = 6$: $P(6) = 6! = 720$
 
-### Úloha 4: permutace s opakováním (cviko 5. 11.)
+### Úloha 4: přesmyčky MATEMATIKA (cviko 5. 11.)
 
 Kolik přesmyček lze vytvořit použitím všech písmen slova MATEMATIKA?
 
 > [!success]- Řešení
-> 10 písmen: M 2×, A 3×, T 2×, E, I, K po 1×.
+> **Typ: permutace s opakováním.** Seřazujeme všechna písmena, ale některá jsou stejná. 10 písmen: M 2×, A 3×, T 2×, E, I, K po 1×.
 >
 > $P'(2, 3, 2, 1, 1, 1) = \frac{10!}{2! \cdot 3! \cdot 2!} = \frac{3628800}{24} = 151200$
 
