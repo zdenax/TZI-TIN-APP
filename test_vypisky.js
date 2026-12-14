@@ -34,7 +34,7 @@ for (const [stem, d] of Object.entries(banks)) {
 // cvičení: stejné kontroly textu, banka existuje, id sekcí jsou unikátní
 const cv = path.join(__dirname, 'vypisky', 'cviceni.json');
 if (fs.existsSync(cv)) for (const [id, d] of Object.entries(JSON.parse(fs.readFileSync(cv, 'utf8')).seminars)) {
-  if (!fs.existsSync(path.join(__dirname, 'banky', d.bank + '.json'))) chyba(`cvičení ${id}: banka ${d.bank} neexistuje`);
+  if (d.bank && !fs.existsSync(path.join(__dirname, 'banky', d.bank + '.json'))) chyba(`cvičení ${id}: banka ${d.bank} neexistuje`);
   if (!d.title || !d.date || !d.source || !d.sections.length) chyba(`cvičení ${id}: chybí title, date, source nebo sekce`);
   const ids = new Set();
   for (const s of d.sections) {

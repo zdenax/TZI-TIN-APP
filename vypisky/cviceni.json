@@ -239,6 +239,176 @@
      "body": "Je dáno Σ = {a, b, c, Λ}. Turingův stroj má přepsat a na c a skočit na poslední znak slova. Vstupní slovo: cba.\n\n- a) Napište instrukce δ a ℳ = (Q, Σ, δ, q_(0), F).\n- b) Zapište výpočet pro slovo cba.\n- c) Nakreslete stavový diagram.\n\n> [!success]- Řešení (Doplněno z Claude)\n> ℳ = (Q, Σ, δ, q_(0), F), Q = {q_(0), q_(1), q_(f)}, F = {q_(f)}\n>\n> - 1) δ(q_(0), c) = (q_(0), c, +1)\n> - 2) δ(q_(0), b) = (q_(0), b, +1)\n> - 3) δ(q_(0), a) = (q_(0), c, +1)\n> - 4) δ(q_(0), Λ) = (q_(1), Λ, -1)\n> - 5) δ(q_(1), b) = (q_(f), b, +1)\n> - 6) δ(q_(1), c) = (q_(f), c, +1)\n>\n> Výpočet (stav stojí před písmenem pod hlavou):\n>\n> - q_(0) cba\n> - ⊢(1) c q_(0) ba\n> - ⊢(2) cb q_(0) a\n> - ⊢(3) cbc q_(0) Λ\n> - ⊢(4) cb q_(1) c Λ\n> - ⊢(6) cbc q_(f) Λ\n>\n> Stavový diagram: tři kolečka. Do q_(0) vede vstupní šipka, na q_(0) smyčky pro instrukce 1–3, z q_(0) do q_(1) hrana pro instrukci 4, z q_(1) do q_(f) hrana pro instrukce 5 a 6. Z q_(f) vede výstupní šipka (koncový stav)."
     }
    ]
+  },
+  "priprava-na-zapocet": {
+   "bank": "",
+   "title": "Příprava na zápočet",
+   "date": "14. 12. 2026",
+   "source": "vypisky/zdroje/priprava-na-zapocet.md",
+   "sections": [
+    {
+     "level": 0,
+     "heading": "Příprava na zápočet",
+     "id": "uvod",
+     "body": "Všechny typy příkladů, které byly na cvičení, každý právě jednou. U každého tématu jsou zvlášť sbalené vzorečky a nejdůležitější pojmy, u každé úlohy sbalené řešení: nejdřív zkus sám. Sestavil Claude (Doplněno z Claude, Claude Opus 5.5, 14. 12. 2026), číselné výsledky a automaty ověřeny výpočtem."
+    },
+    {
+     "level": 2,
+     "heading": "1. Číselné soustavy",
+     "id": "1-ciselne-soustavy",
+     "body": "> [!info]- Vzorečky\n> - Obecný zápis čísla v soustavě o základu Z: a = a_(n) · Z^(n) + a_(n-1) · Z^(n-1) + … + a_(1) · Z^(1) + a_(0) · Z^(0)\n> - Do desítkové: každou číslici vynásobím mocninou základu podle pozice (zprava od Z^(0)) a sečtu.\n> - Z desítkové: dělím základem, zapisuji zbytky, výsledek čtu **zdola nahoru**.\n> - Mocniny dvojky: 1, 2, 4, 8, 16, 32, 64, 128, 256\n\n> [!note]- Pojmy\n> - **Základ soustavy** Z: kolik různých číslic soustava má (2, 8, 10, 16).\n> - **Číslice** a_(i): 0 ≤ a_(i) < Z; v šestnáctkové A–F = 10–15.\n> - **Zkouška**: výsledek převedu zpět a musí vyjít původní číslo."
+    },
+    {
+     "level": 3,
+     "heading": "Úloha 1: rozvoj čísla (cviko 8. 10.)",
+     "id": "uloha-1-rozvoj-cisla-cviko-8-10",
+     "body": "Rozviňte číslo (63025)_(10) podle obecného zápisu.\n\n> [!success]- Řešení\n> (63025)_(10) = 6 · 10^(4) + 3 · 10^(3) + 0 · 10^(2) + 2 · 10^(1) + 5 · 10^(0) = 60000 + 3000 + 0 + 20 + 5 = 63025"
+    },
+    {
+     "level": 3,
+     "heading": "Úloha 2: dvojková → desítková (cviko 8. 10.)",
+     "id": "uloha-2-dvojkova-desitkova-cviko-8-10",
+     "body": "Převeďte (1001101)_(2) do desítkové soustavy.\n\n> [!success]- Řešení\n> 1 · 2^(6) + 0 · 2^(5) + 0 · 2^(4) + 1 · 2^(3) + 1 · 2^(2) + 0 · 2^(1) + 1 · 2^(0) = 64 + 8 + 4 + 1 = 77\n>\n> (1001101)_(2) = (77)_(10)"
+    },
+    {
+     "level": 3,
+     "heading": "Úloha 3: desítková → dvojková (cviko 8. 10.)",
+     "id": "uloha-3-desitkova-dvojkova-cviko-8-10",
+     "body": "Převeďte (132)_(10) do dvojkové soustavy a proveďte zkoušku.\n\n> [!success]- Řešení\n> | dělení | zbytek |\n> |---|---|\n> | 132 : 2 = 66 | 0 |\n> | 66 : 2 = 33 | 0 |\n> | 33 : 2 = 16 | 1 |\n> | 16 : 2 = 8 | 0 |\n> | 8 : 2 = 4 | 0 |\n> | 4 : 2 = 2 | 0 |\n> | 2 : 2 = 1 | 0 |\n> | 1 : 2 = 0 | 1 |\n>\n> Zbytky zdola nahoru: (132)_(10) = (10000100)_(2). Zkouška: 128 + 4 = 132 ✓"
+    },
+    {
+     "level": 3,
+     "heading": "Úloha 4: osmičková a šestnáctková → desítková (cviko 8. 10., na tabuli)",
+     "id": "uloha-4-osmickova-a-sestnactkova-desitkova-cviko-8-10-na-tabuli",
+     "body": "Převeďte do desítkové soustavy (111)_(8) a (111)_(16).\n\n> [!success]- Řešení\n> - (111)_(8) = 1 · 8^(2) + 1 · 8^(1) + 1 · 8^(0) = 64 + 8 + 1 = 73\n> - (111)_(16) = 1 · 16^(2) + 1 · 16^(1) + 1 · 16^(0) = 256 + 16 + 1 = 273"
+    },
+    {
+     "level": 2,
+     "heading": "2. Matematická indukce",
+     "id": "2-matematicka-indukce",
+     "body": "> [!info]- Vzorečky\n> - Kostra: 1) **základ** (nejmenší n, levou a pravou stranu spočítat zvlášť), 2) **indukční předpoklad** pro k, 3) **indukční krok** pro k + 1, 4) **závěr**.\n> - V kroku: L(k+1) = L(k) + poslední člen, za L(k) dosadím předpoklad a upravím na P(k+1).\n\n> [!note]- Pojmy\n> - **Indukční předpoklad**: tvrzení platí pro nějaké k ≥ 1 (to předpokládám, nedokazuji).\n> - **Indukční krok**: z platnosti pro k dokážu platnost pro k + 1.\n> - **Princip domina**: padne první (základ) a každé shodí další (krok) ⇒ padnou všechny."
+    },
+    {
+     "level": 3,
+     "heading": "Úloha 1: součet 1 + 2 + … + n (cviko 22. 10.)",
+     "id": "uloha-1-soucet-1-2-n-cviko-22-10",
+     "body": "Dokažte matematickou indukcí, že pro všechna n ≥ 1 platí 1 + 2 + … + n = (n(n+1)) / (2).\n\n> [!success]- Řešení\n> 1. **Základ** n = 1: L = 1, P = (1 · 2) / (2) = 1, platí.\n> 2. **Předpoklad**: pro nějaké k ≥ 1 platí 1 + 2 + … + k = (k(k+1)) / (2).\n> 3. **Krok** (dokazuji pro k + 1, chci dostat ((k+1)(k+2)) / (2)):\n>\n> 1 + … + k + (k+1) = (k(k+1)) / (2) + (k+1) = (k(k+1) + 2(k+1)) / (2) = ((k+1)(k+2)) / (2)\n>\n> 4. **Závěr**: tvrzení platí pro n = 1 a z platnosti pro k plyne platnost pro k + 1, tedy platí pro všechna n ≥ 1. ∎"
+    },
+    {
+     "level": 2,
+     "heading": "3. Kombinační čísla",
+     "id": "3-kombinacni-cisla",
+     "body": "> [!info]- Vzorečky\n> - (n nad k) = (n!) / (k! · (n-k)!), 0 ≤ k ≤ n\n> - 0! = 1, (n nad 0) = (n nad n) = 1, (n nad 1) = n\n> - Symetrie: (n nad k) = (n nad n-k)\n> - Pomůcka: (m nad 2) = (m · (m-1)) / (2)\n\n> [!note]- Pojmy\n> - **Kombinace** k-té třídy z n prvků: výběr k prvků, **nezáleží na pořadí**, prvky se neopakují. Počet C_(k)(n) = (n nad k).\n> - **Faktoriál** n! = n · (n-1) … 2 · 1."
+    },
+    {
+     "level": 3,
+     "heading": "Úloha 1: kombinační číslo (cviko 22. 10.)",
+     "id": "uloha-1-kombinacni-cislo-cviko-22-10",
+     "body": "Spočítejte (19 nad 16).\n\n> [!success]- Řešení\n> Symetrie: (19 nad 16) = (19 nad 3) = (19 · 18 · 17) / (3 · 2 · 1) = (5814) / (6) = 969"
+    },
+    {
+     "level": 3,
+     "heading": "Úloha 2: rovnice s kombinačními čísly (cviko 29. 10.)",
+     "id": "uloha-2-rovnice-s-kombinacnimi-cisly-cviko-29-10",
+     "body": "Které přirozené číslo x vyhovuje rovnici (x+1 nad 2) + (x nad 2) = 4 · (5 nad 5)?\n\n> [!success]- Řešení\n> 1. Pravá strana: (5 nad 5) = 1, tedy 4.\n> 2. Pomůcka: (x+1 nad 2) = ((x+1) · x) / (2), (x nad 2) = (x · (x-1)) / (2)\n> 3. Součet: (x^(2) + x + x^(2) - x) / (2) = (2x^(2)) / (2) = x^(2)\n> 4. x^(2) = 4, tedy x = 2 nebo x = -2.\n> 5. x je přirozené a (x nad 2) potřebuje x ≥ 2, zbývá x = 2.\n> 6. Zkouška: (3 nad 2) + (2 nad 2) = 3 + 1 = 4 ✓"
+    },
+    {
+     "level": 2,
+     "heading": "4. Variace a permutace",
+     "id": "4-variace-a-permutace",
+     "body": "> [!info]- Vzorečky\n> - Variace bez opakování: V_(k)(n) = (n!) / ((n-k)!)\n> - Variace s opakováním: V'_(k)(n) = n^(k)\n> - Permutace: P(n) = n!\n> - Permutace s opakováním: P'(k_(1), …, k_(m)) = (n!) / (k_(1)! · k_(2)! … k_(m)!), kde n = k_(1) + … + k_(m)\n\n> [!note]- Pojmy\n> - **Variace**: výběr k prvků z n, **záleží na pořadí**.\n> - **Permutace**: seřazení **všech** n prvků (variace n-té třídy z n prvků).\n> - **S opakováním**: prvek se smí použít víckrát (u permutací: některé prvky jsou stejné).\n> - Jak poznat: záleží na pořadí? → variace / permutace. Beru všechny? → permutace. Smí se opakovat? → s opakováním."
+    },
+    {
+     "level": 3,
+     "heading": "Úloha 1: variace bez opakování (cviko 5. 11.)",
+     "id": "uloha-1-variace-bez-opakovani-cviko-5-11",
+     "body": "M = {1, 2, 3, 4, 5}. Kolik trojciferných čísel lze z nich sestavit, jestliže se cifry neopakují?\n\n> [!success]- Řešení\n> n = 5, k = 3, záleží na pořadí, neopakuje se: V_(3)(5) = (5!) / (2!) = 5 · 4 · 3 = 60"
+    },
+    {
+     "level": 3,
+     "heading": "Úloha 2: variace s opakováním (cviko 5. 11.)",
+     "id": "uloha-2-variace-s-opakovanim-cviko-5-11",
+     "body": "M = {1, 2, 3, 4, 5}. Kolik trojciferných čísel lze sestavit, když se cifry opakovat smějí?\n\n> [!success]- Řešení\n> V'_(3)(5) = 5^(3) = 125"
+    },
+    {
+     "level": 3,
+     "heading": "Úloha 3: permutace (cviko 5. 11.)",
+     "id": "uloha-3-permutace-cviko-5-11",
+     "body": "Kolik přesmyček lze vytvořit použitím všech písmen slova FYZIKA?\n\n> [!success]- Řešení\n> Písmena F, Y, Z, I, K, A jsou všechna různá, n = 6: P(6) = 6! = 720"
+    },
+    {
+     "level": 3,
+     "heading": "Úloha 4: permutace s opakováním (cviko 5. 11.)",
+     "id": "uloha-4-permutace-s-opakovanim-cviko-5-11",
+     "body": "Kolik přesmyček lze vytvořit použitím všech písmen slova MATEMATIKA?\n\n> [!success]- Řešení\n> 10 písmen: M 2×, A 3×, T 2×, E, I, K po 1×.\n>\n> P'(2, 3, 2, 1, 1, 1) = (10!) / (2! · 3! · 2!) = (3628800) / (24) = 151200"
+    },
+    {
+     "level": 2,
+     "heading": "5. Konečné automaty",
+     "id": "5-konecne-automaty",
+     "body": "> [!info]- Vzorečky\n> - 𝒜 = (Q, Σ, δ, q_(0), F), δ: Q × Σ → Q\n> - Úplný automat má |Q| · |Σ| přechodů.\n> - Slovo je rozpoznáno ⇔ čtení skončí ve stavu z F. Prázdné slovo e je rozpoznáno ⇔ q_(0) ∈ F.\n\n> [!note]- Pojmy\n> - Q stavy, Σ vstupní abeceda, δ přechodová funkce, q_(0) počáteční stav, F ⊆ Q koncové stavy.\n> - **Tabulka**: řádky stavy (→ počáteční, ← koncový), sloupce symboly.\n> - **Stavový diagram**: kolečka a šipky s popisky; koncový stav má výstupní šipku (Chytil).\n> - **Stavový strom**: kořen q_(0), stav, který se ve stromu objeví znovu, se dál nerozvíjí.\n> - **Návrh = co si musí automat pamatovat**: každá informace o přečteném slově, která ovlivní přijetí, je jeden stav."
+    },
+    {
+     "level": 3,
+     "heading": "Úloha 1: lichý počet b (cviko 12. 11.)",
+     "id": "uloha-1-lichy-pocet-b-cviko-12-11",
+     "body": "Sestrojte konečný automat nad Σ = {a, b}, který rozpoznává slova s lichým počtem symbolů b. Napište přechodovou funkci, tabulku, stavový diagram a stavový strom.\n\n> [!success]- Řešení\n> Pamatuji si jen, jestli jsem zatím viděl sudý (q_(0)), nebo lichý (q_(1)) počet b. Symbol a stav nemění (smyčky).\n>\n> 𝒜 = ({q_(0), q_(1)}, {a, b}, δ, q_(0), {q_(1)})\n>\n> | δ | a | b |\n> |---|---|---|\n> | → q₀ | q₀ | q₁ |\n> | q₁ ← | q₁ | q₀ |\n>\n> Diagram: q_(0) a q_(1) se smyčkou a, mezi nimi šipky b oběma směry, z q_(1) výstupní šipka.\n>\n> Strom: q_(0) → (a) q_(0) list, (b) q_(1) → (a) q_(1) list, (b) q_(0) list."
+    },
+    {
+     "level": 3,
+     "heading": "Úloha 2: začíná a končí stejným symbolem (cviko 12. 11.)",
+     "id": "uloha-2-zacina-a-konci-stejnym-symbolem-cviko-12-11",
+     "body": "Sestrojte konečný automat, který rozpoznává jazyk L = {w ∈ {0, 1}^(∗); w začíná a končí stejným symbolem, |w| ≥ 2}. Napište přechodovou funkci, tabulku, stavový diagram, stavový strom a přečtěte slovo 010010.\n\n> [!success]- Řešení\n> Pamatuji si první symbol a jestli je poslední přečtený stejný. q_(1) = začalo 0, poslední není 0 (nebo jen první 0), q_(2) = začalo i skončilo 0, q_(3), q_(4) totéž pro 1.\n>\n> 𝒜 = ({q_(0), …, q_(4)}, {0, 1}, δ, q_(0), {q_(2), q_(4)}), 5 · 2 = 10 přechodů\n>\n> | δ | 0 | 1 |\n> |---|---|---|\n> | → q₀ | q₁ | q₃ |\n> | q₁ | q₂ | q₁ |\n> | q₂ ← | q₂ | q₁ |\n> | q₃ | q₃ | q₄ |\n> | q₄ ← | q₃ | q₄ |\n>\n> Strom: q_(0) → (0) q_(1) → (0) q_(2) → (0) q_(2) list, (1) q_(1) list; q_(1) → (1) q_(1) list; q_(0) → (1) q_(3) → (0) q_(3) list, (1) q_(4) → (0) q_(3) list, (1) q_(4) list.\n>\n> Čtení 010010: q_(0) →^(0) q_(1) →^(1) q_(1) →^(0) q_(2) →^(0) q_(2) →^(1) q_(1) →^(0) q_(2) ∈ F, slovo je **rozpoznáno**."
+    },
+    {
+     "level": 2,
+     "heading": "6. Gramatiky",
+     "id": "6-gramatiky",
+     "body": "> [!info]- Vzorečky\n> - 𝒢 = (Π, Σ, S, P), V = Π ∪ Σ\n> - Přímý přepis: u ⇒ z ⇔ u = v x w, z = v y w, x → y ∈ P\n> - Jazyk gramatiky: L(𝒢) = {w ∈ Σ^(∗); S ⇒^(∗) w}\n\n> [!note]- Pojmy\n> - Π neterminály (velká písmena), Σ terminály, S počáteční neterminál, P pravidla.\n> - **Odvození** S ⇒^(∗) w: řetěz přímých přepisů, nad šipkou číslo pravidla.\n> - **Bezkontextová gramatika (typ 2)**: vlevo v každém pravidle jediný neterminál.\n> - V L(𝒢) jsou jen slova z terminálů."
+    },
+    {
+     "level": 3,
+     "heading": "Úloha 1: gramatika pro 0ⁿ1ⁿ (cviko 19. 11.)",
+     "id": "uloha-1-gramatika-pro-0-1-cviko-19-11",
+     "body": "Sestrojte gramatiku, která generuje jazyk L(𝒢) = {0^(n) 1^(n); n ≥ 1}, a slovo 000111 odvoďte pomocí přímých přepisů.\n\n> [!success]- Řešení\n> Π = {S}, Σ = {0, 1}, pravidla (1) S → 0S1, (2) S → 01\n>\n> | krok | u | pravidlo | v | x | w | y | z |\n> |---|---|---|---|---|---|---|---|\n> | 1 | S | 1 | e | S | e | 0S1 | 0S1 |\n> | 2 | 0S1 | 1 | 0 | S | 1 | 0S1 | 00S11 |\n> | 3 | 00S11 | 2 | 00 | S | 11 | 01 | 000111 |\n>\n> S ⇒^(1) 0S1 ⇒^(1) 00S11 ⇒^(2) 000111"
+    },
+    {
+     "level": 3,
+     "heading": "Úloha 2: stejný počet a, b, c (cviko 19. a 26. 11.)",
+     "id": "uloha-2-stejny-pocet-a-b-c-cviko-19-a-26-11",
+     "body": "Sestrojte gramatiku, která generuje slova se stejným počtem a, b, c (Σ = {a, b, c}), a odvoďte S ⇒^(∗) caabbcbac.\n\n> [!success]- Řešení\n> Π = {S, B, C}, pravidla: (1) S → SaBC, (2) S → aBC, (3) aB → Ba, (4) Ba → aB, (5) aC → Ca, (6) Ca → aC, (7) BC → CB, (8) CB → BC, (9) B → b, (10) C → c\n>\n> Nápad: 1 a 2 přidají vždy trojici aBC (počty sedí), 3–8 mění pořadí, 9 a 10 převedou na terminály.\n>\n> S ⇒^(1) SaBC ⇒^(1) SaBCaBC ⇒^(2) aBCaBCaBC ⇒^(7) aCBaBCaBC ⇒^(5) CaBaBCaBC ⇒^(10) caBaBCaBC ⇒^(4) caaBBCaBC\n>\n> ⇒^(9) caabBCaBC ⇒^(9) caabbCaBC ⇒^(10) caabbcaBC ⇒^(3) caabbcBaC ⇒^(10) caabbcBac ⇒^(9) caabbcbac\n>\n> Gramatika není bezkontextová (vlevo dva symboly), je typu 0."
+    },
+    {
+     "level": 2,
+     "heading": "7. Zásobníkové automaty",
+     "id": "7-zasobnikove-automaty",
+     "body": "> [!info]- Vzorečky\n> - ℳ = (Q, Σ, Γ, δ, q_(0), Z_(0), F)\n> - Situace (q, w, η): stav, zbytek pásky, zásobník (vrchol vlevo).\n> - ZA z gramatiky: ℳ = ({q}, Σ, Π ∪ Σ, δ, q, S, ∅)\n> - Expanze: δ(q, e, X) = {(q, α); X → α ∈ P}, krácení: δ(q, a, a) = {(q, e)} pro každý terminál.\n> - Počet instrukcí = počet pravidel + počet terminálů.\n\n> [!note]- Pojmy\n> - Γ zásobníková abeceda, Z_(0) počáteční symbol zásobníku.\n> - **e-krok**: nic nečtu, mění se jen zásobník.\n> - **Přijetí prázdným zásobníkem**: páska přečtená a zásobník prázdný, (q, e, e).\n> - **Nedeterministický**: v jedné situaci víc možností; slovo se přijme, když aspoň jedna cesta skončí přijetím.\n> - Zásobník = seznam toho, co ještě musím na pásce uvidět."
+    },
+    {
+     "level": 3,
+     "heading": "Úloha 1: nedeterministický ZA pro 0ⁿ1ⁿ (cviko 26. 11.)",
+     "id": "uloha-1-nedeterministicky-za-pro-0-1-cviko-26-11",
+     "body": "Sestrojte nedeterministický zásobníkový automat, který rozpoznává jazyk L = {0^(n) 1^(n); n ≥ 1}, a napište výpočet pro slovo 0011.\n\n> [!success]- Řešení\n> Přes gramatiku S → 0S1 ∣ 01:\n>\n> ℳ = ({q}, {0, 1}, {S, 0, 1}, δ, q, S, ∅)\n>\n> - 1, 2) δ(q, e, S) = {(q, 0S1), (q, 01)}\n> - 3) δ(q, 0, 0) = {(q, e)}\n> - 4) δ(q, 1, 1) = {(q, e)}\n>\n> (q, 0011, S) ⊢ (q, 0011, 0S1) ⊢ (q, 011, S1) ⊢ (q, 011, 011) ⊢ (q, 11, 11) ⊢ (q, 1, 1) ⊢ (q, e, e)\n>\n> Použité instrukce: 1, 3, 2, 3, 4, 4. Páska přečtená a zásobník prázdný, slovo je přijato."
+    },
+    {
+     "level": 3,
+     "heading": "Úloha 2: zásobníkový automat z gramatiky (cviko 3. 12. a 10. 12.)",
+     "id": "uloha-2-zasobnikovy-automat-z-gramatiky-cviko-3-12-a-10-12",
+     "body": "Je dána bezkontextová gramatika 𝒢 = (Π, Σ, S, P), Π = {S, B, C}, Σ = {a, b, c}, pravidla (1) S → aBb, (2) B → aCc, (3) C → bBa, (4) B → a, (5) C → b. Sestrojte zásobníkový automat s jediným stavem, který rozpoznává každé slovo vygenerované touto gramatikou prázdným zásobníkem. Napište sedmici a δ (instrukce očíslujte), derivaci S ⇒^(∗) aabcb a výpočet (q, aabcb, S) ⊢^(∗) (q, e, e).\n\n> [!success]- Řešení\n> ℳ = ({q}, {a, b, c}, {S, B, C, a, b, c}, δ, q, S, ∅)\n>\n> - 1) (q, aBb) ∈ δ(q, e, S)\n> - 2) (q, aCc) ∈ δ(q, e, B)\n> - 3) (q, bBa) ∈ δ(q, e, C)\n> - 4) (q, a) ∈ δ(q, e, B)\n> - 5) (q, b) ∈ δ(q, e, C)\n> - 6) δ(q, a, a) = {(q, e)}\n> - 7) δ(q, b, b) = {(q, e)}\n> - 8) δ(q, c, c) = {(q, e)}\n>\n> Derivace: S ⇒^(1) aBb ⇒^(2) aaCcb ⇒^(5) aabcb\n>\n> - (q, aabcb, S)\n> - ⊢(1) (q, aabcb, aBb)\n> - ⊢(6) (q, abcb, Bb)\n> - ⊢(2) (q, abcb, aCcb)\n> - ⊢(6) (q, bcb, Ccb)\n> - ⊢(5) (q, bcb, bcb)\n> - ⊢(7) (q, cb, cb)\n> - ⊢(8) (q, b, b)\n> - ⊢(7) (q, e, e)"
+    },
+    {
+     "level": 2,
+     "heading": "8. Turingův stroj",
+     "id": "8-turinguv-stroj",
+     "body": "> [!info]- Vzorečky\n> - ℳ = (Q, Σ, δ, q_(0), F), δ: (Q - F) × Σ → Q × Σ × {-1, +1}\n> - Instrukce δ(q, x) = (p, y, ± 1): ve stavu q čtu x, přejdu do p, zapíšu y, hlava o 1 doleva (-1) / doprava (+1).\n> - Konfigurace u q v: stav stojí před písmenem pod hlavou.\n\n> [!note]- Pojmy\n> - Λ prázdné políčko (konec slova). Stroj pozná poslední znak, až když narazí na Λ a vrátí se.\n> - **Zaseknutí**: pro dvojici (stav, symbol) není instrukce ⇒ slovo není přijato.\n> - Přijetí: stroj se dostane do koncového stavu z F.\n> - Posun je vždy ± 1, i u poslední instrukce do q_(f)."
+    },
+    {
+     "level": 3,
+     "heading": "Úloha 1: a → c a skok na poslední znak (cviko 10. 12.)",
+     "id": "uloha-1-a-c-a-skok-na-posledni-znak-cviko-10-12",
+     "body": "Je dáno Σ = {a, b, c, Λ}. Turingův stroj má přepsat a na c a skočit na poslední znak slova. Napište instrukce a ℳ, výpočet pro slovo cba a stavový diagram.\n\n> [!success]- Řešení\n> Q = {q_(0), q_(1), q_(f)}, F = {q_(f)}\n>\n> - 1) δ(q_(0), c) = (q_(0), c, +1)\n> - 2) δ(q_(0), b) = (q_(0), b, +1)\n> - 3) δ(q_(0), a) = (q_(0), c, +1)\n> - 4) δ(q_(0), Λ) = (q_(1), Λ, -1)\n> - 5) δ(q_(1), b) = (q_(f), b, +1)\n> - 6) δ(q_(1), c) = (q_(f), c, +1)\n>\n> - q_(0) cba\n> - ⊢(1) c q_(0) ba\n> - ⊢(2) cb q_(0) a\n> - ⊢(3) cbc q_(0) Λ\n> - ⊢(4) cb q_(1) c Λ\n> - ⊢(6) cbc q_(f) Λ\n>\n> Diagram: q_(0) se smyčkami 1–3, šipka 4 do q_(1), šipky 5 a 6 do q_(f), z q_(f) výstupní šipka."
+    }
+   ]
   }
  }
 }

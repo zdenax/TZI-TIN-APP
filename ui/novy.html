@@ -493,7 +493,7 @@ h2 { margin: 0 0 12px; font-size: 1.0625rem; font-weight: 700; display: flex; al
     <header class="top">
       <div class="brand"><span class="mark" aria-hidden="true">10</span>
         <div><h1>TZI Trenér</h1><p>Opakování přednášek z Teoretické informatiky, KI/TIN</p></div></div>
-      <nav class="topnav" aria-label="Další nástroje"><a class="chip" href="/automat">Návrhář automatů</a><a class="chip" href="/glosar?source=_all">Glosář</a><div class="vyp"><button type="button" class="chip" id="vyp-btn" aria-expanded="false" aria-controls="vyp-pop">Výpisky</button>
+      <nav class="topnav" aria-label="Další nástroje"><a class="chip" href="/automat">Návrhář automatů</a><a class="chip" href="/glosar?source=_all">Glosář</a><a class="chip" href="/cviceni?id=priprava-na-zapocet">Příprava na zápočet</a><div class="vyp"><button type="button" class="chip" id="vyp-btn" aria-expanded="false" aria-controls="vyp-pop">Výpisky</button>
         <div class="vyp-pop" id="vyp-pop" role="region" aria-label="Výpisky" hidden><div id="vyp-notes-box" hidden><h2>Výpisky z přednášek</h2><ul id="vyp-notes"></ul></div><h2>Glosáře</h2><ul id="vyp-list"></ul></div></div><div class="vyp" id="cv-wrap" hidden><button type="button" class="chip" id="cv-btn" aria-expanded="false" aria-controls="cv-pop">Příklady</button>
         <div class="vyp-pop" id="cv-pop" role="region" aria-label="Příklady ze cvičení" hidden><h2>Příklady ze cvičení</h2><ul id="vyp-cviko"></ul></div></div></nav>
     </header>
@@ -729,7 +729,7 @@ let notes = [], cviceni = [];
 const cvLast = id => cviceni.filter(c => c.bank === id).pop(); // nejnovější cvičení k přednášce
 function renderNotes() {
   $('cv-wrap').hidden = !cviceni.length;
-  $('vyp-cviko').innerHTML = cviceni.map(c => {
+  $('vyp-cviko').innerHTML = cviceni.filter(c => c.bank).map(c => { // bez banky = Příprava na zápočet, má vlastní tlačítko
     const src = sources.find(s => s.id === c.bank), n = src ? parseSource(src).n : '', t = c.title.replace(/^[^:]*: /, '').replace(/^./, x => x.toUpperCase());
     const label = `${c.date.replace(/ \d{4}$/, '')} ${t}`;
     return `<li><a href="/cviceni?id=${encodeURIComponent(c.id)}" title="${esc(label)}"><span class="n">${esc(n)}</span><span>${esc(label)}</span></a></li>`;
