@@ -97,7 +97,8 @@ def load_cviceni(cid):
                              for i in sorted(data, key=key)]}
     d = dict(data[cid])
     banks = load_banks()
-    return {**d, "id": cid, "label": source_label(banks[d["bank"]]), "glosar": d["bank"] in banks}
+    b = banks.get(d["bank"])  # bank "" = napříč přednáškami (Příprava na zápočet)
+    return {**d, "id": cid, "label": source_label(b) if b else "", "glosar": b is not None}
 
 
 def load_recall(folder=RECALL_DIR):
