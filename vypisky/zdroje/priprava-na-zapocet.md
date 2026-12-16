@@ -6,7 +6,7 @@ datum: 2026-12-14
 
 # Příprava na zápočet
 
-Všechny typy příkladů, které byly na cvičení, každý právě jednou. U každého tématu jsou zvlášť sbalené vzorečky a nejdůležitější pojmy, u každé úlohy sbalené řešení: nejdřív zkus sám. Sestavil Claude (Doplněno z Claude, Claude Opus 5.5, 14. 12. 2026), číselné výsledky a automaty ověřeny výpočtem.
+Všechny typy příkladů, které byly na cvičení, každý právě jednou, a k nim úlohy z cvičného testu (15. 12.), jejichž typ tu chyběl nebo byl pokrytý jen zčásti (označené „cvičný test“; příklady 3 a 7 z testu tu už jsou beze změny zadání jako kombinatorika 4/1 a zásobníky 7/2). U každého tématu jsou zvlášť sbalené vzorečky a nejdůležitější pojmy, u každé úlohy sbalené řešení: nejdřív zkus sám. Sestavil Claude (Doplněno z Claude, Claude Opus 5.5, 14. 12. 2026), číselné výsledky a automaty ověřeny výpočtem. Úlohy z cvičného testu vyřešil a obrázky k nim nakreslil Claude (Doplněno z Claude, 16. 12. 2026), ověřeno výpočtem v Pythonu.
 
 ## 1. Číselné soustavy
 
@@ -62,6 +62,17 @@ Převeďte do desítkové soustavy $(111)_8$ a $(111)_{16}$.
 > [!success]- Řešení
 > - $(111)_8 = 1 \cdot 8^2 + 1 \cdot 8^1 + 1 \cdot 8^0 = 64 + 8 + 1 = 73$
 > - $(111)_{16} = 1 \cdot 16^2 + 1 \cdot 16^1 + 1 \cdot 16^0 = 256 + 16 + 1 = 273$
+
+### Úloha 5: číslo s písmenem (cvičný test, př. 4)
+
+Vyjádřete číslo $(A25)_{16}$ v desítkové soustavě.
+
+> [!success]- Řešení
+> 1. Písmena jsou číslice od deseti výš: A = 10, B = 11, C = 12, D = 13, E = 14, F = 15.
+> 2. Pozice zprava: 5 patří k $16^0 = 1$, 2 k $16^1 = 16$, A k $16^2 = 256$.
+> 3. $(A25)_{16} = 10 \cdot 16^2 + 2 \cdot 16^1 + 5 \cdot 16^0 = 2560 + 32 + 5 = 2597$
+>
+> $(A25)_{16} = (2597)_{10}$
 
 ## 2. Matematická indukce
 
@@ -219,6 +230,37 @@ Sestrojte konečný automat, který rozpoznává jazyk $L = \{w \in \{0, 1\}^*;\
 >
 > Čtení $010010$: $q_0 \xrightarrow{0} q_1 \xrightarrow{1} q_1 \xrightarrow{0} q_2 \xrightarrow{0} q_2 \xrightarrow{1} q_1 \xrightarrow{0} q_2 \in F$, slovo je **rozpoznáno**.
 
+### Úloha 3: automat zadaný tabulkou (cvičný test, př. 5)
+
+Automat zadaný tabulkou vyjádřete stavovým diagramem a stavovým stromem. Určete, jestli je rozpoznatelné slovo $0010100$.
+
+| δ | 0 | 1 |
+|---|---|---|
+| → q₀ | q₁ | q₂ |
+| q₁ | q₃ | q₁ |
+| q₂ | q₂ | q₃ |
+| q₃ ← | q₃ | q₁ |
+
+> [!success]- Řešení
+> **Stavový diagram.** Každé políčko tabulky je jedna šipka: řádek = odkud, sloupec = popisek, obsah = kam. Když šipka vede do téhož stavu, je to smyčka. Do $q_0$ míří vstupní šipka (počáteční), z $q_3$ vede výstupní šipka (koncový).
+>
+> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -12 520 352" width="520" style="max-width:100%" fill="none" stroke="currentColor" stroke-width="1.8" font-family="sans-serif" font-size="16"><line x1="20.0" y1="160.0" x2="70.0" y2="160.0"/><polygon fill="currentColor" stroke="none" points="76.0,160.0 65.0,155.0 65.0,165.0"/><line x1="122.6" y1="149.4" x2="231.9" y2="98.2"/><polygon fill="currentColor" stroke="none" points="237.4,95.6 225.3,95.8 229.5,104.8"/><text x="168" y="105" fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="central">0</text><line x1="122.6" y1="170.6" x2="231.9" y2="221.8"/><polygon fill="currentColor" stroke="none" points="237.4,224.4 229.5,215.2 225.3,224.2"/><text x="168" y="217" fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="central">1</text><line x1="278.8" y1="103.8" x2="388.1" y2="155.0"/><polygon fill="currentColor" stroke="none" points="393.5,157.5 385.7,148.3 381.5,157.4"/><text x="326" y="141" fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="central">0</text><line x1="401.2" y1="141.2" x2="291.9" y2="90.0"/><polygon fill="currentColor" stroke="none" points="286.5,87.5 294.3,96.7 298.5,87.6"/><text x="356" y="100" fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="central">1</text><line x1="282.6" y1="224.4" x2="391.9" y2="173.2"/><polygon fill="currentColor" stroke="none" points="397.4,170.6 385.3,170.8 389.5,179.8"/><text x="352" y="217" fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="central">1</text><path d="M 248 64 C 212 1 308 1 274 57"/><polygon fill="currentColor" stroke="none" points="272.0,64.0 281.3,56.3 272.3,51.9"/><text x="260" y="5" fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="central">1</text><path d="M 248 256 C 212 319 308 319 274 263"/><polygon fill="currentColor" stroke="none" points="272.0,256.0 272.3,268.1 281.3,263.7"/><text x="260" y="315" fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="central">0</text><path d="M 408 181 C 372 244 468 244 434 188"/><polygon fill="currentColor" stroke="none" points="432.0,181.0 432.3,193.1 441.3,188.7"/><text x="420" y="240" fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="central">0</text><line x1="444.0" y1="160.0" x2="498.0" y2="160.0"/><polygon fill="currentColor" stroke="none" points="504.0,160.0 493.0,155.0 493.0,165.0"/><circle cx="100" cy="160" r="24"/><text x="100" y="160" fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="central">q₀</text><circle cx="260" cy="85" r="24"/><text x="260" y="85" fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="central">q₁</text><circle cx="260" cy="235" r="24"/><text x="260" y="235" fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="central">q₂</text><circle cx="420" cy="160" r="24"/><text x="420" y="160" fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="central">q₃</text></svg>
+>
+> **Stavový strom.** Kořen je $q_0$. Z každého rozvíjeného stavu vedou dvě větve (0 a 1), jdu po patrech. Stav, který už ve stromu je, se dál nerozvíjí a zůstane listem.
+>
+> 1. $q_0$: 0 → $q_1$ (nový), 1 → $q_2$ (nový)
+> 2. $q_1$: 0 → $q_3$ (nový), 1 → $q_1$ (list)
+> 3. $q_2$: 0 → $q_2$ (list), 1 → $q_3$ (list, $q_3$ už ve stromu je)
+> 4. $q_3$: 0 → $q_3$ (list), 1 → $q_1$ (list)
+>
+> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 415" width="480" style="max-width:100%" fill="none" stroke="currentColor" stroke-width="1.8" font-family="sans-serif" font-size="16"><line x1="190.0" y1="40.0" x2="230.0" y2="40.0"/><polygon fill="currentColor" stroke="none" points="236.0,40.0 225.0,35.0 225.0,45.0"/><line x1="240.8" y1="56.0" x2="163.8" y2="120.2"/><polygon fill="currentColor" stroke="none" points="159.2,124.0 170.9,120.8 164.5,113.1"/><text x="186" y="84" fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="central">0</text><line x1="279.2" y1="56.0" x2="356.2" y2="120.2"/><polygon fill="currentColor" stroke="none" points="360.8,124.0 355.5,113.1 349.1,120.8"/><text x="334" y="84" fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="central">1</text><line x1="127.1" y1="161.4" x2="95.9" y2="213.4"/><polygon fill="currentColor" stroke="none" points="92.9,218.6 102.8,211.7 94.2,206.6"/><text x="96" y="184" fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="central">0</text><line x1="152.9" y1="161.4" x2="184.1" y2="213.4"/><polygon fill="currentColor" stroke="none" points="187.1,218.6 185.8,206.6 177.2,211.7"/><text x="184" y="184" fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="central">1</text><line x1="367.1" y1="161.4" x2="335.9" y2="213.4"/><polygon fill="currentColor" stroke="none" points="332.9,218.6 342.8,211.7 334.2,206.6"/><text x="336" y="184" fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="central">0</text><line x1="392.9" y1="161.4" x2="424.1" y2="213.4"/><polygon fill="currentColor" stroke="none" points="427.1,218.6 425.8,206.6 417.2,211.7"/><text x="424" y="184" fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="central">1</text><line x1="68.8" y1="262.4" x2="43.9" y2="312.3"/><polygon fill="currentColor" stroke="none" points="41.2,317.6 50.6,310.0 41.6,305.6"/><text x="41" y="284" fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="central">0</text><line x1="91.2" y1="262.4" x2="116.1" y2="312.3"/><polygon fill="currentColor" stroke="none" points="118.8,317.6 118.4,305.6 109.4,310.0"/><text x="119" y="284" fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="central">1</text><circle cx="260" cy="40" r="24"/><text x="260" y="40" fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="central">q₀</text><circle cx="140" cy="140" r="24"/><text x="140" y="140" fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="central">q₁</text><circle cx="380" cy="140" r="24"/><text x="380" y="140" fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="central">q₂</text><circle cx="80" cy="240" r="24"/><text x="80" y="240" fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="central">q₃</text><circle cx="200" cy="240" r="24"/><text x="200" y="240" fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="central">q₁</text><circle cx="320" cy="240" r="24"/><text x="320" y="240" fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="central">q₂</text><circle cx="440" cy="240" r="24"/><text x="440" y="240" fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="central">q₃</text><circle cx="30" cy="340" r="24"/><text x="30" y="340" fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="central">q₃</text><circle cx="130" cy="340" r="24"/><text x="130" y="340" fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="central">q₁</text><line x1="56.0" y1="240.0" x2="20.0" y2="240.0"/><polygon fill="currentColor" stroke="none" points="14.0,240.0 25.0,245.0 25.0,235.0"/><line x1="440.0" y1="264.0" x2="440.0" y2="304.0"/><polygon fill="currentColor" stroke="none" points="440.0,310.0 445.0,299.0 435.0,299.0"/><line x1="30.0" y1="364.0" x2="30.0" y2="402.0"/><polygon fill="currentColor" stroke="none" points="30.0,408.0 35.0,397.0 25.0,397.0"/></svg>
+>
+> **Slovo** $0010100$:
+>
+> $q_0 \xrightarrow{0} q_1 \xrightarrow{0} q_3 \xrightarrow{1} q_1 \xrightarrow{0} q_3 \xrightarrow{1} q_1 \xrightarrow{0} q_3 \xrightarrow{0} q_3$
+>
+> Celé slovo je přečtené a $q_3 \in F$, slovo je **rozpoznatelné**.
+
 ## 6. Gramatiky
 
 > [!info]- Vzorečky
@@ -261,6 +303,47 @@ Sestrojte gramatiku, která generuje slova se stejným počtem $a$, $b$, $c$ ($\
 > $\overset{9}{\Rightarrow} caabBCaBC \overset{9}{\Rightarrow} caabbCaBC \overset{10}{\Rightarrow} caabbcaBC \overset{3}{\Rightarrow} caabbcBaC \overset{10}{\Rightarrow} caabbcBac \overset{9}{\Rightarrow} caabbcbac$
 >
 > Gramatika není bezkontextová (vlevo dva symboly), je typu 0.
+
+### Úloha 3: od automatu dál (cvičný test, př. 6)
+
+K automatu sestrojte regulární gramatiku a rozpoznejte a vygenerujte slovo $010010$.
+
+| δ | 0 | 1 |
+|---|---|---|
+| → q₀ | q₁ | q₂ |
+| q₁ | q₃ | q₁ |
+| q₂ | q₂ | q₄ |
+| q₃ ← | q₃ | q₁ |
+| q₄ ← | q₂ | q₄ |
+
+> [!success]- Řešení
+> **Postup** (z přednášky 12. 11., Chytil Věta 3.3.1):
+>
+> 1. Stavy jsou neterminály: $\Pi = Q$. Terminály jsou symboly automatu: $\Sigma = \{0, 1\}$. Počáteční symbol je počáteční stav: $S = q_0$.
+> 2. Za každý přechod $\delta(q, a) = q'$ napíšu pravidlo $q \to a q'$.
+> 3. Za každý koncový stav napíšu pravidlo $q \to e$.
+>
+> $\mathcal{G} = (\{q_0, q_1, q_2, q_3, q_4\}, \{0, 1\}, q_0, P)$, pravidla $P$:
+>
+> | stav | čtu 0 | čtu 1 | koncový |
+> |---|---|---|---|
+> | q₀ | (1) q₀ → 0q₁ | (2) q₀ → 1q₂ | |
+> | q₁ | (3) q₁ → 0q₃ | (4) q₁ → 1q₁ | |
+> | q₂ | (5) q₂ → 0q₂ | (6) q₂ → 1q₄ | |
+> | q₃ | (7) q₃ → 0q₃ | (8) q₃ → 1q₁ | (11) q₃ → e |
+> | q₄ | (9) q₄ → 0q₂ | (10) q₄ → 1q₄ | (12) q₄ → e |
+>
+> **Rozpoznání** automatem:
+>
+> $q_0 \xrightarrow{0} q_1 \xrightarrow{1} q_1 \xrightarrow{0} q_3 \xrightarrow{0} q_3 \xrightarrow{1} q_1 \xrightarrow{0} q_3$
+>
+> Celé slovo je přečtené a $q_3 \in F$, slovo je **rozpoznáno**.
+>
+> **Vygenerování** gramatikou (nad šipkou číslo pravidla):
+>
+> $q_0 \overset{1}{\Rightarrow} 0q_1 \overset{4}{\Rightarrow} 01q_1 \overset{3}{\Rightarrow} 010q_3 \overset{7}{\Rightarrow} 0100q_3 \overset{8}{\Rightarrow} 01001q_1 \overset{3}{\Rightarrow} 010010q_3 \overset{11}{\Rightarrow} 010010$
+>
+> Kontrola: neterminál na konci je v každém kroku přesně ten stav, ve kterém je automat. Skončit se smí jen pravidlem $q \to e$, tedy jen v koncovém stavu.
 
 ## 7. Zásobníkové automaty
 
@@ -358,3 +441,74 @@ Je dáno $\Sigma = \{a, b, c, \Lambda\}$. Turingův stroj má přepsat $a$ na $c
 > - ⊢(6) $cbc q_f \Lambda$
 >
 > Diagram: $q_0$ se smyčkami 1–3, šipka 4 do $q_1$, šipky 5 a 6 do $q_f$, z $q_f$ výstupní šipka.
+
+## 9. Výroková logika
+
+> [!info]- Vzorečky
+> - $\neg X$ obrátí hodnotu. $X \wedge Y$ je 1 jen když jsou obě 1. $X \vee Y$ je 0 jen když jsou obě 0.
+> - Tabulka pro $n$ proměnných má $2^n$ řádků.
+
+> [!note]- Pojmy
+> - **Ekvivalentní formule** ($\equiv$): mají stejnou pravdivostní hodnotu pro každé ohodnocení proměnných, tedy stejný sloupec v tabulce.
+
+### Úloha 1: dvě formule (cvičný test, př. 1)
+
+Pomocí tabulek pravdivostních hodnot dokažte ekvivalenci výrokové formule $\neg(X \vee Y) \equiv (\neg X \wedge \neg Y)$.
+
+> [!success]- Řešení
+> 1. Dvě proměnné, tedy $2^2 = 4$ řádky se všemi kombinacemi 0 a 1.
+> 2. Levá strana: nejdřív závorka $X \vee Y$, pak její negace.
+> 3. Pravá strana: nejdřív $\neg X$ a $\neg Y$, pak jejich konjunkce.
+> 4. Porovnám výsledné sloupce obou stran.
+>
+> | $X$ | $Y$ | $X \vee Y$ | $\neg(X \vee Y)$ | $\neg X$ | $\neg Y$ | $\neg X \wedge \neg Y$ |
+> |:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+> | 0 | 0 | 0 | **1** | 1 | 1 | **1** |
+> | 0 | 1 | 1 | **0** | 1 | 0 | **0** |
+> | 1 | 0 | 1 | **0** | 0 | 1 | **0** |
+> | 1 | 1 | 1 | **0** | 0 | 0 | **0** |
+>
+> Sloupce $\neg(X \vee Y)$ a $\neg X \wedge \neg Y$ se shodují ve všech čtyřech řádcích, formule jsou ekvivalentní (De Morganův zákon). ∎
+
+## 10. Množiny
+
+> [!info]- Vzorečky
+> - $A \times B = \{(x, y);\ x \in A \wedge y \in B\}$, počet dvojic $|A| \cdot |B|$.
+> - $\mathrm{Pot}(B)$ je množina všech podmnožin $B$, má $2^n$ prvků pro $|B| = n$.
+
+> [!note]- Pojmy
+> - **Uspořádaná dvojice** $(x, y)$: záleží na pořadí, $x$ je z první množiny, $y$ z druhé.
+> - **Tabulka součinu**: řádky prvky $A$, sloupce prvky $B$, 1 = dvojice do součinu patří.
+> - **Graf součinu**: prvky $A$ vlevo, prvky $B$ vpravo, za každou dvojici $(x, y)$ šipka z $x$ do $y$.
+> - Do potenční množiny vždy patří $\emptyset$ i celá množina.
+
+### Úloha 1: množiny A a B (cvičný test, př. 2)
+
+Vypočítejte kartézský součin množin $A = \{a, b\}$ a $B = \{c, d, e\}$ a vyjádřete jej tabulkou a grafem. Určete potenční množinu množiny $B$.
+
+> [!success]- Řešení
+> **Výpočet:** každý prvek $A$ spáruji s každým prvkem $B$, je jich $2 \cdot 3 = 6$.
+>
+> $A \times B = \{(a, c),\ (a, d),\ (a, e),\ (b, c),\ (b, d),\ (b, e)\}$
+>
+> **Tabulka:**
+>
+> |  | c | d | e |
+> |:-:|:-:|:-:|:-:|
+> | a | 1 | 1 | 1 |
+> | b | 1 | 1 | 1 |
+>
+> **Graf:**
+>
+> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 230" width="300" style="max-width:100%" fill="none" stroke="currentColor" stroke-width="1.8" font-family="sans-serif" font-size="16"><line x1="81.8" y1="67.0" x2="212.3" y2="48.9"/><polygon fill="currentColor" stroke="none" points="218.2,48.0 206.6,44.6 208.0,54.5"/><line x1="81.3" y1="75.3" x2="212.8" y2="108.2"/><polygon fill="currentColor" stroke="none" points="218.7,109.7 209.2,102.1 206.8,111.8"/><line x1="78.5" y1="81.8" x2="216.4" y2="169.9"/><polygon fill="currentColor" stroke="none" points="221.5,173.2 214.9,163.0 209.5,171.4"/><line x1="78.5" y1="148.2" x2="216.4" y2="60.1"/><polygon fill="currentColor" stroke="none" points="221.5,56.8 209.5,58.6 214.9,67.0"/><line x1="81.3" y1="154.7" x2="212.8" y2="121.8"/><polygon fill="currentColor" stroke="none" points="218.7,120.3 206.8,118.2 209.2,127.9"/><line x1="81.8" y1="163.0" x2="212.3" y2="181.1"/><polygon fill="currentColor" stroke="none" points="218.2,182.0 208.0,175.5 206.6,185.4"/><circle cx="60" cy="70" r="22"/><text x="60" y="70" fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="central">a</text><circle cx="60" cy="160" r="22"/><text x="60" y="160" fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="central">b</text><circle cx="240" cy="45" r="22"/><text x="240" y="45" fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="central">c</text><circle cx="240" cy="115" r="22"/><text x="240" y="115" fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="central">d</text><circle cx="240" cy="185" r="22"/><text x="240" y="185" fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="central">e</text></svg>
+>
+> **Potenční množina** $B$: podmnožiny vypisuji podle počtu prvků.
+>
+> - 0 prvků: $\emptyset$
+> - 1 prvek: $\{c\}$, $\{d\}$, $\{e\}$
+> - 2 prvky: $\{c, d\}$, $\{c, e\}$, $\{d, e\}$
+> - 3 prvky: $\{c, d, e\}$
+>
+> $\mathrm{Pot}(B) = \{\emptyset, \{c\}, \{d\}, \{e\}, \{c, d\}, \{c, e\}, \{d, e\}, \{c, d, e\}\}$
+>
+> Kontrola: $2^3 = 8$ podmnožin ✓

@@ -4,7 +4,7 @@
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 // Kurzíva *…* jen od začátku/mezery/závorky a bez mezery uvnitř okrajů, jinak Γ*, ⊢*, x*x sežere hvězdičky.
 const gInline = t => fmt(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/(^|[\s(\[„])\*(?!\s)(.+?)(?<!\s)\*/g, '$1<i>$2</i>').replace(/`(.+?)`/g, '<code>$1</code>')
-  .replace(//g, '<u>').replace(//g, '</u>');
+  .replace(//g, '<u>').replace(//g, '</u>').replace(/\ue002/g, '<small>').replace(/\ue003/g, '</small>');
 
 const CO_LABEL = { info: 'Info', note: 'Poznámka', warning: 'Pozor', important: 'Důležité', example: 'Příklad', success: 'Řešení' };
 
@@ -44,9 +44,12 @@ function mdBlocks(L, flat) {
       const t = '<table>' + rows.map((r, k) => '<tr>' + r.replace(/^\||\|$/g, '').split('|').map(c => `<${k ? 'td' : 'th'}>${gInline(c.trim())}</${k ? 'td' : 'th'}>`).join('') + '</tr>').join('') + '</table>';
       out.push(flat ? t : `<div class="tw">${t}</div>`);
     } else if (/^- /.test(l)) {
-      const items = run(/^- /, i); i += items.length - 1;
+      const items = run(/^(  )?- /, i); i += items.length - 1;
       out.push(items.every(x => /^- ❌.*✅/.test(x)) ? mdOmyly(items)
-        : '<ul>' + items.map(x => `<li>${gInline(x.slice(2))}</li>`).join('') + '</ul>');
+        : ('<ul>' + items.map((x, k) => { // „  - “ = jedna úroveň vnoření
+          const sub = x[0] === ' ', was = k && items[k - 1][0] === ' ';
+          return (sub ? (was ? '' : '<ul>') : (was ? '</ul></li>' : k ? '</li>' : '')) + `<li>${gInline(x.trimStart().slice(2))}` + (sub ? '</li>' : '');
+        }).join('') + (items[items.length - 1][0] === ' ' ? '</ul>' : '') + '</li></ul>'));
     } else if (!flat && /^\d+\. /.test(l)) {
       const items = run(/^\d+\. /, i); i += items.length - 1;
       out.push(`<ol start="${parseInt(l, 10)}">` + items.map(x => `<li>${gInline(x.replace(/^\d+\. /, ''))}</li>`).join('') + '</ol>');
@@ -55,6 +58,14 @@ function mdBlocks(L, flat) {
       out.push('<div class="dm">' + rows.map(r => `<div>${gInline(r.slice(3))}</div>`).join('') + '</div>');
     } else if (!flat && l.startsWith('{svg}')) { // schéma z poznámky, build_vypisky.py ho propustí jen s bezpečnými značkami
       out.push(`<figure class="svg">${l.slice(5)}</figure>`);
+    } else if (!flat && l.startsWith('{img}')) { // png/svg z vaultu jako data: URI
+      out.push(`<figure class="img">${l.slice(5)}</figure>`);
+    } else if (!flat && l.startsWith('#### ')) {
+      out.push(`<h4>${gInline(l.slice(5))}</h4>`);
+    } else if (!flat && l === '{pre}') {
+      const e = L.indexOf('{/pre}', i);
+      out.push(`<pre>${esc(L.slice(i + 1, e).join('\n'))}</pre>`);
+      i = e;
     } else if (!flat && l === '{small}') {
       const e = L.indexOf('{/small}', i);
       out.push(`<div class="small">${mdBlocks(L.slice(i + 1, e < 0 ? L.length : e), false).join('')}</div>`);
