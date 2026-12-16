@@ -31,6 +31,8 @@ SYM = {
     "Pi": "Π", "square": "□", "!": "", "supseteq": "⊇", "alpha": "α", "beta": "β", "gamma": "γ", "ne": "≠",
     "Gamma": "Γ", "eta": "η", "nu": "ν", "vdash": "⊢", "exists": "∃", "forall": "∀", "Lambda": "Λ", "pm": "±",
     "langle": "⟨", "rangle": "⟩",
+    "big": "", "&": "&", "bigl": "", "bigr": "", "Leftarrow": "⇐", "Longleftrightarrow": "⇔", "Longrightarrow": "⇒", "div": "÷",
+    "blacksquare": "■", "bigcup": "⋃", "subsetneq": "⊊", "approx": "≈", "lvert": "∣", "rvert": "∣",
 }
 # jen pro výpisky (nastaví build_vypisky.py): ^x a _x bez závorek obalit do (x), ^* na horní index, \mathcal na psací písmena
 NOTES = False
@@ -60,7 +62,7 @@ def tex(s):
             m = re.match(r"\\([A-Za-z]+|.)", s[i:])
             name = m.group(1)
             i += m.end()
-            if name in ("frac", "dfrac", "binom", "dbinom"):
+            if name in ("frac", "dfrac", "tfrac", "binom", "dbinom"):
                 while s[i] == " ":
                     i += 1
                 a, i = group(s, i)
@@ -79,6 +81,12 @@ def tex(s):
             elif name in ("mathrm", "mathcal", "text") or (name == "boxed" and NOTES):  # rámeček se nevykresluje
                 a, i = group(s, i)
                 out += tex(a)
+            elif name == "overline" and NOTES:
+                a, i = group(s, i)
+                out += "".join(ch + "\u0305" for ch in tex(a))
+            elif name == "underbrace" and NOTES:  # svorka se nekreslí: (výraz)_(popisek)
+                a, i = group(s, i)
+                out += f"({tex(a)})"
             elif name == "underline" and NOTES:
                 a, i = group(s, i)
                 out += U1 + tex(a) + U2
@@ -98,6 +106,8 @@ def tex(s):
         elif c in "_^" and i + 1 < len(s) and s[i + 1] == "{":
             a, i2 = group(s, i + 1)
             a = tex(a)
+            if NOTES:  # fmt neumí index v indexu: P'_(k_(1), …, k_(n)) -> P'_(k₁, …, kₙ)
+                a = re.sub(r"_\(([0-9ikn])\)", lambda m: "₀₁₂₃₄₅₆₇₈₉ᵢₖₙ"["0123456789ikn".index(m.group(1))], a)
             if a.startswith("(") and a.endswith(")") and "(" not in a[1:-1]:
                 a = a[1:-1]  # fmt neumí vnořené závorky v indexu: P'_(k_1,…,k_n)
             out += f"{c}({a})"
