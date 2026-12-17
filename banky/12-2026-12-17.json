@@ -1,0 +1,276 @@
+{
+ "title": "LL(k) gramatiky a analýza zdola nahoru",
+ "lecture": 12,
+ "date": "2026-12-17",
+ "questions": [
+  {
+   "type": "choice",
+   "text": "Co udává číslo k v názvu LL(k) gramatiky?",
+   "options": {
+    "A": "Kolik pravidel smí mít každý neterminál na levé straně.",
+    "B": "Kolik neterminálů smí být najednou na zásobníku.",
+    "C": "Kolik symbolů smí mít nejdelší pravá strana pravidla.",
+    "D": "Kolik dalších symbolů slova se při analýze bere v úvahu."
+   },
+   "correct": [
+    "D"
+   ],
+   "explanation": "Zobecnění LL(1), kde stačil jeden symbol. Přednáška 17. 12.",
+   "number": 1,
+   "id": "12-1"
+  },
+  {
+   "type": "choice",
+   "text": "Co musí splňovat silná LL(k) gramatika?",
+   "options": {
+    "A": "Podobná kritéria jako LL(1), ale pro k symbolů.",
+    "B": "Každé pravidlo musí začínat právě k terminály.",
+    "C": "Každý neterminál musí mít nejvýše k pravidel.",
+    "D": "Stejná kritéria jako LL(1), ale jen pro k pravidel."
+   },
+   "correct": [
+    "A"
+   ],
+   "explanation": "Místo jednoho dalšího symbolu se rozhoduje podle k symbolů. Přednáška 17. 12.",
+   "number": 2,
+   "id": "12-2"
+  },
+  {
+   "type": "choice",
+   "text": "Podle čeho se u silné LL(k) gramatiky vybírá pravidlo?",
+   "options": {
+    "A": "Jen podle počtu symbolů, které zbývají přečíst.",
+    "B": "Jen podle neterminálu a dalších k symbolů slova.",
+    "C": "Podle neterminálu a celého obsahu zásobníku.",
+    "D": "Podle neterminálu a celé už přečtené části slova."
+   },
+   "correct": [
+    "B"
+   ],
+   "explanation": "Přednáška 17. 12. Doplněno: GRAJA (Habiballa), čl. 9.4, s. 139.",
+   "number": 3,
+   "id": "12-3"
+  },
+  {
+   "type": "choice",
+   "text": "Čím se slabá LL(k) gramatika liší od silné?",
+   "options": {
+    "A": "K analýze jí stačí méně informací než silné gramatice.",
+    "B": "K analýze potřebuje víc informací než jen dalších k symbolů.",
+    "C": "Analyzuje se vždycky zdola nahoru, silná shora dolů.",
+    "D": "Slovo se v ní čte zprava doleva, v silné zleva doprava."
+   },
+   "correct": [
+    "B"
+   ],
+   "explanation": "Přednáška 17. 12. Proto „slabá“: samotný pohled o k symbolů dopředu nestačí.",
+   "number": 4,
+   "id": "12-4"
+  },
+  {
+   "type": "choice",
+   "text": "Kterou informaci navíc potřebuje analýza slabé LL(k) gramatiky?",
+   "options": {
+    "A": "Symboly slova, které leží až za dalšími k symboly.",
+    "B": "Celkovou délku slova a počet jeho terminálů.",
+    "C": "Počet pravidel, která se při analýze ještě použijí.",
+    "D": "Dosavadní průběh analýzy, tedy co je na zásobníku."
+   },
+   "correct": [
+    "D"
+   ],
+   "explanation": "Přednáška 17. 12. říká „víc informací“. Doplněno: GRAJA (Habiballa), čl. 9.6, s. 143.",
+   "number": 5,
+   "id": "12-5"
+  },
+  {
+   "type": "choice",
+   "text": "Jaký je vztah silných LL(k) a LL(k) gramatik pro k ≥ 2?",
+   "options": {
+    "A": "Každá LL(k) je i silná, obráceně to platit nemusí.",
+    "B": "Žádná gramatika nemůže být obojí zároveň.",
+    "C": "Každá silná je i LL(k), obráceně to platit nemusí.",
+    "D": "Jsou to dvě jména pro tutéž třídu gramatik."
+   },
+   "correct": [
+    "C"
+   ],
+   "explanation": "Doplněno (není z přednášky): Chytil, Poznámka 5.6.3, s. 253. Pro k = 1 oba pojmy splývají (Věta 5.6.6, s. 254).",
+   "number": 6,
+   "id": "12-6"
+  },
+  {
+   "type": "choice",
+   "text": "Jaká je analýza zdola nahoru ve srovnání s analýzou shora dolů?",
+   "options": {
+    "A": "Složitější.",
+    "B": "Jednodušší.",
+    "C": "Stejná, jen čte slovo pozpátku.",
+    "D": "Nepoužívá zásobník."
+   },
+   "correct": [
+    "A"
+   ],
+   "explanation": "Přednáška 17. 12. Používá se ve větší míře hlavně pro automatické generování analyzátorů (doplněno: GRAJA, s. 148).",
+   "number": 7,
+   "id": "12-7"
+  },
+  {
+   "type": "choice",
+   "text": "Na čem je založený model analýzy zdola nahoru?",
+   "options": {
+    "A": "Na rozkladové tabulce a výběru pravidla podle prvního symbolu.",
+    "B": "Na hledání větné formy, která má nejméně neterminálů.",
+    "C": "Na postupných expanzích neterminálů a porovnávání se vstupem.",
+    "D": "Na postupných redukcích řetězců a přesunech symbolů do zásobníku."
+   },
+   "correct": [
+    "D"
+   ],
+   "explanation": "Expanze a porovnání patří k analýze shora dolů. Přednáška 17. 12.",
+   "number": 8,
+   "id": "12-8"
+  },
+  {
+   "type": "choice",
+   "text": "Co je redukce?",
+   "options": {
+    "A": "Neterminál na zásobníku se nahradí řetězcem z pravé strany pravidla.",
+    "B": "Pravidla gramatiky, která se nepoužijí, se z ní odstraní.",
+    "C": "Symbol na vrcholu zásobníku se smaže, když se shoduje se vstupem.",
+    "D": "Řetězec na zásobníku se nahradí neterminálem z levé strany pravidla."
+   },
+   "correct": [
+    "D"
+   ],
+   "explanation": "Je to opak expanze: B → aCc použité pozpátku udělá z aCc neterminál B. Přednáška 17. 12.",
+   "number": 9,
+   "id": "12-9"
+  },
+  {
+   "type": "choice",
+   "text": "Které tři typy kroků má analýza zdola nahoru?",
+   "options": {
+    "A": "Přesun, redukce, přijetí.",
+    "B": "Porovnání, redukce, návrat.",
+    "C": "Expanze, redukce, přijetí.",
+    "D": "Přesun, expanze, porovnání."
+   },
+   "correct": [
+    "A"
+   ],
+   "explanation": "Expanze a porovnání jsou kroky analýzy shora dolů. Přednáška 17. 12.",
+   "number": 10,
+   "id": "12-10"
+  },
+  {
+   "type": "choice",
+   "text": "Co se stane při přesunu?",
+   "options": {
+    "A": "Symbol z vrcholu zásobníku se vrátí na vstup.",
+    "B": "Neterminál se na zásobníku posune o místo níž.",
+    "C": "Symbol vstupního slova se uloží na zásobník.",
+    "D": "Pravá strana pravidla se zapíše na vstup."
+   },
+   "correct": [
+    "C"
+   ],
+   "explanation": "Přednáška 17. 12.",
+   "number": 11,
+   "id": "12-11"
+  },
+  {
+   "type": "choice",
+   "text": "Kdy analýza zdola nahoru slovo přijme?",
+   "options": {
+    "A": "Je přečtené celé slovo a zásobník je prázdný.",
+    "B": "Je přečtené celé slovo a na zásobníku je jen S.",
+    "C": "Na zásobníku je jen S, i když část slova zbývá.",
+    "D": "Na zásobníku je celé vstupní slovo bez změny."
+   },
+   "correct": [
+    "B"
+   ],
+   "explanation": "Prázdným zásobníkem se přijímá při analýze shora dolů. Přednáška 17. 12.",
+   "number": 12,
+   "id": "12-12"
+  },
+  {
+   "type": "choice",
+   "text": "Proč se pro analýzu zdola nahoru musí rozšířit definice zásobníkového automatu?",
+   "options": {
+    "A": "V jednom kroku musí přečíst celé vstupní slovo a uložit si ho.",
+    "B": "V jednom kroku musí přepsat celý řetězec na zásobníku na jeden symbol.",
+    "C": "Musí mít nekonečně mnoho stavů, pro každé slovo jiný.",
+    "D": "Musí mít dva zásobníky, jeden na terminály a druhý na neterminály."
+   },
+   "correct": [
+    "B"
+   ],
+   "explanation": "Přednáška 17. 12. Běžný zásobníkový automat nahrazuje jen jeden symbol na vrcholu (doplněno: GRAJA, s. 149).",
+   "number": 13,
+   "id": "12-13"
+  },
+  {
+   "type": "input",
+   "text": "Gramatika: Π = {S, B, C}, Σ = {a, b, c}, pravidla (1) S → aBb, (2) B → aCc, (3) C → b. Na zásobníku (vrchol vpravo) je aaCc. Jak bude vypadat po redukci podle pravidla (2)?",
+   "hint": "zásobník zleva doprava",
+   "answer": "aB",
+   "solution": "Na vrcholu je pravá strana aCc, nahradí se neterminálem B. Spodní a zůstane. Doplněný příklad, ověřeno skriptem.",
+   "number": 14,
+   "id": "12-14"
+  },
+  {
+   "type": "input",
+   "reveal": true,
+   "text": "Gramatika: Π = {S, B, C}, Σ = {a, b, c}, pravidla (1) S → aBb, (2) B → aCc, (3) C → b. Analyzuj slovo aabcb zdola nahoru: piš zásobník, zbytek vstupu a krok (přesun nebo redukce).",
+   "solution": "Vrchol zásobníku je vpravo.\n0. zásobník prázdný, zbývá aabcb\n1. zásobník a, zbývá abcb: přesun a\n2. zásobník aa, zbývá bcb: přesun a\n3. zásobník aab, zbývá cb: přesun b\n4. zásobník aaC, zbývá cb: redukce (3) C → b\n5. zásobník aaCc, zbývá b: přesun c\n6. zásobník aB, zbývá b: redukce (2) B → aCc\n7. zásobník aBb, zbývá e: přesun b\n8. zásobník S, zbývá e: redukce (1) S → aBb\nSlovo je přečtené a na zásobníku je jen S, takže přijetí. Doplněný příklad, ověřeno skriptem.",
+   "number": 15,
+   "id": "12-15"
+  },
+  {
+   "type": "input",
+   "text": "Gramatika: Π = {S, A, B, C}, Σ = {a, b, c}, pravidla (1) S → aSBb, (2) S → bS, (3) S → c, (4) A → aCb, (5) A → bA, (6) A → cAB, (7) B → a, (8) B → bAa, (9) C → aCb, (10) C → b. Které číslo pravidla je v rozkladové tabulce v políčku M(B, b)?",
+   "hint": "číslo",
+   "answer": "8",
+   "solution": "B → bAa začíná symbolem b. Přednáška 17. 12.",
+   "number": 16,
+   "id": "12-16"
+  },
+  {
+   "type": "input",
+   "text": "Gramatika: Π = {S, A, B, C}, Σ = {a, b, c}, pravidla (1) S → aSBb, (2) S → bS, (3) S → c, (4) A → aCb, (5) A → bA, (6) A → cAB, (7) B → a, (8) B → bAa, (9) C → aCb, (10) C → b. Kolik políček rozkladové tabulky (řádky S, A, B, C, sloupce a, b, c) zůstane prázdných?",
+   "hint": "číslo",
+   "answer": "2",
+   "solution": "Prázdná jsou M(B, c) a M(C, c): žádné pravidlo pro B ani C nezačíná symbolem c. Ověřeno skriptem.",
+   "number": 17,
+   "id": "12-17"
+  },
+  {
+   "type": "input",
+   "text": "Gramatika: Π = {S, A, B, C}, Σ = {a, b, c}, pravidla (1) S → aSBb, (2) S → bS, (3) S → c, (4) A → aCb, (5) A → bA, (6) A → cAB, (7) B → a, (8) B → bAa, (9) C → aCb, (10) C → b. Která pravidla se postupně použijí při analýze slova abcbabbab?",
+   "hint": "čísla oddělená čárkou",
+   "answer": "1, 2, 3, 8, 4, 10",
+   "solution": "S ⇒ aSBb ⇒ abSBb ⇒ abcBb ⇒ abcbAab ⇒ abcbaCbab ⇒ abcbabbab. Ověřeno simulací. Přednáška 17. 12.",
+   "number": 18,
+   "id": "12-18"
+  },
+  {
+   "type": "input",
+   "text": "Gramatika: Π = {S, A, B, C}, Σ = {a, b, c}, pravidla (1) S → aSBb, (2) S → bS, (3) S → c, (4) A → aCb, (5) A → bA, (6) A → cAB, (7) B → a, (8) B → bAa, (9) C → aCb, (10) C → b. Která pravidla se postupně použijí při analýze slova bacab?",
+   "hint": "čísla oddělená čárkou",
+   "answer": "2, 1, 3, 7",
+   "solution": "S ⇒ bS ⇒ baSBb ⇒ bacBb ⇒ bacab. Doplněný příklad, ověřeno simulací.",
+   "number": 19,
+   "id": "12-19"
+  },
+  {
+   "type": "input",
+   "reveal": true,
+   "text": "Gramatika: Π = {S, A, B, C}, Σ = {a, b, c}, pravidla (1) S → aSBb, (2) S → bS, (3) S → c, (4) A → aCb, (5) A → bA, (6) A → cAB, (7) B → a, (8) B → bAa, (9) C → aCb, (10) C → b. Sestroj rozkladovou tabulku, vygeneruj slovo abcbabbab a proveď podle tabulky jeho analýzu.",
+   "solution": "Tabulka (řádek = levá strana, sloupec = první symbol pravé strany):\nM(S, a) = aSBb, 1\nM(S, b) = bS, 2\nM(S, c) = c, 3\nM(A, a) = aCb, 4\nM(A, b) = bA, 5\nM(A, c) = cAB, 6\nM(B, a) = a, 7\nM(B, b) = bAa, 8\nM(B, c) = prázdné (chyba)\nM(C, a) = aCb, 9\nM(C, b) = b, 10\nM(C, c) = prázdné (chyba)\nV žádném políčku nejsou dvě pravidla, gramatika je SLL(1).\nVygenerování: S ⇒ aSBb ⇒ abSBb ⇒ abcBb ⇒ abcbAab ⇒ abcbaCbab ⇒ abcbabbab\nAnalýza (zbytek slova; zásobník; pravidla):\n0. (abcbabbab; S; e)\n1. (abcbabbab; aSBb; 1)\n2. (bcbabbab; SBb; 1)\n3. (bcbabbab; bSBb; 1, 2)\n4. (cbabbab; SBb; 1, 2)\n5. (cbabbab; cBb; 1, 2, 3)\n6. (babbab; Bb; 1, 2, 3)\n7. (babbab; bAab; 1, 2, 3, 8)\n8. (abbab; Aab; 1, 2, 3, 8)\n9. (abbab; aCbab; 1, 2, 3, 8, 4)\n10. (bbab; Cbab; 1, 2, 3, 8, 4)\n11. (bbab; bbab; 1, 2, 3, 8, 4, 10)\n12. (bab; bab; 1, 2, 3, 8, 4, 10)\n13. (ab; ab; 1, 2, 3, 8, 4, 10)\n14. (b; b; 1, 2, 3, 8, 4, 10)\n15. (e; e; 1, 2, 3, 8, 4, 10)\nPřijato. Zadání: Přednáška 17. 12. Řešení doplněno (Claude) a ověřeno simulací.",
+   "number": 20,
+   "id": "12-20"
+  }
+ ]
+}

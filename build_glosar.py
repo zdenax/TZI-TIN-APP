@@ -29,7 +29,7 @@ SYM = {
     # příkazy z výpisků (build_vypisky.py); v glosáři se nevyskytly, jeho výstup nemění
     "iff": "⇔", "implies": "⇒", "leftrightarrow": "↔", "mid": "∣", "varepsilon": "ε", "epsilon": "ε",
     "Pi": "Π", "square": "□", "!": "", "supseteq": "⊇", "alpha": "α", "beta": "β", "gamma": "γ", "ne": "≠",
-    "Gamma": "Γ", "eta": "η", "nu": "ν", "vdash": "⊢", "exists": "∃", "forall": "∀", "Lambda": "Λ", "pm": "±",
+    "Gamma": "Γ", "eta": "η", "nu": "ν", "sigma": "σ", "vartheta": "ϑ", "vdash": "⊢", "exists": "∃", "forall": "∀", "Lambda": "Λ", "pm": "±",
     "langle": "⟨", "rangle": "⟩",
     "big": "", "&": "&", "bigl": "", "bigr": "", "Leftarrow": "⇐", "Longleftrightarrow": "⇔", "Longrightarrow": "⇒", "div": "÷",
     "blacksquare": "■", "bigcup": "⋃", "subsetneq": "⊊", "approx": "≈", "lvert": "∣", "rvert": "∣",

@@ -1741,6 +1741,152 @@
      "body": "> [!warning] 🤖 Doplněno z Claude (ČSN ISO 690:2022, číselná metoda)\n> 1. VAIS, Václav. *Teoretická informatika: 1. část. Konečné automaty a regulární jazyky.* Online. 2017. 93 s. Soubor Vais - KA a RG.pdf (Materialy/automaty). Přečteno s. 6, 14, 40–43, 57 (text z PDF, symboly vzorců poškozené, ověřeno podle popisu a podle rukopisu).\n> 2. JELÍNEK, Vít. *[Přednáška ma01.pdf].* Online. MFF UK, 2019∕2020. https://iuuk.mff.cuni.cz/~jelinek/1920/ma01.pdf. Jen úryvek z hledání, autor odvozen z adresy.\n> 3. PRÁŽAK, Pavel. *[Skripta, kap. X].* Online. MFF UK. https://www.karlin.mff.cuni.cz/~prazak/uceni/051/Prednaska/kapX.pdf. Jen úryvek z hledání, autor odvozen z adresy.\n> 4. CHYTIL, Michal. *Automaty a gramatiky.* 1. vyd. Praha: SNTL, 1984. 331 s. Katalog: https://is.muni.cz/publication/26975. Sken knihy Chytil - Automaty a gramatiky.pdf (Materialy/automaty, bez textové vrstvy, přečteno vizuálně) s. 15–23, tj. kap. 1.1 a 1.2. Strany PDF = strany knihy − 3 (např. s. 15 knihy je s. 12 PDF).\n> 5. BARILLA, Jiří. *Teorie automatů a formálních jazyků (KI/AFJ).* Online. Studijní opora, Univerzita J. E. Purkyně v Ústí nad Labem, 2020. 44 s. Dostupné z: https://ki.ujep.cz/opory/Informatika/NMgr_Ucitelstvi_informatiky_pro_stredni_skoly/Teorie_automatu_a_formalnich_jazyku.pdf. Soubor Barilla - Teorie automatu a formalnich jazyku.pdf (Materialy/automaty), stažen 2026-11-05; přečtena kap. 1 (s. 5–7). Je to jen osnova s otázkami a úkoly, vlastní definice odkazuje na Chytila [4] (s. 15–23).\n>\n> Ověřeno výpočtem = python 3 (simulace obou automatů, slova 1011010, 1011, 01001, 010, 010010, stromy, výčty Σ^(+) a Σ^(∗), shoda zápisu s ∃ a δ^(∗)). Při přepisu stylu 16. 11. 2026 navíc ověřeno: popis L(A) obou automatů do délky 12, rekurzivní δ^(∗) proti přímé simulaci (délka ≤ 9), slova 0110, 1100, 0011, slova délky 2 a úlohy 3–4."
     }
    ]
+  },
+  "12t-teorie-vycislitelnosti": {
+   "title": "Přednáška 17. 12. 2026 (2. část): Teorie vyčíslitelnosti",
+   "date": "17. 12. 2026",
+   "source": "Skola/Aktualni/TZI1/Prednasky/2026-12-17-teorie-vycislitelnosti.md",
+   "sections": [
+    {
+     "level": 0,
+     "heading": "Přednáška 17. 12. 2026 (2. část): Teorie vyčíslitelnosti",
+     "id": "uvod",
+     "body": "> [!info] Deklarace využití AI\n> Výpisky z mých ručních poznámek (Excalidraw a zprávy během přednášky) sestavil **Claude Opus 5.5** (Anthropic, https://claude.ai, 2026) dne 17. 12. 2026 během přednášky.\n>\n> Značení: doplnění, které není z přednášky, je označené **🤖** a má zdroj v poznámce pod čarou.\n>\n> Uvedeno v souladu se Směrnicí rektora UJEP č. 7∕2026 (pro výpisky povinné není, uvádím dobrovolně).\n\n> [!info] Odkud přednáška je\n> Vyučující na konci řekl, že dnešní teorie vyčíslitelnosti je jeho vlastní výtvor, inspirovaný knížkou a připravený ve spolupráci s GPT. 🤖 Znění definic z přednášky proto nemusí být v žádné knížce doslova. Text bez 🤖 je podle přednášky, 🤖 je ověření nebo doplnění ze zdrojů.\n\n> [!important] Definice, které bude chtít\n> 1. Co zkoumá teorie vyčíslitelnosti.\n> 2. Co je to algoritmus."
+    },
+    {
+     "level": 2,
+     "heading": "1. Co zkoumá teorie vyčíslitelnosti",
+     "id": "1-co-zkouma-teorie-vycislitelnosti",
+     "body": "Nejde o rychlost výpočtu, ale o to, 🤖 **jestli se problém dá algoritmem vůbec vyřešit** (algoritmická řešitelnost problémů).[1]\n\n- **Vyčíslitelnost:** existuje algoritmus, bez ohledu na to, kolik času nebo paměti potřebujeme.\n- **Složitost:** kolik času nebo paměti potřebujeme."
+    },
+    {
+     "level": 2,
+     "heading": "2. Algoritmus",
+     "id": "2-algoritmus",
+     "body": "**Algoritmus** je konečně popsaný, jednoznačný a efektivně proveditelný postup.[2]"
+    },
+    {
+     "level": 2,
+     "heading": "3. Rozhodovací problém a instance",
+     "id": "3-rozhodovaci-problem-a-instance",
+     "body": "**Rozhodovací problém** má pro každý přípustný vstup správnou odpověď **ano / ne**.\n\n**Instance** je jedno konkrétní zadání problému.\n\n**Příklad:** problém „Je dané číslo sudé?“ Když ho řešíme pro konkrétní číslo, je to instance:\n\n| instance | odpověď |\n|---|---|\n| 12 | ano |\n| 17 | ne |\n\n🤖 Pozor na rozdíl: „Kolik je 7 + 5?“ rozhodovací problém není, odpovědí je číslo. „Je 12 sudé?“ už ano.[3]"
+    },
+    {
+     "level": 2,
+     "heading": "4. Churchova–Turingova teze",
+     "id": "4-churchova-turingova-teze",
+     "body": "**Zjednodušeně:** každý algoritmus lze realizovat pomocí Turingova stroje.\n\n**Každou efektivně vyčíslitelnou funkci lze vypočítat Turingovým strojem.**\n\nTeze = hypotéza. 🤖 Není to matematická věta: mluví o algoritmech, které nejsou přesně matematicky definované. Proto se nedá dokázat, jen ověřovat její věrohodnost.[4]\n\n🤖 Chytil ji formuluje oběma směry: „Každý Turingův stroj reprezentuje nějaký algoritmus a obráceně, každý algoritmicky řešitelný problém lze řešit vhodným Turingovým strojem.“[4]"
+    },
+    {
+     "level": 2,
+     "heading": "5. Turingův stroj: páska, hlava, řídicí jednotka",
+     "id": "5-turinguv-stroj-paska-hlava-ridici-jednotka",
+     "body": "- **Páska:** neomezená paměť, 🤖 rozdělená na políčka.[5]\n- **Hlava:** 🤖 čte a zapisuje jedno políčko, posouvá se o jedno vlevo nebo vpravo.[5]\n- **Řídicí jednotka:** 🤖 je v jednom z konečně mnoha stavů a podle stavu a přečteného symbolu určí další krok.[5]\n\nPřesná definice je ve výpiscích z 26. 11.: 2026-11-26-turinguv-stroj."
+    },
+    {
+     "level": 2,
+     "heading": "6. Rozhodnutelnost",
+     "id": "6-rozhodnutelnost",
+     "body": "**Rozhodnutelný problém:** existuje algoritmus, který pro **každý** přípustný vstup skončí a vrátí správnou odpověď ano / ne. Vždycky tedy zjistíme, jestli ano, nebo ne.\n\n**Částečně rozhodnutelný problém:** 🤖 **existuje**[6] algoritmus, který skončí s odpovědí ano právě pro kladné instance. Pro záporné instance běží nekonečně.\n\n**Nerozhodnutelný problém:** neexistuje algoritmus, který by pro 🤖 všechny přípustné vstupy skončil se správnou odpovědí ano / ne.\n\n| problém | kladná instance (správně je ano) | záporná instance (správně je ne) |\n|---|---|---|\n| rozhodnutelný | skončí: ano | skončí: ne |\n| částečně rozhodnutelný | skončí: ano | běží nekonečně |\n\n🤖 Částečně rozhodnutelný a nerozhodnutelný se nevylučují: když pro problém existuje jen algoritmus, který spolehlivě odpoví ano, ale ne už ne, je problém nerozhodnutelný a zároveň částečně rozhodnutelný.[6]"
+    },
+    {
+     "level": 2,
+     "heading": "7. Rekurzivní a rekurzivně spočetný jazyk",
+     "id": "7-rekurzivni-a-rekurzivne-spocetny-jazyk",
+     "body": "Připomenutí: jazyk je L ⊆ Σ^(∗), jeho **doplněk** je Σ^(∗) - L (všechna slova nad abecedou, která v L nejsou).\n\nCo udělá Turingův stroj se slovem w:\n\n| jazyk | w ∈ L | w ∉ L |\n|---|---|---|\n| **rekurzivní** | přijme a skončí | zamítne a skončí |\n| **rekurzivně spočetný** | přijme a skončí | nepřijme a 🤖 nemusí skončit[8] |\n\n🤖 Je to totéž co v části 6, jen řečené pro jazyky: rekurzivní jazyk = **rozhodnutelný** Turingovým strojem, rekurzivně spočetný jazyk = **rozpoznatelný** Turingovým strojem.[7]\n\n> [!tip] Spočetnost (připomenutí z 15. 10.)\n> Množina je **spočetná**, když existuje vzájemně jednoznačné zobrazení mezi ní a množinou přirozených čísel, tedy když jdou její prvky očíslovat: a_(1), a_(2), a_(3), … (2026-10-15)\n>\n> 🤖 Pozor, **rekurzivně spočetný** je silnější vlastnost než spočetný: nestačí, že slova jdou očíslovat, musí existovat Turingův stroj, který jazyk rozpozná. Existují i jazyky, které rekurzivně spočetné nejsou.[9]"
+    },
+    {
+     "level": 2,
+     "heading": "8. Postova věta",
+     "id": "8-postova-veta",
+     "body": "**Jazyk L je rekurzivní právě tehdy, když L i jeho doplněk Σ^(∗) - L jsou rekurzivně spočetné.**[7]"
+    },
+    {
+     "level": 2,
+     "heading": "9. Problém zastavení Turingova stroje",
+     "id": "9-problem-zastaveni-turingova-stroje",
+     "body": "**Otázka:** zastaví se daný Turingův stroj při výpočtu nad daným vstupním slovem w?\n\n**Odpověď:** neexistuje algoritmus, který by pro **libovolný** Turingův stroj a **libovolné** vstupní slovo w rozhodl, zda se stroj zastaví. Problém zastavení je tedy 🤖 **nerozhodnutelný**.[10]\n\nDůkaz se na přednášce nedělal, šlo jen o to pochopit, co vyčíslitelnost je."
+    },
+    {
+     "level": 2,
+     "heading": "10. Redukce problému",
+     "id": "10-redukce-problemu",
+     "body": "**Redukce** je algoritmický převod jednoho problému na jiný tak, aby se **nezměnila odpověď** ano / ne. 🤖 Z každé instance problému P vyrobím instanci problému Q se stejnou odpovědí.\n\nZápis pro problémy P, Q:\n\n@@ P ≤ Q\n\nZ hlediska vyčíslitelnosti **není problém P těžší než problém Q**. 🤖 Když tedy umím řešit Q, umím řešit i P: instanci P převedu na instanci Q, vyřeším Q a odpověď opíšu.\n\nKdyž P ≤ Q, platí:\n\n1. Q je rozhodnutelný ⇒ P je rozhodnutelný.\n2. P je nerozhodnutelný ⇒ Q je nerozhodnutelný.\n\n🤖 Obráceně to neplatí: z toho, že je rozhodnutelný P, o Q nic nevím.\n\nTento postup se používá při dokazování nerozhodnutelnosti dalších problémů. 🤖 Vezmu problém, o kterém už vím, že je nerozhodnutelný (třeba problém zastavení), a převedu ho na ten nový. Podle bodu 2 je pak nerozhodnutelný i nový.[10]\n\n**Příklad**, n ∈ ℕ:\n\n- **Problém P:** je n sudé?\n- **Problém Q:** je n dělitelné 🤖 dvěma beze zbytku?\n\n| n | n : 2 | zbytek | Q: dělitelné dvěma? | P: sudé? |\n|---|---|---|---|---|\n| 8 | 4 | 0 | ano | ano |\n| 7 | 3 | 🤖 1[11] | ne | ne |\n\nOdpovědi na P a Q jsou vždycky stejné, takže místo P můžu řešit Q.\n\n**Shrnutí:** redukce umožňuje využít znalost o jednom problému k řešení nebo k posouzení rozhodnutelnosti jiného problému."
+    },
+    {
+     "level": 2,
+     "heading": "11. Postův korespondenční problém (PKP)",
+     "id": "11-postuv-korespondencni-problem-pkp",
+     "body": "Máme dvě **stejně dlouhé posloupnosti** 🤖 neprázdných slov nad abecedou Σ:[12]\n\n@@ U = (u_(1), …, u_(n))    V = (v_(1), …, v_(n))\n\nHledáme **neprázdnou posloupnost indexů** i_(1), …, i_(k) ∈ {1, …, n} takovou, že zřetězená slova jsou stejná, tedy že platí:[13]\n\n@@ u_(i₁) u_(i₂) … u_(iₖ) = v_(i₁) v_(i₂) … v_(iₖ)\n\n🤖 Na obou stranách jsou **stejné indexy ve stejném pořadí**, jen vlevo beru slova z U a vpravo z V. Indexy se můžou opakovat.\n\n> [!tip] Zřetězení (připomenutí z 5. 11.)\n> Zřetězení uv je slovo u a hned za ním slovo v. Např. ab · b = abb. Na pořadí záleží. (2026-11-05)\n\n**Příklad 1:**\n\n| i | u_(i) | v_(i) |\n|---|---|---|\n| 1 | ab | a |\n| 2 | b | bb |\n\nŘešení je posloupnost indexů (1, 2):\n\n@@ u_(1) u_(2) = ab · b = abb    v_(1) v_(2) = a · bb = abb\n\n**Příklad 2:**\n\n| i | u_(i) | v_(i) |\n|---|---|---|\n| 1 | a | ab |\n| 2 | bc | c |\n| 3 | ab | a |\n| 4 | c | bc |\n\n**Řešení (1, 2, 3, 4):**\n\n| | 1 | 2 | 3 | 4 | dohromady |\n|---|---|---|---|---|---|\n| samá u | a | bc | ab | c | abcabc |\n| samá v | ab | c | a | bc | abcabc |\n\n**Řešení (3, 4, 1, 2, 3, 4):** 🤖 dopočítané, v poznámkách je jen začátek ab\n\n| | 3 | 4 | 1 | 2 | 3 | 4 | dohromady |\n|---|---|---|---|---|---|---|---|\n| samá u | ab | c | a | bc | ab | c | abcabcabc |\n| samá v | a | bc | ab | c | a | bc | abcabcabc |\n\n> [!tip] 🤖 Jak se rozhodnu, jestli vzít u_(i), nebo v_(i)?\n> Nerozhoduju se, **beru vždycky obě**. Vybírám jen čísla řádků. Pak stejná čísla projdu dvakrát: poprvé opisuju jen sloupec u, podruhé jen sloupec v. Když vyjde totéž slovo, je to řešení.\n\n🤖 Řešením je už i (1, 2) a (3, 4), pokaždé vyjde abc. Delší řešení jsou z nich jen poskládaná za sebe, proto jich je nekonečně mnoho.\n\n> [!warning] 🤖 Návod: jak tabulku číst a jak s ní pracovat (Claude · vlastní příklad, ověřený skriptem)\n>\n> **Jak ji číst**\n> - Řádek = jedna dvojice slov. Číslo řádku i je ten index.\n> - Když vyberu řádek, musím použít **obě** slova: u_(i) přilepím na konec horního slova, v_(i) na konec dolního.\n> - Řádky můžu brát v libovolném pořadí, opakovat je i vynechat.\n> - **Cíl:** horní a dolní slovo jsou úplně stejná. Řešení je seznam použitých čísel řádků.\n>\n> **Postup**\n> 1. **Začátek:** najdu řádek, kde je jedno slovo začátkem druhého. Jiným řádkem začít nejde.\n> 2. **Přesah:** podívám se, co má delší slovo navíc.\n> 3. **Další řádek:** vyberu takový, aby kratší slovo pokračovalo přesně podle přesahu.\n> 4. Opakuju 2 a 3. Když je přesah **prázdný**, mám řešení.\n>\n> **Příklad**\n>\n> | i | u_(i) | v_(i) |\n> |---|---|---|\n> | 1 | a | aab |\n> | 2 | baa | a |\n>\n> | krok | beru řádek | horní slovo (u) | dolní slovo (v) | přesah dole | proč tenhle řádek |\n> |---|---|---|---|---|---|\n> | 1 | 1 | a | aab | ab | a je začátek aab; řádek 2 nejde, baa a a se liší hned v prvním symbolu |\n> | 2 | 1 | aa | aabaab | baab | nahoře musím pokračovat ab…, to umí jen u_(1) = a |\n> | 3 | 2 | aabaa | aabaaba | ba | nahoře musím pokračovat baab, to umí jen u_(2) = baa |\n> | 4 | 2 | aabaabaa | aabaabaa | prázdný | nahoře musím pokračovat ba, to umí jen u_(2) = baa |\n>\n> **Řešení:** (1, 1, 2, 2). Zkouška:\n>\n> @@ a · a · baa · baa = aabaabaa = aab · aab · a · a\n>\n> **Kdy hned vidím, že řešení není**\n> - Nejde začít žádným řádkem, např. (ab, ba) a (b, a): první symboly se vždycky liší.\n> - Ve všech řádcích je delší slovo na stejné straně, např. (ab, a) a (ba, b): horní slovo bude vždycky delší než dolní.\n>\n> Jinak se může stát, že přesah pořád zůstává a já nevím, jestli řešení není, nebo jsem ho jen ještě nenašel. S tím souvisí, že je PKP nerozhodnutelný: na některých tabulkách si poradím, ale obecný postup pro všechny neexistuje.\n\n🤖 PKP je **nerozhodnutelný**: neexistuje algoritmus, který by pro každý PKP rozhodl, zda má řešení.[14]"
+    },
+    {
+     "level": 2,
+     "heading": "12. Průnik bezkontextových jazyků",
+     "id": "12-prunik-bezkontextovych-jazyku",
+     "body": "Pro libovolné dvě bezkontextové gramatiky 𝒢_(1), 𝒢_(2) **nelze rozhodnout, zda mají jejich jazyky neprázdný průnik**, 🤖 tedy zda existuje aspoň jedno slovo, které vygenerují obě:[15]\n\n@@ L(𝒢_(1)) ∩ L(𝒢_(2)) ≠ ∅\n\n🤖 Je to použití redukce z části 10: převede se na to PKP. Z tabulky PKP se sestrojí dvě gramatiky, jedna skládá slova u, druhá slova v. Společné slovo mají právě tehdy, když má PKP řešení. PKP je nerozhodnutelný, takže i tohle.[15]"
+    },
+    {
+     "level": 2,
+     "heading": "13. Rekurzivní funkce",
+     "id": "13-rekurzivni-funkce",
+     "body": "V teorii vyčíslitelnosti pracujeme s **přirozenými čísly včetně nuly** (ℕ_(0)).\n\n| funkce | co znamená |\n|---|---|\n| **totální** | je definovaná pro **každý** vstup ze zadané vstupní množiny |\n| **parciální** | pro některé vstupy může být **nedefinovaná** |\n\n**Rekurzivní funkce** je funkce na přirozených číslech, jejíž správnou hodnotu lze pro **každý vstup** vypočítat algoritmem v **konečném počtu kroků**. Je to totální vyčíslitelná funkce.\n\n**Parciálně rekurzivní funkce** je funkce, pro kterou existuje algoritmus, který vrací správnou hodnotu pro každý vstup z jejího **definičního oboru** a pro ostatní vstupy **běží nekonečně**.\n\n🤖 Je to stejný rozdíl jako v části 6: rekurzivní funkce skončí vždycky (jako rozhodnutelný problém), parciálně rekurzivní nemusí (jako částečně rozhodnutelný).\n\n**Příklady:**\n\n- f(x) = 2x + 1: 🤖 totální, umím ji spočítat pro každé x, takže je rekurzivní.\n- f(n) = n - 1 pro n > 0, pro n = 0 🤖 nedefinovaná (-1 není v ℕ_(0)). Je tedy parciální."
+    },
+    {
+     "level": 2,
+     "heading": "14. Kompozice (skládání) funkcí",
+     "id": "14-kompozice-skladani-funkci",
+     "body": "**Výsledek jedné funkce použijeme jako vstup druhé.** Znak σ je malé řecké písmeno **sigma**. Tady je to název funkce, která přičte jedničku (🤖 následník[16]):\n\n@@ σ(x) = x + 1\n\n**Příklad z tabule:** funkce f je zadaná takto:\n\n@@ f(0) = 0    f(n + 1) = σ(f(n)) = f(n) + 1 = n + 1\n\nVýpočet: každá hodnota se spočítá z té předchozí.\n\n@@ f(0) = 0\n@@ f(1) = σ(f(0)) = σ(0) = 1\n@@ f(2) = σ(f(1)) = σ(1) = 2\n@@ f(3) = σ(f(2)) = σ(2) = 3\n\n🤖 Jak se to čte: σ(f(2)) počítám **zevnitř ven**. Nejdřív f(2) = 2, to dosadím do σ a dostanu σ(2) = 3. Vychází f(n) = n."
+    },
+    {
+     "level": 2,
+     "heading": "15. Cvičení: rozkladová tabulka a analýza slova",
+     "id": "15-cviceni-rozkladova-tabulka-a-analyza-slova",
+     "body": "**Zadání:** pomocí gramatiky sestroj rozkladovou tabulku, vygeneruj slovo abcbabbab a na základě tabulky proveď jeho analýzu.\n\n@@ S → aSBb^(1) ∣ bS^(2) ∣ c^(3)    A → aCb^(4) ∣ bA^(5) ∣ cAB^(6)    B → a^(7) ∣ bAa^(8)    C → aCb^(9) ∣ b^(10)\n\nPostup je ve výpiscích z 10. 12.: 2026-12-10-analyza-shora-dolu-a-jednoznacnost.\n\n> [!warning] 🤖 Řešení (Claude · postup podle přednášky 10. 12., ověřeno simulací)\n>\n> **1) Rozkladová tabulka.** Řádek = levá strana pravidla, sloupec = první znak pravé strany. Do políčka patří celá pravá strana a číslo pravidla, prázdné políčko = chyba.\n>\n> | M | a | b | c |\n> |---|---|---|---|\n> | S | aSBb, 1 | bS, 2 | c, 3 |\n> | A | aCb, 4 | bA, 5 | cAB, 6 |\n> | B | a, 7 | bAa, 8 | — |\n> | C | aCb, 9 | b, 10 | — |\n>\n> V žádném políčku nejsou dvě pravidla, takže je gramatika SLL(1).\n>\n> **2) Vygenerování slova.** Přepisuju vždy neterminál nejvíc vlevo, nad šipkou je číslo pravidla.\n>\n> @@ S ⇒^(1) aSBb ⇒^(2) abSBb ⇒^(3) abcBb ⇒^(8) abcbAab ⇒^(4) abcbaCbab ⇒^(10) abcbabbab\n>\n> **3) Analýza.** Nahoře na zásobníku (vlevo) neterminál → expanze podle tabulky. Terminál → porovnání se vstupem.\n>\n> | | zbývá přečíst x | zásobník α | pravidla π | co jsem udělal |\n> |---|---|---|---|---|\n> |  | abcbabbab | S | e | začátek |\n> | 1 | abcbabbab | aSBb | 1 | expanze: nahoře S, čtu a → aSBb, 1 |\n> | 2 | bcbabbab | SBb | 1 | porovnání: a = a, obě smažu |\n> | 3 | bcbabbab | bSBb | 1, 2 | expanze: nahoře S, čtu b → bS, 2 |\n> | 4 | cbabbab | SBb | 1, 2 | porovnání: b = b, obě smažu |\n> | 5 | cbabbab | cBb | 1, 2, 3 | expanze: nahoře S, čtu c → c, 3 |\n> | 6 | babbab | Bb | 1, 2, 3 | porovnání: c = c, obě smažu |\n> | 7 | babbab | bAab | 1, 2, 3, 8 | expanze: nahoře B, čtu b → bAa, 8 |\n> | 8 | abbab | Aab | 1, 2, 3, 8 | porovnání: b = b, obě smažu |\n> | 9 | abbab | aCbab | 1, 2, 3, 8, 4 | expanze: nahoře A, čtu a → aCb, 4 |\n> | 10 | bbab | Cbab | 1, 2, 3, 8, 4 | porovnání: a = a, obě smažu |\n> | 11 | bbab | bbab | 1, 2, 3, 8, 4, 10 | expanze: nahoře C, čtu b → b, 10 |\n> | 12 | bab | bab | 1, 2, 3, 8, 4, 10 | porovnání: b = b, obě smažu |\n> | 13 | ab | ab | 1, 2, 3, 8, 4, 10 | porovnání: b = b, obě smažu |\n> | 14 | b | b | 1, 2, 3, 8, 4, 10 | porovnání: a = a, obě smažu |\n> | 15 | e | e | 1, 2, 3, 8, 4, 10 | porovnání: b = b, obě smažu |\n>\n> Vstup i zásobník jsou prázdné, slovo abcbabbab je **přijato**. Použitá pravidla π = 1, 2, 3, 8, 4, 10 jsou stejná jako při generování."
+    },
+    {
+     "level": 2,
+     "heading": "Zdroje",
+     "id": "zdroje",
+     "body": "- [1] Habiballa, *Základy teoretické informatiky*, čl. 1.2, s. 12: „Vyčíslitelnost se zabývá algoritmickou řešitelností problémů a složitost náročností řešitelných problémů“ (z textové vrstvy PDF).\n- [2] Znění z přednášky. V poznámkách je „konečný popsaný“, 🤖 čtu to jako „konečně popsaný“. Stejnou větu jsem ve zdrojích ve vaultu nenašel (přednáška je vlastní text vyučujícího); Habiballa (tamtéž, čl. 9.1, s. 121) od algoritmického řešení chce determinismus, obecnost a rezultativnost.\n- [3] Stejné rozlišení má Habiballa, tamtéž, s. 121, na kvadratické rovnici: „jaké jsou kořeny“ není problém typu ANO/NE, „existuje reálný kořen“ je. V poznámkách je jen „7 + něco = 12“, číslo 5 a tenhle výklad jsou doplněné.\n- [4] Chytil, *Automaty a gramatiky*, čl. 7.2 Turingova teze, s. 299 (ověřeno podle skenu, PDF s. 296). Chytil ji nazývá „Turingova teze“; název Church-Turingova teze má Habiballa, tamtéž, s. 13. Znění bez 🤖 jsou z přednášky.\n- [5] Chytil, čl. 6.1, s. 260–261 (z OCR přepisu, stejné strany ověřené podle skenu 26. 11.).\n- [6] Habiballa, *Základy teoretické informatiky*, čl. 9.1, s. 121–122 (z textové vrstvy PDF). V poznámkách je „existuje/nebo neexistuje“, správně je existuje. Habiballa je u záporných instancí volnější: algoritmus odpověď ne dát nemusí, „může se třeba zacyklit“.\n- [7] Chytil, Definice 6.2.1 a Věta 6.2.2 (Postova), s. 268 (ověřeno podle skenu, PDF s. 265).\n- [8] V poznámkách je „nepřijme a neskončí“. Podle Chytila, s. 268 (ověřeno podle skenu), můžou u nepřijatého slova nastat obě možnosti: stroj skončí mimo koncový stav, nebo neskončí nikdy. V hlavičce tabulky je v poznámkách dvakrát w ∈ L, vpravo má být w ∉ L.\n- [9] *Teoretické základy informatiky* (Moodle), čl. 7.4, s. 211–212, rekurzivně spočetné jazyky nazývá „rekurzivně přečíslitelné“ (z textové vrstvy PDF). Srovnání se spočetnou množinou je můj výklad.\n- [10] Chytil, Fakt 6.2.7 a text pod ním, s. 272 (ověřeno podle skenu, PDF s. 269). Chytil místo „redukce“ říká, že je problém „převeditelný“ na jiný.\n- [11] V poznámkách je u 7 : 2 zbytek 0, správně je 7 = 2 · 3 + 1, tedy zbytek 1.\n- [12] Chytil, Definice 6.2.9, s. 273 (ověřeno podle skenu, PDF s. 270). Chytil značí posloupnosti A, B a počet indexů r, jinak je definice stejná.\n- [13] Zápis indexů je opravený podle Chytila. V poznámkách je posloupnost indexů jednou jako v_(i) … v_(k) (správně i_(1), …, i_(k)) a v rovnosti je první člen vlevo v_(i) (správně u_(i₁)).\n- [14] Chytil, Věta 6.2.11, s. 274 (ověřeno podle skenu, PDF s. 271).\n- [15] Chytil, Věta 6.2.12 a její důkaz, s. 275 (ověřeno podle skenu, PDF s. 272). Chytil se ptá obráceně, zda L(𝒢_(1)) ∩ L(𝒢_(2)) = ∅, je to tatáž otázka s opačnou odpovědí.\n- [16] Habiballa, *Základy teoretické informatiky*, s. 127: s(x) = x + 1, „následník“ (z textové vrstvy PDF). Znak σ a hodnoty f(0) až f(3) jsou ověřené podle fotky tabule."
+    }
+   ]
+  },
+  "12-2026-12-17": {
+   "title": "Přednáška 17. 12. 2026: Silné a slabé LL(k) gramatiky, analýza zdola nahoru",
+   "date": "17. 12. 2026",
+   "source": "Skola/Aktualni/TZI1/Prednasky/2026-12-17-syntakticka-analyza-zdola-nahoru.md",
+   "sections": [
+    {
+     "level": 0,
+     "heading": "Přednáška 17. 12. 2026: Silné a slabé LL(k) gramatiky, analýza zdola nahoru",
+     "id": "uvod",
+     "body": "> [!info] Deklarace využití AI\n> Výpisky z mých ručních poznámek (Excalidraw) sestavil **Claude Opus 5.5** (Anthropic, https://claude.ai, 2026) dne 17. 12. 2026 během přednášky.\n>\n> Značení: krátké doplnění, které není z přednášky, je označené **🤖** inline a má zdroj v poznámce pod čarou. Delší vlastní části (vysvětlení, příklad) jsou v oranžovém bloku **„🤖 … (Claude · zdroj)“**.\n>\n> Uvedeno v souladu se Směrnicí rektora UJEP č. 7∕2026 (pro výpisky povinné není, uvádím dobrovolně)."
+    },
+    {
+     "level": 2,
+     "heading": "1. Silné LL(k) gramatiky",
+     "id": "1-silne-ll-k-gramatiky",
+     "body": "**Silná LL(k) gramatika** musí splňovat podobná kritéria jako LL(1), ale **pro k symbolů**. 🤖 O pravidle se tedy rozhodne jen podle neterminálu a následujících k symbolů slova.[1]\n\n🤖 Definice: bezkontextová gramatika 𝒢 = (Π, Σ, S, P) je **silná LL(k)**, jestliže pro libovolná dvě pravidla A → α, A → β (α ≠ β) a **libovolné dvě** levé větné formy uAη, vAϑ (u, v ∈ Σ^(∗)) platí[6]\n\n@@ k(αη) ∩ k(βϑ) = ∅\n\n🤖 k(…) je množina všech začátků délky k, které se dají z řetězce odvodit (kratší slovo se bere celé). GRAJA ji značí FIRST_(k).[2]"
+    },
+    {
+     "level": 2,
+     "heading": "2. Slabé LL(k) gramatiky",
+     "id": "2-slabe-ll-k-gramatiky",
+     "body": "**Slabá LL(k) gramatika** potřebuje k analýze víc informací: 🤖 následujících k symbolů samo nestačí, je potřeba znát i **dosavadní průběh analýzy** (co už je na zásobníku).[3]\n\n🤖 Definice: stejná jako u silné, ale podmínka se kontroluje jen v rámci **jedné** levé větné formy uAη:[7]\n\n@@ k(αη) ∩ k(βη) = ∅\n\n🤖 Chytil slabé gramatiky nazývá prostě „LL(k) gramatika“, bez přívlastku.\n\n| | silná LL(k) | slabá LL(k) |\n|---|---|---|\n| rozhoduju podle | neterminálu a k dalších symbolů | 🤖 navíc podle průběhu analýzy (obsahu zásobníku)[3] |\n| 🤖 podmínka platí | mezi všemi větnými formami | jen uvnitř jedné větné formy |\n\n🤖 **Vztah:** každá silná LL(k) gramatika je i LL(k), obráceně to pro k ≥ 2 platit nemusí.[8] Pro k = 1 oba pojmy splývají.[9]\n\n> [!warning] 🤖 Příklad: gramatika, která je slabá LL(2), ale není silná LL(2) (Claude · GRAJA, řešený příklad 58, s. 143; stejný typ Chytil, Příklad 5.6.4, s. 253)\n>\n> @@ S → aAaa^(1) ∣ bAba^(2)    A → b^(3) ∣ e^(4)\n>\n> Mám přepsat A a dívám se na 2 další symboly:\n>\n> | co je přečtené | zásobník | použiju 3 (A → b), následuje | použiju 4 (A → e), následuje |\n> |---|---|---|---|\n> | a | Aaa | ba | aa |\n> | b | Aba | bb | ba |\n>\n> - **Není silná:** vidím ba a nevím, jestli použít pravidlo 3, nebo 4. Dvojice ba je v obou sloupcích.\n> - **Je slabá:** když vím, že jsem začal symbolem a, je to pravidlo 3. Když symbolem b, je to pravidlo 4. V každém řádku jsou dvojice různé."
+    },
+    {
+     "level": 2,
+     "heading": "3. Analýza zdola nahoru",
+     "id": "3-analyza-zdola-nahoru",
+     "body": "Je složitější než shora dolů. Používá se ve větší míře pro 🤖 automatické generování analyzátorů pomocí počítačových programů.[4]\n\nModel analýzy je založen na **postupných redukcích řetězců** zpětně podle pravidel gramatiky a na **přesunech symbolů do zásobníku**.\n\n| | krok | co se děje | 🤖 příklad |\n|---|---|---|---|\n| shora dolů | **expanze** | neterminál → řetězec | B → aCc: z B udělám aCc |\n| zdola nahoru | **redukce** | řetězec → neterminál | B → aCc: z aCc udělám B |\n\n**Tři typy kroků:**\n\n1. **Přesun** symbolu vstupního slova na zásobník.\n2. **Redukce** řetězce na vrcholu zásobníku zpětně podle některého pravidla.\n3. **Přijetí**, když je přečtené celé slovo a na zásobníku je zpátky jen S.\n\n**Musí se rozšířit definice zásobníkového automatu:** v jednom kroku smí přepsat celý řetězec na zásobníku na **jeden** symbol. Proto se tomu říká redukce. 🤖 Běžný zásobníkový automat přepisuje jen jeden symbol na vrcholu.[5]\n\nNa přednášce to bylo jen jako informace, co analýza zdola nahoru je. Víc je ve výpiscích z 3. 12.: 2026-12-03-syntakticka-analyza."
+    },
+    {
+     "level": 2,
+     "heading": "Zdroje",
+     "id": "zdroje",
+     "body": "- [1] Habiballa, *Gramatiky a jazyky* (GRAJA), čl. 9.4, s. 139: gramatiky, které nelze analyzovat „s informací o jediném symbolu, ale s informací o k-symbolech následujících ve slově (říká se jim silné LL(k) gramatiky)“ (z textové vrstvy PDF).\n- [2] GRAJA, Definice 53, s. 139–140 (z textové vrstvy PDF).\n- [3] GRAJA, čl. 9.6, s. 143: syntaktická analýza slabých LL(k) gramatik „už není možná pouze s informací o k následujících symbolech v řetězci, ale vyžadují také informaci o dosavadním průběhu analýzy“ (z textové vrstvy PDF).\n- [4] GRAJA, kap. 10 a čl. 10.1, s. 148 (z textové vrstvy PDF). Odtud jsou i přesná znění tří kroků.\n- [5] GRAJA, s. 149: „Je však nutno rozšířit definici ZA tak, aby umožňoval přepisy celých řetězců na zásobníku, nikoliv pouze symboly!“ (z textové vrstvy PDF).\n- [6] Chytil, *Automaty a gramatiky*, Definice 5.6.2, s. 253 (ověřeno podle skenu, PDF s. 250).\n- [7] Chytil, Definice 5.6.1, s. 252 (ověřeno podle skenu, PDF s. 249).\n- [8] Chytil, Poznámka 5.6.3, s. 253 (ověřeno podle skenu, PDF s. 250).\n- [9] Chytil, Věta 5.6.6, s. 254 (z OCR přepisu)."
+    }
+   ]
   }
  }
 }

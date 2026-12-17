@@ -21,6 +21,7 @@ from pathlib import Path
 import build_glosar as bg
 
 bg.NOTES = True
+bg.SYM["qquad"] = "\u2003\u2003"  # obyčejná mezera by dva vzorce na řádku slila do jednoho
 OUT = Path(__file__).parent / "vypisky" / "vypisky.json"
 CVICENI = Path(__file__).parent / "vypisky" / "cviceni.json"  # {"seminars": {"<jméno souboru>": {bank, title, date, source, sections}}}
 PREFIX = re.compile(r"^((?:>\s?)*)(.*)$")
