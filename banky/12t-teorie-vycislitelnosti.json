@@ -1,0 +1,701 @@
+{
+ "title": "Teorie vyčíslitelnosti",
+ "lecture": 12,
+ "date": "2026-12-17",
+ "questions": [
+  {
+   "type": "choice",
+   "text": "Co zkoumá teorie vyčíslitelnosti?",
+   "options": {
+    "A": "Jak rychle algoritmus daný problém vyřeší.",
+    "B": "V jakém programovacím jazyce jde problém zapsat.",
+    "C": "Kolik paměti algoritmus při výpočtu spotřebuje.",
+    "D": "Zda se dá problém vůbec vyřešit algoritmem."
+   },
+   "correct": [
+    "D"
+   ],
+   "explanation": "Nejde o rychlost výpočtu. Přednáška 17. 12. Doplněno: Habiballa, Základy teoretické informatiky, čl. 1.2, s. 12.",
+   "number": 1,
+   "id": "12t-1"
+  },
+  {
+   "type": "choice",
+   "text": "Čím se liší vyčíslitelnost a složitost?",
+   "options": {
+    "A": "Vyčíslitelnost: zda algoritmus existuje. Složitost: kolik času nebo paměti potřebuje.",
+    "B": "Vyčíslitelnost: kolik paměti algoritmus potřebuje. Složitost: kolik času potřebuje.",
+    "C": "Vyčíslitelnost se týká jen čísel a funkcí. Složitost se týká jen jazyků a slov.",
+    "D": "Vyčíslitelnost: kolik času algoritmus potřebuje. Složitost: zda vůbec existuje."
+   },
+   "correct": [
+    "A"
+   ],
+   "explanation": "Přednáška 17. 12.",
+   "number": 2,
+   "id": "12t-2"
+  },
+  {
+   "type": "choice",
+   "text": "Co je algoritmus?",
+   "options": {
+    "A": "Konečně popsaný postup, jehož kroky si může volit vykonavatel.",
+    "B": "Konečně popsaný, jednoznačný a efektivně proveditelný postup.",
+    "C": "Program, který každou úlohu vyřeší v nejkratším možném čase.",
+    "D": "Nekonečně dlouhý, ale jednoznačný a opakovatelný postup."
+   },
+   "correct": [
+    "B"
+   ],
+   "explanation": "Znění z přednášky, vyučující ho bude chtít. Přednáška 17. 12.",
+   "number": 3,
+   "id": "12t-3"
+  },
+  {
+   "type": "choice",
+   "text": "Co je rozhodovací problém?",
+   "options": {
+    "A": "Problém, ve kterém se vybírá nejlepší z několika správných řešení.",
+    "B": "Problém, který má pro každý přípustný vstup odpověď ano, nebo ne.",
+    "C": "Problém, u kterého se nedá rozhodnout, jestli má řešení.",
+    "D": "Problém, jehož odpovědí je pro každý vstup přirozené číslo."
+   },
+   "correct": [
+    "B"
+   ],
+   "explanation": "Přednáška 17. 12.",
+   "number": 4,
+   "id": "12t-4"
+  },
+  {
+   "type": "choice",
+   "text": "Co je instance problému?",
+   "options": {
+    "A": "Množina všech možných vstupů.",
+    "B": "Správná odpověď na daný problém.",
+    "C": "Algoritmus, který problém řeší.",
+    "D": "Jedno konkrétní zadání problému."
+   },
+   "correct": [
+    "D"
+   ],
+   "explanation": "Problém: je dané číslo sudé? Instance: je 17 sudé? Přednáška 17. 12.",
+   "number": 5,
+   "id": "12t-5"
+  },
+  {
+   "type": "choice",
+   "text": "Která otázka je rozhodovací problém?",
+   "options": {
+    "A": "Kolik je 7 + 5?",
+    "B": "Které číslo je nejmenší?",
+    "C": "Je číslo 12 sudé?",
+    "D": "Jaké kořeny má daná rovnice?"
+   },
+   "correct": [
+    "C"
+   ],
+   "explanation": "Jen na ni se odpovídá ano, nebo ne. Doplněno: stejné rozlišení má Habiballa, Základy teoretické informatiky, s. 121.",
+   "number": 6,
+   "id": "12t-6"
+  },
+  {
+   "type": "choice",
+   "text": "Co říká Churchova–Turingova teze?",
+   "options": {
+    "A": "Každý algoritmus lze realizovat pomocí Turingova stroje.",
+    "B": "Každý Turingův stroj se pro každý vstup zastaví.",
+    "C": "Každý problém lze vyřešit nějakým Turingovým strojem.",
+    "D": "Každý algoritmus lze realizovat konečným automatem."
+   },
+   "correct": [
+    "A"
+   ],
+   "explanation": "Přesněji: každou efektivně vyčíslitelnou funkci lze vypočítat Turingovým strojem. Přednáška 17. 12.",
+   "number": 7,
+   "id": "12t-7"
+  },
+  {
+   "type": "choice",
+   "text": "Proč je to teze a ne matematická věta?",
+   "options": {
+    "A": "Byl nalezen algoritmus, který Turingův stroj provést neumí.",
+    "B": "Platí jen pro některé Turingovy stroje, pro ostatní ji vyvrátil protipříklad.",
+    "C": "Její důkaz je tak dlouhý, že ho zatím nikdo celý nezapsal.",
+    "D": "Pojem algoritmus není přesně matematicky definovaný, proto ji nejde dokázat."
+   },
+   "correct": [
+    "D"
+   ],
+   "explanation": "Teze = hypotéza (přednáška 17. 12.). Doplněno: Chytil, čl. 7.2, s. 299.",
+   "number": 8,
+   "id": "12t-8"
+  },
+  {
+   "type": "choice",
+   "text": "Která část Turingova stroje slouží jako neomezená paměť?",
+   "options": {
+    "A": "Hlava.",
+    "B": "Zásobník.",
+    "C": "Řídicí jednotka.",
+    "D": "Páska."
+   },
+   "correct": [
+    "D"
+   ],
+   "explanation": "Turingův stroj má pásku, hlavu a řídicí jednotku, zásobník nemá. Přednáška 17. 12.",
+   "number": 9,
+   "id": "12t-9"
+  },
+  {
+   "type": "choice",
+   "text": "Kdy je problém rozhodnutelný?",
+   "options": {
+    "A": "Existuje algoritmus, který pro každý přípustný vstup skončí se správnou odpovědí.",
+    "B": "Existuje algoritmus, který pro každý přípustný vstup odpoví ano.",
+    "C": "Existuje algoritmus, který skončí se správnou odpovědí aspoň pro jeden vstup.",
+    "D": "Existuje algoritmus, který pro každý vstup skončí do předem daného času."
+   },
+   "correct": [
+    "A"
+   ],
+   "explanation": "Vždycky se dozvíme, jestli ano, nebo ne. Přednáška 17. 12.",
+   "number": 10,
+   "id": "12t-10"
+  },
+  {
+   "type": "choice",
+   "text": "Co dělá algoritmus částečně rozhodnutelného problému u záporné instance?",
+   "options": {
+    "A": "Skončí s odpovědí ne.",
+    "B": "Skončí s odpovědí ano.",
+    "C": "Běží nekonečně.",
+    "D": "Vrátí náhodnou odpověď."
+   },
+   "correct": [
+    "C"
+   ],
+   "explanation": "S odpovědí ano skončí právě pro kladné instance. Přednáška 17. 12.",
+   "number": 11,
+   "id": "12t-11"
+  },
+  {
+   "type": "choice",
+   "text": "Kdy je problém nerozhodnutelný?",
+   "options": {
+    "A": "Algoritmus existuje, ale na velkých vstupech běží příliš dlouho.",
+    "B": "Neexistuje algoritmus, který by na všechny vstupy správně odpověděl ano, nebo ne.",
+    "C": "Neexistuje ani jeden vstup, pro který by se dala zjistit správná odpověď ano, nebo ne.",
+    "D": "Nikdo zatím nenašel algoritmus, ale jednou se najít může."
+   },
+   "correct": [
+    "B"
+   ],
+   "explanation": "Nejde o to, že algoritmus neznáme, ale že existovat nemůže. Přednáška 17. 12.",
+   "number": 12,
+   "id": "12t-12"
+  },
+  {
+   "type": "choice",
+   "text": "Může být nerozhodnutelný problém zároveň částečně rozhodnutelný?",
+   "options": {
+    "A": "Ne, oba pojmy se navzájem vylučují.",
+    "B": "Ano, když algoritmus spolehlivě najde jen kladné odpovědi.",
+    "C": "Ne, částečně rozhodnutelný je vždycky rozhodnutelný.",
+    "D": "Ano, ale jen když má konečně mnoho instancí."
+   },
+   "correct": [
+    "B"
+   ],
+   "explanation": "Doplněno: Habiballa, Základy teoretické informatiky, čl. 9.1, s. 121–122. Příkladem je problém zastavení.",
+   "number": 13,
+   "id": "12t-13"
+  },
+  {
+   "type": "choice",
+   "text": "Co je doplněk jazyka L nad abecedou Σ?",
+   "options": {
+    "A": "L ∪ Σ*, všechna slova z L a k nim všechna ostatní.",
+    "B": "L − Σ*, slova z L, která nejsou nad Σ.",
+    "C": "Σ* − L, všechna slova nad Σ, která v L nejsou.",
+    "D": "Σ − L, symboly abecedy, které se v L nevyskytují."
+   },
+   "correct": [
+    "C"
+   ],
+   "explanation": "Přednáška 17. 12.",
+   "number": 14,
+   "id": "12t-14"
+  },
+  {
+   "type": "choice",
+   "text": "Jak se Turingův stroj chová u rekurzivního jazyka?",
+   "options": {
+    "A": "Slova z jazyka zamítne a ostatní slova přijme.",
+    "B": "Slova z jazyka přijme, ostatní zamítne a vždycky skončí.",
+    "C": "Každé slovo přijme, jen u některých to trvá déle.",
+    "D": "Slova z jazyka přijme, u ostatních vždycky běží nekonečně."
+   },
+   "correct": [
+    "B"
+   ],
+   "explanation": "Rekurzivní jazyk = rozhodnutelný Turingovým strojem. Přednáška 17. 12.",
+   "number": 15,
+   "id": "12t-15"
+  },
+  {
+   "type": "choice",
+   "text": "Co je jisté u rekurzivně spočetného jazyka?",
+   "options": {
+    "A": "Na slovech mimo jazyk stroj skončí a zamítne je.",
+    "B": "Na žádném slově stroj neskončí v konečném čase.",
+    "C": "Na všech slovech stroj skončí, ať do jazyka patří, nebo ne.",
+    "D": "Na slovech z jazyka stroj skončí a přijme je."
+   },
+   "correct": [
+    "D"
+   ],
+   "explanation": "Slovo mimo jazyk nepřijme a nemusí na něm skončit. Přednáška 17. 12. Doplněno: Chytil, s. 268.",
+   "number": 16,
+   "id": "12t-16"
+  },
+  {
+   "type": "choice",
+   "text": "Co říká Postova věta?",
+   "options": {
+    "A": "L je rekurzivně spočetný právě tehdy, když jeho doplněk je rekurzivní.",
+    "B": "L je rekurzivní právě tehdy, když L ani jeho doplněk nejsou spočetné.",
+    "C": "L je rekurzivní právě tehdy, když L i jeho doplněk jsou rekurzivně spočetné.",
+    "D": "L je rekurzivní právě tehdy, když L i jeho doplněk jsou bezkontextové jazyky."
+   },
+   "correct": [
+    "C"
+   ],
+   "explanation": "Přednáška 17. 12. Chytil, Věta 6.2.2, s. 268.",
+   "number": 17,
+   "id": "12t-17"
+  },
+  {
+   "type": "choice",
+   "text": "L je rekurzivně spočetný, ale není rekurzivní. Co víme o jeho doplňku?",
+   "options": {
+    "A": "Je rekurzivně spočetný.",
+    "B": "Je rekurzivní.",
+    "C": "Je prázdný.",
+    "D": "Není rekurzivně spočetný."
+   },
+   "correct": [
+    "D"
+   ],
+   "explanation": "Kdyby byl, byl by L podle Postovy věty rekurzivní. Důsledek věty z přednášky 17. 12.",
+   "number": 18,
+   "id": "12t-18"
+  },
+  {
+   "type": "choice",
+   "text": "Na co se ptá problém zastavení?",
+   "options": {
+    "A": "Zda se dá daný Turingův stroj zjednodušit.",
+    "B": "Zda daný Turingův stroj přijímá aspoň jedno neprázdné slovo.",
+    "C": "Za kolik kroků se daný Turingův stroj zastaví.",
+    "D": "Zda se daný Turingův stroj nad daným slovem zastaví."
+   },
+   "correct": [
+    "D"
+   ],
+   "explanation": "Přednáška 17. 12.",
+   "number": 19,
+   "id": "12t-19"
+  },
+  {
+   "type": "choice",
+   "text": "Co o problému zastavení víme?",
+   "options": {
+    "A": "Je rozhodnutelný: stroj s konečně mnoha stavy se vždy zastaví.",
+    "B": "Je rozhodnutelný: stačí stroj spustit a počkat, až skončí.",
+    "C": "Je nerozhodnutelný: obecný algoritmus pro každý stroj a slovo neexistuje.",
+    "D": "Je nerozhodnutelný jen proto, že současné počítače jsou na něj příliš pomalé."
+   },
+   "correct": [
+    "C"
+   ],
+   "explanation": "Když stroj pořád běží, nevíme, jestli se ještě zastaví. Přednáška 17. 12. Chytil, Fakt 6.2.7, s. 272.",
+   "number": 20,
+   "id": "12t-20"
+  },
+  {
+   "type": "choice",
+   "text": "Co je redukce problému?",
+   "options": {
+    "A": "Algoritmické zjednodušení vstupu tak, aby výpočet odpovědi trval co nejkratší dobu.",
+    "B": "Rozdělení problému na několik menších, které se řeší každý zvlášť.",
+    "C": "Převod na jiný problém, při kterém se odpověď vždycky obrátí.",
+    "D": "Algoritmický převod na jiný problém, při kterém se nezmění odpověď ano, nebo ne."
+   },
+   "correct": [
+    "D"
+   ],
+   "explanation": "Přednáška 17. 12.",
+   "number": 21,
+   "id": "12t-21"
+  },
+  {
+   "type": "choice",
+   "text": "Co znamená zápis P ≤ Q mezi problémy?",
+   "options": {
+    "A": "P má méně instancí než problém Q.",
+    "B": "Q není z hlediska vyčíslitelnosti těžší než P.",
+    "C": "Algoritmus pro P je rychlejší než pro Q.",
+    "D": "P není z hlediska vyčíslitelnosti těžší než Q."
+   },
+   "correct": [
+    "D"
+   ],
+   "explanation": "P se dá převést na Q. Kdo umí Q, umí i P. Přednáška 17. 12.",
+   "number": 22,
+   "id": "12t-22"
+  },
+  {
+   "type": "choice",
+   "text": "Platí P ≤ Q a problém Q je rozhodnutelný. Co z toho plyne?",
+   "options": {
+    "A": "O P se nedá nic říct.",
+    "B": "P je rozhodnutelný.",
+    "C": "P je nerozhodnutelný.",
+    "D": "P a Q jsou totožné."
+   },
+   "correct": [
+    "B"
+   ],
+   "explanation": "Instanci P převedu na Q a odpověď opíšu. Přednáška 17. 12.",
+   "number": 23,
+   "id": "12t-23"
+  },
+  {
+   "type": "choice",
+   "text": "Platí P ≤ Q a problém P je nerozhodnutelný. Co z toho plyne?",
+   "options": {
+    "A": "O Q se nedá nic říct.",
+    "B": "Q je rozhodnutelný.",
+    "C": "Q je částečně rozhodnutelný.",
+    "D": "Q je nerozhodnutelný."
+   },
+   "correct": [
+    "D"
+   ],
+   "explanation": "Kdyby šel rozhodnout Q, šel by přes něj i P. Přednáška 17. 12.",
+   "number": 24,
+   "id": "12t-24"
+  },
+  {
+   "type": "choice",
+   "text": "Platí P ≤ Q a problém P je rozhodnutelný. Co z toho plyne pro Q?",
+   "options": {
+    "A": "Nic, Q může i nemusí být rozhodnutelný.",
+    "B": "Q je určitě částečně rozhodnutelný.",
+    "C": "Q má určitě stejné instance jako P.",
+    "D": "Q je určitě také rozhodnutelný."
+   },
+   "correct": [
+    "A"
+   ],
+   "explanation": "Lehčí problém jde převést i na těžký. Doplněno: důsledek definice redukce z přednášky.",
+   "number": 25,
+   "id": "12t-25"
+  },
+  {
+   "type": "choice",
+   "text": "Jak se redukcí dokáže, že je nový problém nerozhodnutelný?",
+   "options": {
+    "A": "Převedu ho na problém, o kterém už vím, že je nerozhodnutelný.",
+    "B": "Převedu na něj problém, o kterém už vím, že je rozhodnutelný.",
+    "C": "Převedu ho na problém, o kterém už vím, že je rozhodnutelný.",
+    "D": "Převedu na něj problém, o kterém už vím, že je nerozhodnutelný."
+   },
+   "correct": [
+    "D"
+   ],
+   "explanation": "Známý P je nerozhodnutelný a P ≤ Q, takže je nerozhodnutelný i nový Q. Přednáška 17. 12.",
+   "number": 26,
+   "id": "12t-26"
+  },
+  {
+   "type": "input",
+   "reveal": true,
+   "text": "Problém P: je n sudé? Problém Q: je n dělitelné dvěma beze zbytku? Ukaž redukci P ≤ Q na číslech 8 a 7.",
+   "solution": "Instanci P nechám stejnou, jen se zeptám na Q.\nn = 8: 8 : 2 = 4, zbytek 0. Q: ano, tedy P: ano.\nn = 7: 7 : 2 = 3, zbytek 1. Q: ne, tedy P: ne.\nOdpovědi na P a Q jsou vždycky stejné, proto místo P můžu řešit Q. Přednáška 17. 12.",
+   "number": 27,
+   "id": "12t-27"
+  },
+  {
+   "type": "choice",
+   "text": "Co je zadáním Postova korespondenčního problému (PKP)?",
+   "options": {
+    "A": "Dvě bezkontextové gramatiky.",
+    "B": "Dvě stejně dlouhé posloupnosti slov.",
+    "C": "Turingův stroj a jedno slovo.",
+    "D": "Dvě stejně dlouhá slova."
+   },
+   "correct": [
+    "B"
+   ],
+   "explanation": "U = (u₁, …, uₙ) a V = (v₁, …, vₙ). Přednáška 17. 12.",
+   "number": 28,
+   "id": "12t-28"
+  },
+  {
+   "type": "choice",
+   "text": "Co je řešením PKP?",
+   "options": {
+    "A": "Dvě různé posloupnosti indexů, jedna vybírá jen slova u a druhá jen slova v.",
+    "B": "Neprázdná posloupnost indexů, pro kterou jsou zřetězená slova u a v stejná.",
+    "C": "Jediný index i, pro který je slovo u stejně dlouhé jako slovo v.",
+    "D": "Nejdelší slovo, které se vyskytuje v obou zadaných posloupnostech."
+   },
+   "correct": [
+    "B"
+   ],
+   "explanation": "Na obou stranách jsou stejné indexy ve stejném pořadí. Přednáška 17. 12.",
+   "number": 29,
+   "id": "12t-29"
+  },
+  {
+   "type": "choice",
+   "text": "Jak se při hledání řešení PKP pracuje s řádkem tabulky?",
+   "options": {
+    "A": "Použijí se vždy obě slova: u do horního, v do dolního slova.",
+    "B": "Každý řádek se smí v jednom řešení použít nejvýše jednou.",
+    "C": "Vybere se jen jedno slovo, buď u, nebo v, podle délky.",
+    "D": "Řádky se musí používat popořadě a žádný se přitom nesmí vynechat."
+   },
+   "correct": [
+    "A"
+   ],
+   "explanation": "Řádky jde opakovat i vynechat, pořadí je libovolné. Doplněný návod z výpisků (Claude).",
+   "number": 30,
+   "id": "12t-30"
+  },
+  {
+   "type": "choice",
+   "text": "Je PKP rozhodnutelný?",
+   "options": {
+    "A": "Ne, žádné konkrétní zadání PKP se nedá vyřešit.",
+    "B": "Ne, neexistuje algoritmus, který by to rozhodl pro každé zadání.",
+    "C": "Ano, stačí vyzkoušet všechny posloupnosti indexů až do délky n.",
+    "D": "Ano, po konečně mnoha pokusech se řešení vždycky najde."
+   },
+   "correct": [
+    "B"
+   ],
+   "explanation": "Konkrétní zadání vyřešit jde, obecný algoritmus není. Doplněno: Chytil, Věta 6.2.11, s. 274.",
+   "number": 31,
+   "id": "12t-31"
+  },
+  {
+   "type": "input",
+   "text": "PKP: (1) u = ab, v = a, (2) u = b, v = bb. Napiš nejkratší řešení.",
+   "hint": "indexy oddělené čárkou",
+   "answer": "1, 2",
+   "solution": "Samá u: ab · b = abb. Samá v: a · bb = abb. Přednáška 17. 12.",
+   "number": 32,
+   "id": "12t-32"
+  },
+  {
+   "type": "input",
+   "text": "PKP: (1) u = a, v = ab, (2) u = bc, v = c, (3) u = ab, v = a, (4) u = c, v = bc. Které slovo vyjde pro posloupnost indexů 1, 2, 3, 4?",
+   "hint": "slovo",
+   "answer": "abcabc",
+   "solution": "Samá u: a · bc · ab · c = abcabc. Samá v: ab · c · a · bc = abcabc. Přednáška 17. 12.",
+   "number": 33,
+   "id": "12t-33"
+  },
+  {
+   "type": "input",
+   "text": "PKP: (1) u = a, v = ab, (2) u = bc, v = c, (3) u = ab, v = a, (4) u = c, v = bc. Které slovo vyjde pro posloupnost indexů 3, 4, 1, 2, 3, 4?",
+   "hint": "slovo",
+   "answer": "abcabcabc",
+   "solution": "Samá u: ab · c · a · bc · ab · c = abcabcabc. Samá v: a · bc · ab · c · a · bc = abcabcabc. Přednáška 17. 12.",
+   "number": 34,
+   "id": "12t-34"
+  },
+  {
+   "type": "input",
+   "text": "PKP: (1) u = a, v = aab, (2) u = baa, v = a. Napiš nejkratší řešení.",
+   "hint": "indexy oddělené čárkou",
+   "answer": "1, 1, 2, 2",
+   "solution": "Samá u: a · a · baa · baa = aabaabaa. Samá v: aab · aab · a · a = aabaabaa. Začít jde jen řádkem 1, pak doplňuju podle přesahu. Doplněný příklad (Claude), ověřeno skriptem.",
+   "number": 35,
+   "id": "12t-35"
+  },
+  {
+   "type": "input",
+   "reveal": true,
+   "text": "PKP: (1) u = ab, v = b, (2) u = ba, v = a. Má řešení? Zdůvodni.",
+   "solution": "Nemá. V obou řádcích je u delší než v, takže zřetězení slov u je vždycky delší než zřetězení slov v a nikdy se nemůžou rovnat. (Navíc nejde ani začít: první symboly se v obou řádcích liší.)\nDoplněný příklad (Claude).",
+   "number": 36,
+   "id": "12t-36"
+  },
+  {
+   "type": "choice",
+   "text": "Co nelze rozhodnout pro libovolné dvě bezkontextové gramatiky?",
+   "options": {
+    "A": "Zda mají stejnou množinu terminálů.",
+    "B": "Zda mají jejich jazyky neprázdný průnik.",
+    "C": "Zda je první z nich v základním tvaru.",
+    "D": "Zda mají stejný počet přepisovacích pravidel."
+   },
+   "correct": [
+    "B"
+   ],
+   "explanation": "L(𝒢₁) ∩ L(𝒢₂) ≠ ∅, tedy zda existuje slovo, které vygenerují obě. Přednáška 17. 12. Chytil, Věta 6.2.12, s. 275.",
+   "number": 37,
+   "id": "12t-37"
+  },
+  {
+   "type": "choice",
+   "text": "Převedením kterého problému se dokazuje, že neprázdný průnik dvou bezkontextových jazyků nelze rozhodnout?",
+   "options": {
+    "A": "Problému příslušnosti slova.",
+    "B": "Problému sudosti čísla.",
+    "C": "Postova korespondenčního problému.",
+    "D": "Problému nejkratší cesty."
+   },
+   "correct": [
+    "C"
+   ],
+   "explanation": "Jedna gramatika skládá slova u, druhá slova v; společné slovo = řešení PKP. Doplněno: Chytil, s. 275.",
+   "number": 38,
+   "id": "12t-38"
+  },
+  {
+   "type": "choice",
+   "text": "S jakými čísly se pracuje v teorii vyčíslitelnosti?",
+   "options": {
+    "A": "S přirozenými čísly bez nuly.",
+    "B": "Se všemi celými čísly.",
+    "C": "Se všemi reálnými čísly.",
+    "D": "S přirozenými čísly včetně nuly."
+   },
+   "correct": [
+    "D"
+   ],
+   "explanation": "Značí se ℕ₀. Přednáška 17. 12.",
+   "number": 39,
+   "id": "12t-39"
+  },
+  {
+   "type": "choice",
+   "text": "Jaký je rozdíl mezi totální a parciální funkcí?",
+   "options": {
+    "A": "Totální se počítá najednou, parciální se počítá po jednotlivých krocích.",
+    "B": "Totální je definovaná pro každý vstup, parciální pro některé být nemusí.",
+    "C": "Totální má pro každý vstup jinou hodnotu, parciální může hodnoty opakovat.",
+    "D": "Totální je definovaná jen pro nulu, parciální pro všechna ostatní čísla."
+   },
+   "correct": [
+    "B"
+   ],
+   "explanation": "Přednáška 17. 12.",
+   "number": 40,
+   "id": "12t-40"
+  },
+  {
+   "type": "choice",
+   "text": "Co je rekurzivní funkce?",
+   "options": {
+    "A": "Funkce, jejíž hodnotu algoritmus spočítá pro každý vstup v konečně mnoha krocích.",
+    "B": "Funkce, která při výpočtu volá sama sebe a nikdy se přitom nezastaví.",
+    "C": "Funkce, která je pro některé vstupy nedefinovaná a algoritmus na nich nekončí.",
+    "D": "Funkce, jejíž hodnotu algoritmus spočítá jen pro vstupy z části definičního oboru."
+   },
+   "correct": [
+    "A"
+   ],
+   "explanation": "Je to totální vyčíslitelná funkce. Přednáška 17. 12.",
+   "number": 41,
+   "id": "12t-41"
+  },
+  {
+   "type": "choice",
+   "text": "Co dělá algoritmus parciálně rekurzivní funkce mimo její definiční obor?",
+   "options": {
+    "A": "Skončí s odpovědí ne.",
+    "B": "Běží nekonečně.",
+    "C": "Vrátí nulu.",
+    "D": "Vrátí nejbližší hodnotu."
+   },
+   "correct": [
+    "B"
+   ],
+   "explanation": "Na definičním oboru vrátí správnou hodnotu. Přednáška 17. 12.",
+   "number": 42,
+   "id": "12t-42"
+  },
+  {
+   "type": "choice",
+   "text": "Proč je funkce f(n) = n − 1 na přirozených číslech s nulou parciální?",
+   "options": {
+    "A": "Pro n = 0 není definovaná, −1 není přirozené číslo.",
+    "B": "Pro velká n ji algoritmus nestihne spočítat.",
+    "C": "Pro dvě různá n může dát stejnou hodnotu.",
+    "D": "Pro n = 1 není definovaná, nula není přirozené číslo."
+   },
+   "correct": [
+    "A"
+   ],
+   "explanation": "Přednáška 17. 12.",
+   "number": 43,
+   "id": "12t-43"
+  },
+  {
+   "type": "choice",
+   "text": "Co je kompozice (skládání) funkcí?",
+   "options": {
+    "A": "Definiční obory dvou funkcí se spojí do jednoho.",
+    "B": "Výsledek jedné funkce se použije jako vstup druhé.",
+    "C": "Výsledky dvou funkcí se sečtou do jednoho čísla.",
+    "D": "Dvě funkce se spočítají zvlášť a vezme se větší výsledek."
+   },
+   "correct": [
+    "B"
+   ],
+   "explanation": "Přednáška 17. 12.",
+   "number": 44,
+   "id": "12t-44"
+  },
+  {
+   "type": "choice",
+   "text": "Co dělá funkce σ (sigma)?",
+   "options": {
+    "A": "Vynásobí dvěma: σ(x) = 2x.",
+    "B": "Odečte jedničku: σ(x) = x − 1.",
+    "C": "Přičte jedničku: σ(x) = x + 1.",
+    "D": "Vrátí vždycky nulu: σ(x) = 0."
+   },
+   "correct": [
+    "C"
+   ],
+   "explanation": "Říká se jí následník. Přednáška 17. 12. Název doplněn: Habiballa, Základy teoretické informatiky, s. 127.",
+   "number": 45,
+   "id": "12t-45"
+  },
+  {
+   "type": "input",
+   "text": "f(0) = 0, f(n + 1) = σ(f(n)), kde σ(x) = x + 1. Kolik je f(3)?",
+   "hint": "číslo",
+   "answer": "3",
+   "solution": "f(1) = σ(0) = 1, f(2) = σ(1) = 2, f(3) = σ(2) = 3. Přednáška 17. 12.",
+   "number": 46,
+   "id": "12t-46"
+  },
+  {
+   "type": "input",
+   "text": "g(0) = 3, g(n + 1) = σ(σ(g(n))), kde σ(x) = x + 1. Kolik je g(2)?",
+   "hint": "číslo",
+   "answer": "7",
+   "solution": "Každý krok přičte dvě jedničky: g(1) = σ(σ(3)) = 5, g(2) = σ(σ(5)) = 7. Doplněný příklad, spočítáno skriptem.",
+   "number": 47,
+   "id": "12t-47"
+  }
+ ]
+}
